@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>MAE0301 · Nível A · Ler um teste</title>
+<style>
+  @page { size: A4 landscape; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #888; }
+  body { font-family: "DejaVu Serif", "Liberation Serif", Georgia, serif; font-size: 10.5pt; color: #000; }
+
+  .sheet { width: 297mm; height: 209.5mm; background: #fff; display: flex; margin: 8mm auto; overflow: hidden; page-break-after: always; break-after: page; }
+  .sheet:last-child { page-break-after: auto; break-after: auto; }
+  .half { width: 148.5mm; height: 100%; padding: 9mm 10mm 8mm 10mm; display: flex; flex-direction: column; overflow: hidden; }
+  .half + .half { border-left: 1px dashed #777; }
+
+  .top { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid #000; padding-bottom: 1.5mm; }
+  .top .code { font-family: "DejaVu Sans", Arial, sans-serif; font-weight: bold; font-size: 15pt; }
+  .top .course { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 8pt; }
+  .meta { display: flex; gap: 4mm; font-family: "DejaVu Sans", Arial, sans-serif; font-size: 8pt; margin: 2mm 0 2.5mm; }
+  .meta span { flex: 1; border-bottom: 1px solid #000; padding-bottom: .5mm; white-space: nowrap; }
+  h2 { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 11.5pt; margin: 0 0 2mm; }
+  .task { margin: 0 0 2mm; font-size: 9.5pt; }
+
+  .ex, .dica { border: 1px solid #000; border-radius: 2mm; padding: 1.8mm 2.5mm; margin-bottom: 2mm; font-size: 9.3pt; line-height: 1.35; }
+  .ex { background: #f1f1f1; }
+  .dica { border-style: dashed; }
+  .ex b.tag, .dica b.tag { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 8pt; letter-spacing: .5px; text-transform: uppercase; }
+
+  ol.q { list-style: none; margin: 1mm 0 0; padding: 0; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+  ol.q li { display: flex; align-items: flex-end; gap: 2mm; min-height: 9mm; }
+  ol.q li .n { font-family: "DejaVu Sans", Arial, sans-serif; font-weight: bold; font-size: 9pt; width: 6mm; flex: none; }
+  ol.q li .eq { flex: none; min-width: 43mm; }
+  ol.q li .ans { flex: 1; display: flex; gap: 2mm; align-items: flex-end; font-size: 9pt; white-space: nowrap; }
+  .bl { display: inline-block; border-bottom: 1px solid #000; min-width: 14mm; flex: 1; height: 5mm; }
+  .bl.s { flex: none; min-width: 11mm; }
+  .opt { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 8.5pt; }
+  .sub { font-family: "DejaVu Sans", Arial, sans-serif; font-weight: bold; font-size: 9pt; margin-top: 1.5mm; border-bottom: 1px solid #999; padding-bottom: .5mm; }
+
+  ol.q li.sub { min-height: 0; display: block; }
+  ol.q.c li { min-height: 7mm; }
+  ol.v li { flex-direction: column; align-items: stretch; gap: 0; min-height: 15mm; }
+  ol.v li .l1, ol.v li .l2 { display: flex; align-items: flex-end; gap: 2mm; font-size: 9.3pt; white-space: nowrap; }
+  ol.v li .l2 { padding-left: 8mm; margin-top: 1mm; }
+
+  i { font-family: "DejaVu Serif", "Liberation Serif", Georgia, serif; }
+  .fr { display: inline-flex; flex-direction: column; text-align: center; vertical-align: middle; font-size: .85em; line-height: 1.1; margin: 0 .5mm; }
+  .fr span:first-child { border-bottom: 1px solid #000; padding: 0 .8mm; }
+  .fr span:last-child { padding: 0 .8mm; }
+  sup { font-size: .72em; line-height: 0; }
+
+  .foot { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 7pt; color: #444; text-align: right; margin-top: 1.5mm; }
+
+  .gab h2 { margin-bottom: 1.5mm; }
+  .gab h3 { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 9.5pt; margin: 2.5mm 0 1mm; border-bottom: 1px solid #000; }
+  .gab .cols { columns: 2; column-gap: 6mm; font-size: 9pt; line-height: 1.5; }
+  .gab .cols.one { columns: 1; }
+  .gab .cols div { break-inside: avoid; }
+  .gab .cols b { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 8.5pt; display: inline-block; width: 6mm; }
+  .gab .note { font-size: 8.7pt; border: 1px dashed #000; border-radius: 2mm; padding: 1.5mm 2.5mm; margin-top: 1.5mm; line-height: 1.35; }
+
+  @media print {
+    html, body { background: #fff; }
+    .sheet { margin: 0; }
+    .ex { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+
+  .rf { display: flex; align-items: center; flex: 1; min-width: 40mm; }
+  .rf .sg { flex: 1; border-top: 1.5px solid #000; height: 0; }
+  .rf .bx { width: 10mm; height: 6.5mm; border: 1px solid #000; text-align: center; line-height: 6mm; font-size: 12pt; flex: none; }
+  .rf .pt { min-width: 7.5mm; height: 7.5mm; border: 1.5px solid #000; border-radius: 4mm; text-align: center; line-height: 6.8mm; font-size: 8pt; flex: none; padding: 0 1mm; font-family: "DejaVu Sans", Arial, sans-serif; }
+  ol.q li.r { align-items: center; }
+  ol.v li .l1 { align-items: center; }
+  ol.v5 li { min-height: 13mm; }
+  ol.q.c6 li { min-height: 6.5mm; }
+
+  .mx { display: inline-grid; gap: 0 2.5mm; border-left: 1.3px solid #000; border-right: 1.3px solid #000; border-radius: 2.2mm; padding: .3mm 1.6mm; vertical-align: middle; text-align: center; font-size: .92em; line-height: 1.3; margin: 0 .6mm; flex: none; }
+  .mx.c1 { grid-template-columns: auto; } .mx.c2 { grid-template-columns: auto auto; }
+  .mx.e span { min-width: 9mm; height: 5.2mm; border-bottom: 1px dotted #666; }
+  ol.m li { min-height: 12.5mm; align-items: center; }
+  ol.m li .eq { min-width: 0; display: flex; align-items: center; gap: 1mm; white-space: nowrap; }
+  ol.m li .ans { align-items: center; }
+  .gab .cols.m div { margin-bottom: 1.2mm; }
+
+  ol.e5 li { min-height: 14.5mm; }
+  ol.e5 li .l2 { margin-top: .5mm; }
+  .tag2 { font-size: 7.5pt; font-family: "DejaVu Sans", Arial, sans-serif; color: #444; flex: none; }
+
+  ol.f6 li { min-height: 14mm; align-items: center; }
+  ol.f6 li .eq { min-width: 0; }
+  ol.f5 li { min-height: 11.6mm; }
+  ol.f5 li .ans, ol.f5 li .eq { gap: 1mm; }
+  ol.f6 li .ans { align-items: center; gap: .8mm; font-size: 8.6pt; }
+  ol.f6 .mx { margin: 0 .2mm; padding: .3mm 1.1mm; }
+
+  ol.g6 li { min-height: 20mm; }
+  ol.g6 li .l1, ol.g6 li .l2 { align-items: center; }
+  ol.g6 li .l2 { margin-top: 0; }
+  .mx sup { line-height: 1; }
+
+  ol.hv li { min-height: 0; }
+  ol.hv li .l1, ol.hv li .l2, ol.hv li .l3 { display: flex; align-items: center; gap: 1.6mm; font-size: 9.3pt; white-space: nowrap; }
+  ol.hv li .l2, ol.hv li .l3 { padding-left: 8mm; margin-top: .6mm; }
+  .fr .bk { min-width: 6mm; height: 4.6mm; border-bottom: 1px dotted #666; }
+  ol.h4 li { min-height: 10mm; }
+  ol.h4 li.sub { padding: .8mm 0; }
+
+  .gab .cols.c3 { columns: 3; } .gab .cols.c4 { columns: 4; }
+
+  ol.k6 li { min-height: 13mm; }
+  ol.k6 li .l2 { margin-top: .8mm; }
+
+  ol.n2 li { min-height: 12.5mm; }
+  ol.n2 li .l2 { margin-top: 1.4mm; }
+  ol.n2 li.sub { min-height: 0; }
+  ol.n3 li { min-height: 11.4mm; }
+  ol.n3 li .l2 { margin-top: .8mm; }
+
+  ol.q6 li { min-height: 0; margin-bottom: 2mm; }
+  ol.q6 li .l2 { margin-top: 1.6mm; }
+
+  /* ---- acréscimos de MAE0301 (não alteram as classes dos blocos de EDO) ---- */
+  sub { font-size: .72em; line-height: 0; }
+  .bar { text-decoration: overline; }
+  .ss { display: inline-flex; flex-direction: column; font-size: .66em; line-height: 1; vertical-align: .62em; margin-left: .2mm; text-align: left; white-space: nowrap; }
+  .ss span:first-child { margin-bottom: 0; }
+  ol.q li .eq.w { min-width: 0; }
+  ol.q li .eq.w60 { min-width: 60mm; } ol.q li .eq.w70 { min-width: 70mm; } ol.q li .eq.w80 { min-width: 80mm; } ol.q li .eq.w90 { min-width: 90mm; }
+  ol.q li .eq.w28 { min-width: 28mm; } ol.q li .eq.w34 { min-width: 34mm; } ol.q li .eq.w50 { min-width: 50mm; }
+  ol.v li .l3 { display: flex; align-items: flex-end; gap: 2mm; font-size: 9.3pt; white-space: nowrap; padding-left: 8mm; margin-top: 1mm; }
+  ol.v3 li { min-height: 21mm; }
+  ol.v13 li { min-height: 13mm; } ol.v12 li { min-height: 12mm; } ol.v11 li { min-height: 11mm; }
+  ol.q.c8 li { min-height: 8mm; }
+  .bl.m { flex: none; min-width: 20mm; } .bl.l { flex: none; min-width: 32mm; }
+  .qt { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 8pt; border: 1px solid #000; border-radius: 2mm; padding: 1mm 2.5mm; margin-bottom: 2mm; line-height: 1.45; }
+  .gab .cols b { width: auto; }
+  .gab .cols div > b:first-child { width: 6mm; }
+</style>
+</head>
+<body>
+
+<!-- ======================= FOLHA 1 ======================= -->
+<div class="sheet">
+
+  <div class="half">
+    <div class="top"><span class="code">A 1</span><span class="course">MAE0301 · Inferência · Nível A: ler um teste</span></div>
+    <div class="meta"><span>Nome:</span><span>Data: __/__/__</span><span>Início: __:__ Fim: __:__</span><span>Acertos: __/12</span></div>
+    <h2>Hipótese simples ou composta</h2>
+    <p class="task">Escreva <b>S</b> (simples) ou <b>C</b> (composta).</p>
+    <div class="ex"><b class="tag">Exemplo</b><br>
+      <i>X</i> ∼ N(<i>μ</i>, 1). &nbsp; <i>H</i>: <i>μ</i> = 0 → <b>S</b>: a distribuição fica toda especificada, N(0, 1).<br><i>H</i>: <i>μ</i> &gt; 0 → <b>C</b>: há vários valores possíveis de <i>μ</i>.</div>
+    <div class="dica"><b class="tag">Dica</b><br>
+      Simples = <b>um único ponto</b> do espaço paramétrico, que especifica completamente a distribuição. Se sobra algum parâmetro desconhecido, a hipótese é composta, <b>mesmo escrita com “=”</b>.</div>
+
+    <ol class="q c8">
+      <li><span class="n">1.</span><span class="eq w90"><i>X</i> ∼ N(<i>μ</i>, 1) &nbsp;·&nbsp; <i>H</i>: <i>μ</i> = 2</span><span class="ans"><span class="bl s"></span></span></li>
+      <li><span class="n">2.</span><span class="eq w90"><i>X</i> ∼ N(<i>μ</i>, 1) &nbsp;·&nbsp; <i>H</i>: <i>μ</i> = −1</span><span class="ans"><span class="bl s"></span></span></li>
+      <li><span class="n">3.</span><span class="eq w90"><i>X</i> ∼ N(<i>μ</i>, 1) &nbsp;·&nbsp; <i>H</i>: <i>μ</i> &gt; 2</span><span class="ans"><span class="bl s"></span></span></li>
+      <li><span class="n">4.</span><span class="eq w90"><i>X</i> ∼ N(<i>μ</i>, 1) &nbsp;·&nbsp; <i>H</i>: <i>μ</i> ≤ 2</span><span class="ans"><span class="bl s"></span></span></li>
+      <li><span class="n">5.</span><span class="eq w90"><i>X</i> ∼ N(<i>μ</i>, 1) &nbsp;·&nbsp; <i>H</i>: <i>μ</i> ≠ 2</span><span class="ans"><span class="bl s"></span></span></li>
+      <li><span class="n">6.</span><span class="eq w90"><i>X</i> ∼ exp(<i>θ</i>) &nbsp;·&nbsp; <i>H</i>: <i>θ</i> = 3</span><span class="ans"><span class="bl s"></span></span></li>
+      <li><span class="n">7.</span><span class="eq w90"><i>X</i> ∼ exp(<i>θ</i>) &nbsp;·&nbsp; <i>H</i>: <i>θ</i> ∈ {1, 3}</span><span class="ans"><span class="bl s"></span></span></li>
+      <li><span class="n">8.</span><span class="eq w90"><i>X</i> ∼ exp(<i>θ</i>) &nbsp;·&nbsp; <i>H</i>: <i>θ</i> ≥ 3</span><span class="ans"><span class="bl s"></span></span></li>
+      <li><span class="n">9.</span><span class="eq w90"><i>X</i> ∼ N(<i>μ</i>, <i>σ</i><sup>2</sup>), <i>σ</i><sup>2</sup> = 4 conhecido &nbsp;·&nbsp; <i>H</i>: <i>μ</i> = 0</span><span class="ans"><span class="bl s"></span></span></li>
+      <li><span class="n">10.</span><span class="eq w90"><i>X</i> ∼ N(<i>μ</i>, <i>σ</i><sup>2</sup>), <i>σ</i><sup>2</sup> desconhecido &nbsp;·&nbsp; <i>H</i>: <i>μ</i> = 0</span><span class="ans"><span class="bl s"></span></span></li>
+      <li class="sub">Nos itens 11 e 12, <i>μ</i> e <i>σ</i><sup>2</sup> são os dois desconhecidos.</li>
+      <li><span class="n">11.</span><span class="eq w90"><i>X</i> ∼ N(<i>μ</i>, <i>σ</i><sup>2</sup>) &nbsp;·&nbsp; <i>H</i>: <i>μ</i> = 0 e <i>σ</i><sup>2</sup> = 4</span><span class="ans"><span class="bl s"></span></span></li>
+      <li><span class="n">12.</span><span class="eq w90"><i>X</i> ∼ N(<i>μ</i>, <i>σ</i><sup>2</sup>) &nbsp;·&nbsp; <i>H</i>: <i>σ</i><sup>2</sup> = 4</span><span class="ans"><span class="bl s"></span></span></li>
+    </ol>
+    <div class="foot">A1 · gabarito na folha G1</div>
+  </div>
+
+  <div class="half">
+    <div class="top"><span class="code">A 2</span><span class="course">MAE0301 · Inferência · Nível A: ler um teste</span></div>
+    <div class="meta"><span>Nome:</span><span>Data: __/__/__</span><span>Início: __:__ Fim: __:__</span><span>Acertos: __/12</span></div>
+    <h2>Rejeita ou não rejeita?</h2>
+    <p class="task">A função teste <i>ϕ</i> diz quando rejeitar <i>H</i><sub>0</sub>. Compare o dado com a região crítica e escreva <b>R</b> (rejeita <i>H</i><sub>0</sub>) ou <b>NR</b> (não rejeita).</p>
+    <div class="ex"><b class="tag">Exemplo</b><br>
+      <i>ϕ</i>(<b><i>x</i></b>) = 1 se <i class="bar">x</i> ≥ 2.5 e <i>ϕ</i>(<b><i>x</i></b>) = 0 caso contrário (c.c.).<br>Observado <i class="bar">x</i> = 2.7: como 2.7 ≥ 2.5, <i>ϕ</i> = 1 → <b>R</b>. &nbsp; Observado <i class="bar">x</i> = 2.1: <i>ϕ</i> = 0 → <b>NR</b>.</div>
+    <div class="dica"><b class="tag">Dica</b><br>
+      <i>ϕ</i> = 1 quer dizer “o dado caiu na região crítica”. Olhe o <b>sentido</b> (≥ ou ≤); com ≥ ou ≤ a fronteira pertence à região. Não rejeitar <i>H</i><sub>0</sub> <b>não</b> é provar <i>H</i><sub>0</sub>.</div>
+
+    <ol class="q c8">
+      <li><span class="n">1.</span><span class="eq w80"><i>ϕ</i> = 1 se <i class="bar">x</i> ≥ 2.5 &nbsp;·&nbsp; <i class="bar">x</i> = 2.9</span><span class="ans"><span class="bl s"></span></span></li>
+      <li><span class="n">2.</span><span class="eq w80"><i>ϕ</i> = 1 se <i class="bar">x</i> ≥ 2.5 &nbsp;·&nbsp; <i class="bar">x</i> = 2.4</span><span class="ans"><span class="bl s"></span></span></li>
+      <li><span class="n">3.</span><span class="eq w80"><i>ϕ</i> = 1 se <i class="bar">x</i> ≥ 2.5 &nbsp;·&nbsp; <i class="bar">x</i> = 2.5</span><span class="ans"><span class="bl s"></span></span></li>
+      <li><span class="n">4.</span><span class="eq w80"><i>ϕ</i> = 1 se <i class="bar">x</i> ≤ 2.5 &nbsp;·&nbsp; <i class="bar">x</i> = 2.9</span><span class="ans"><span class="bl s"></span></span></li>
+      <li><span class="n">5.</span><span class="eq w80"><i>ϕ</i> = 1 se <i class="bar">x</i> ≤ 2.5 &nbsp;·&nbsp; <i class="bar">x</i> = 2.4</span><span class="ans"><span class="bl s"></span></span></li>
+      <li><span class="n">6.</span><span class="eq w80"><i>ϕ</i> = 1 se ∑<i>x</i><sub><i>i</i></sub> ≤ 4 &nbsp;·&nbsp; <b><i>x</i></b> = (1, 2, 0.5)</span><span class="ans"><span class="bl s"></span></span></li>
+      <li><span class="n">7.</span><span class="eq w80"><i>ϕ</i> = 1 se ∑<i>x</i><sub><i>i</i></sub> ≤ 4 &nbsp;·&nbsp; <b><i>x</i></b> = (1, 2, 1.5)</span><span class="ans"><span class="bl s"></span></span></li>
+      <li><span class="n">8.</span><span class="eq w80"><i>ϕ</i> = 1 se ∑<i>x</i><sub><i>i</i></sub> ≥ 4 &nbsp;·&nbsp; <b><i>x</i></b> = (1, 2, 1.5)</span><span class="ans"><span class="bl s"></span></span></li>
+      <li><span class="n">9.</span><span class="eq w80"><i>ϕ</i> = 1 se |<i class="bar">x</i>| ≥ 1.96 &nbsp;·&nbsp; <i class="bar">x</i> = −2.1</span><span class="ans"><span class="bl s"></span></span></li>
+      <li><span class="n">10.</span><span class="eq w80"><i>ϕ</i> = 1 se |<i class="bar">x</i>| ≥ 1.96 &nbsp;·&nbsp; <i class="bar">x</i> = 1.5</span><span class="ans"><span class="bl s"></span></span></li>
+      <li><span class="n">11.</span><span class="eq w80"><i>ϕ</i> = 1 se <i class="bar">x</i> ≤ 1 ou <i class="bar">x</i> ≥ 3 &nbsp;·&nbsp; <i class="bar">x</i> = 2</span><span class="ans"><span class="bl s"></span></span></li>
+      <li><span class="n">12.</span><span class="eq w80"><i>ϕ</i> = 1 se <i class="bar">x</i> ≤ 1 ou <i class="bar">x</i> ≥ 3 &nbsp;·&nbsp; <i class="bar">x</i> = 0.4</span><span class="ans"><span class="bl s"></span></span></li>
+    </ol>
+    <div class="foot">A2 · gabarito na folha G1</div>
+  </div>
+</div>
+
+<!-- ======================= FOLHA 2 ======================= -->
+<div class="sheet">
+
+  <div class="half">
+    <div class="top"><span class="code">A 3</span><span class="course">MAE0301 · Inferência · Nível A: ler um teste</span></div>
+    <div class="meta"><span>Nome:</span><span>Data: __/__/__</span><span>Início: __:__ Fim: __:__</span><span>Acertos: __/11</span></div>
+    <h2>Que erro pode ter ocorrido?</h2>
+    <p class="task">Escreva <b>I</b> (erro tipo I), <b>II</b> (erro tipo II) ou <b>A</b> (acerto). Nos itens 8 a 11, escreva <i>H</i><sub>0</sub> ou <i>H</i><sub>1</sub>.</p>
+    <div class="ex"><b class="tag">Exemplo</b><br>
+      <i>H</i><sub>0</sub>: <i>θ</i> = 1 vs <i>H</i><sub>1</sub>: <i>θ</i> = 2. &nbsp; Verdade <i>θ</i> = 1 (<i>H</i><sub>0</sub> verdadeira), decisão rejeitar <i>H</i><sub>0</sub> → erro tipo <b>I</b>.<br>Verdade <i>θ</i> = 2 (<i>H</i><sub>0</sub> falsa), decisão não rejeitar <i>H</i><sub>0</sub> → erro tipo <b>II</b>.</div>
+    <div class="dica"><b class="tag">Dica</b><br>
+      Tipo I: rejeitar <i>H</i><sub>0</sub> <b>verdadeira</b>. Tipo II: não rejeitar <i>H</i><sub>0</sub> <b>falsa</b>. Com hipóteses simples, <i>α</i> = <i>P</i>(tipo I) sob <i>H</i><sub>0</sub> e <i>β</i> = <i>P</i>(tipo II) sob <i>H</i><sub>1</sub>; poder = 1&nbsp;−&nbsp;<i>β</i>; tamanho = <i>α</i>.</div>
+
+    <ol class="q c">
+      <li class="sub"><i>H</i><sub>0</sub>: <i>θ</i> = 1 &nbsp;vs&nbsp; <i>H</i><sub>1</sub>: <i>θ</i> = 2</li>
+      <li><span class="n">1.</span><span class="eq w90">verdade: <i>θ</i> = 1 &nbsp;·&nbsp; decisão: rejeitar <i>H</i><sub>0</sub></span><span class="ans"><span class="bl s"></span></span></li>
+      <li><span class="n">2.</span><span class="eq w90">verdade: <i>θ</i> = 1 &nbsp;·&nbsp; decisão: não rejeitar <i>H</i><sub>0</sub></span><span class="ans"><span class="bl s"></span></span></li>
+      <li><span class="n">3.</span><span class="eq w90">verdade: <i>θ</i> = 2 &nbsp;·&nbsp; decisão: rejeitar <i>H</i><sub>0</sub></span><span class="ans"><span class="bl s"></span></span></li>
+      <li><span class="n">4.</span><span class="eq w90">verdade: <i>θ</i> = 2 &nbsp;·&nbsp; decisão: não rejeitar <i>H</i><sub>0</sub></span><span class="ans"><span class="bl s"></span></span></li>
+      <li class="sub"><i>H</i><sub>0</sub>: <i>μ</i> ≤ 0 &nbsp;vs&nbsp; <i>H</i><sub>1</sub>: <i>μ</i> &gt; 0</li>
+      <li><span class="n">5.</span><span class="eq w90">verdade: <i>μ</i> = −1 &nbsp;·&nbsp; decisão: rejeitar <i>H</i><sub>0</sub></span><span class="ans"><span class="bl s"></span></span></li>
+      <li><span class="n">6.</span><span class="eq w90">verdade: <i>μ</i> = 0.5 &nbsp;·&nbsp; decisão: não rejeitar <i>H</i><sub>0</sub></span><span class="ans"><span class="bl s"></span></span></li>
+      <li><span class="n">7.</span><span class="eq w90">verdade: <i>μ</i> = 0 &nbsp;·&nbsp; decisão: rejeitar <i>H</i><sub>0</sub></span><span class="ans"><span class="bl s"></span></span></li>
+      <li class="sub">Sob qual hipótese se calcula?</li>
+      <li><span class="n">8.</span><span class="eq w90"><i>α</i> = <i>P</i>(erro tipo I) calcula-se sob</span><span class="ans"><span class="bl s"></span></span></li>
+      <li><span class="n">9.</span><span class="eq w90"><i>β</i> = <i>P</i>(erro tipo II) calcula-se sob</span><span class="ans"><span class="bl s"></span></span></li>
+      <li><span class="n">10.</span><span class="eq w90">o poder 1 − <i>β</i> calcula-se sob</span><span class="ans"><span class="bl s"></span></span></li>
+      <li><span class="n">11.</span><span class="eq w90">o tamanho do teste calcula-se sob</span><span class="ans"><span class="bl s"></span></span></li>
+    </ol>
+    <div class="foot">A3 · gabarito na folha G1</div>
+  </div>
+
+  <div class="half">
+    <div class="top"><span class="code">A 4</span><span class="course">MAE0301 · Inferência · Nível A: ler um teste</span></div>
+    <div class="meta"><span>Nome:</span><span>Data: __/__/__</span><span>Início: __:__ Fim: __:__</span><span>Acertos: __/10</span></div>
+    <h2>Tamanho do teste</h2>
+    <p class="task">Uma única observação <i>X</i> ∼ U(0, <i>θ</i>), com <i>H</i><sub>0</sub>: <i>θ</i> = <i>θ</i><sub>0</sub>. Calcule o tamanho <i>α</i> = <i>P</i><sub><i>θ</i><sub>0</sub></sub>(rejeitar <i>H</i><sub>0</sub>).</p>
+    <div class="ex"><b class="tag">Exemplo</b><br>
+      <i>θ</i><sub>0</sub> = 1 e <i>ϕ</i> = 1 se <i>x</i> ≥ 0.9: &nbsp; <i>α</i> = <i>P</i><sub>1</sub>(<i>X</i> ≥ 0.9) = 1 − 0.9 = <b>0.1</b>.</div>
+    <div class="dica"><b class="tag">Dica</b><br>
+      Para U(0, <i>θ</i>) e 0 ≤ <i>c</i> ≤ <i>θ</i>: &nbsp; <i>P</i><sub><i>θ</i></sub>(<i>X</i> ≤ <i>c</i>) = <span class="fr"><span><i>c</i></span><span><i>θ</i></span></span> &nbsp;e&nbsp; <i>P</i><sub><i>θ</i></sub>(<i>X</i> ≥ <i>c</i>) = 1 − <span class="fr"><span><i>c</i></span><span><i>θ</i></span></span>. O tamanho usa sempre o <i>θ</i> de <b><i>H</i><sub>0</sub></b>.</div>
+
+    <ol class="q">
+      <li><span class="n">1.</span><span class="eq w70"><i>θ</i><sub>0</sub> = 1 &nbsp;·&nbsp; <i>ϕ</i> = 1 se <i>x</i> ≥ 0.8</span><span class="ans"><i>α</i> = <span class="bl m"></span></span></li>
+      <li><span class="n">2.</span><span class="eq w70"><i>θ</i><sub>0</sub> = 1 &nbsp;·&nbsp; <i>ϕ</i> = 1 se <i>x</i> ≥ 0.95</span><span class="ans"><i>α</i> = <span class="bl m"></span></span></li>
+      <li><span class="n">3.</span><span class="eq w70"><i>θ</i><sub>0</sub> = 1 &nbsp;·&nbsp; <i>ϕ</i> = 1 se <i>x</i> ≤ 0.05</span><span class="ans"><i>α</i> = <span class="bl m"></span></span></li>
+      <li><span class="n">4.</span><span class="eq w70"><i>θ</i><sub>0</sub> = 1 &nbsp;·&nbsp; <i>ϕ</i> = 1 se <i>x</i> ≤ 0.1</span><span class="ans"><i>α</i> = <span class="bl m"></span></span></li>
+      <li><span class="n">5.</span><span class="eq w70"><i>θ</i><sub>0</sub> = 2 &nbsp;·&nbsp; <i>ϕ</i> = 1 se <i>x</i> ≥ 1.8</span><span class="ans"><i>α</i> = <span class="bl m"></span></span></li>
+      <li><span class="n">6.</span><span class="eq w70"><i>θ</i><sub>0</sub> = 2 &nbsp;·&nbsp; <i>ϕ</i> = 1 se <i>x</i> ≥ 1.9</span><span class="ans"><i>α</i> = <span class="bl m"></span></span></li>
+      <li><span class="n">7.</span><span class="eq w70"><i>θ</i><sub>0</sub> = 2 &nbsp;·&nbsp; <i>ϕ</i> = 1 se <i>x</i> ≤ 0.2</span><span class="ans"><i>α</i> = <span class="bl m"></span></span></li>
+      <li><span class="n">8.</span><span class="eq w70"><i>θ</i><sub>0</sub> = 4 &nbsp;·&nbsp; <i>ϕ</i> = 1 se <i>x</i> ≥ 3</span><span class="ans"><i>α</i> = <span class="bl m"></span></span></li>
+      <li><span class="n">9.</span><span class="eq w70"><i>θ</i><sub>0</sub> = 4 &nbsp;·&nbsp; <i>ϕ</i> = 1 se <i>x</i> ≤ 1</span><span class="ans"><i>α</i> = <span class="bl m"></span></span></li>
+      <li><span class="n">10.</span><span class="eq w70"><i>θ</i><sub>0</sub> = 1 &nbsp;·&nbsp; <i>ϕ</i> = 1 se <i>x</i> ≤ 0.1 ou <i>x</i> ≥ 0.9</span><span class="ans"><i>α</i> = <span class="bl m"></span></span></li>
+    </ol>
+    <div class="foot">A4 · gabarito na folha G2</div>
+  </div>
+</div>
+
+<!-- ======================= FOLHA 3 ======================= -->
+<div class="sheet">
+
+  <div class="half">
+    <div class="top"><span class="code">A 5</span><span class="course">MAE0301 · Inferência · Nível A: ler um teste</span></div>
+    <div class="meta"><span>Nome:</span><span>Data: __/__/__</span><span>Início: __:__ Fim: __:__</span><span>Acertos: __/10</span></div>
+    <h2>Erro tipo II e poder</h2>
+    <p class="task">Uma única observação <i>X</i> ∼ U(0, <i>θ</i>), com <i>H</i><sub>0</sub>: <i>θ</i> = 1 vs <i>H</i><sub>1</sub>: <i>θ</i> = <i>θ</i><sub>1</sub>. Calcule o poder <i>P</i><sub><i>θ</i><sub>1</sub></sub>(rejeitar <i>H</i><sub>0</sub>) e <i>β</i> = 1 − poder.</p>
+    <div class="ex"><b class="tag">Exemplo</b><br>
+      <i>θ</i><sub>1</sub> = 2 e <i>ϕ</i> = 1 se <i>x</i> ≥ 0.9: &nbsp; poder = <i>P</i><sub>2</sub>(<i>X</i> ≥ 0.9) = 1 − <span class="fr"><span>0.9</span><span>2</span></span> = <b>0.55</b>; &nbsp; <i>β</i> = <b>0.45</b>.</div>
+    <div class="dica"><b class="tag">Dica</b><br>
+      O poder é a mesma probabilidade de rejeitar, agora com o <i>θ</i> de <b><i>H</i><sub>1</sub></b>. Erro típico: repetir <i>θ</i><sub>0</sub>. Se <i>c</i> &gt; <i>θ</i>, então <i>P</i><sub><i>θ</i></sub>(<i>X</i> ≥ <i>c</i>) = 0 e <i>P</i><sub><i>θ</i></sub>(<i>X</i> ≤ <i>c</i>) = 1.</div>
+
+    <ol class="q">
+      <li><span class="n">1.</span><span class="eq w60"><i>θ</i><sub>1</sub> = 2 &nbsp;·&nbsp; <i>ϕ</i> = 1 se <i>x</i> ≥ 0.8</span><span class="ans">poder = <span class="bl"></span> <i>β</i> = <span class="bl"></span></span></li>
+      <li><span class="n">2.</span><span class="eq w60"><i>θ</i><sub>1</sub> = 2 &nbsp;·&nbsp; <i>ϕ</i> = 1 se <i>x</i> ≥ 0.95</span><span class="ans">poder = <span class="bl"></span> <i>β</i> = <span class="bl"></span></span></li>
+      <li><span class="n">3.</span><span class="eq w60"><i>θ</i><sub>1</sub> = 2 &nbsp;·&nbsp; <i>ϕ</i> = 1 se <i>x</i> ≤ 0.05</span><span class="ans">poder = <span class="bl"></span> <i>β</i> = <span class="bl"></span></span></li>
+      <li><span class="n">4.</span><span class="eq w60"><i>θ</i><sub>1</sub> = 2 &nbsp;·&nbsp; <i>ϕ</i> = 1 se <i>x</i> ≤ 0.1</span><span class="ans">poder = <span class="bl"></span> <i>β</i> = <span class="bl"></span></span></li>
+      <li><span class="n">5.</span><span class="eq w60"><i>θ</i><sub>1</sub> = 4 &nbsp;·&nbsp; <i>ϕ</i> = 1 se <i>x</i> ≥ 0.8</span><span class="ans">poder = <span class="bl"></span> <i>β</i> = <span class="bl"></span></span></li>
+      <li><span class="n">6.</span><span class="eq w60"><i>θ</i><sub>1</sub> = 4 &nbsp;·&nbsp; <i>ϕ</i> = 1 se <i>x</i> ≥ 0.95</span><span class="ans">poder = <span class="bl"></span> <i>β</i> = <span class="bl"></span></span></li>
+      <li><span class="n">7.</span><span class="eq w60"><i>θ</i><sub>1</sub> = 4 &nbsp;·&nbsp; <i>ϕ</i> = 1 se <i>x</i> ≤ 0.05</span><span class="ans">poder = <span class="bl"></span> <i>β</i> = <span class="bl"></span></span></li>
+      <li><span class="n">8.</span><span class="eq w60"><i>θ</i><sub>1</sub> = 0.5 &nbsp;·&nbsp; <i>ϕ</i> = 1 se <i>x</i> ≤ 0.05</span><span class="ans">poder = <span class="bl"></span> <i>β</i> = <span class="bl"></span></span></li>
+      <li><span class="n">9.</span><span class="eq w60"><i>θ</i><sub>1</sub> = 0.5 &nbsp;·&nbsp; <i>ϕ</i> = 1 se <i>x</i> ≥ 0.8</span><span class="ans">poder = <span class="bl"></span> <i>β</i> = <span class="bl"></span></span></li>
+      <li><span class="n">10.</span><span class="eq w60"><i>θ</i><sub>1</sub> = 0.5 &nbsp;·&nbsp; <i>ϕ</i> = 1 se <i>x</i> ≤ 0.1</span><span class="ans">poder = <span class="bl"></span> <i>β</i> = <span class="bl"></span></span></li>
+    </ol>
+    <div class="foot">A5 · gabarito na folha G2</div>
+  </div>
+
+  <div class="half">
+    <div class="top"><span class="code">A 6</span><span class="course">MAE0301 · Inferência · Nível A: ler um teste</span></div>
+    <div class="meta"><span>Nome:</span><span>Data: __/__/__</span><span>Início: __:__ Fim: __:__</span><span>Acertos: __/12</span></div>
+    <h2>Função poder, tamanho e nível</h2>
+    <p class="task">Uma única observação <i>X</i> ∼ U(0, <i>θ</i>) e <i>ϕ</i> = 1 se <i>x</i> ≥ 0.9. A função poder é <i>π</i>(<i>θ</i>) = <i>P</i><sub><i>θ</i></sub>(<i>X</i> ≥ 0.9). Calcule.</p>
+    <div class="ex"><b class="tag">Exemplo</b><br>
+      <i>π</i>(1.5) = 1 − <span class="fr"><span>0.9</span><span>1.5</span></span> = 1 − 0.6 = <b>0.4</b>. &nbsp; Se <i>θ</i> &lt; 0.9, a região <i>x</i> ≥ 0.9 é impossível e <i>π</i>(<i>θ</i>) = 0.</div>
+    <div class="dica"><b class="tag">Dica</b><br>
+      <b>Tamanho</b> <i>α</i>: sup<sub><i>θ</i>∈Θ<sub>0</sub></sub> <i>π</i>(<i>θ</i>) <b>=</b> <i>α</i>. &nbsp; <b>Nível</b> <i>α</i>: sup<sub><i>θ</i>∈Θ<sub>0</sub></sub> <i>π</i>(<i>θ</i>) <b>≤</b> <i>α</i>. Todo teste de tamanho <i>α</i> tem nível <i>α</i>; a recíproca não vale.</div>
+
+    <ol class="q c8">
+      <li><span class="n">1.</span><span class="eq w34"><i>π</i>(0.5) =</span><span class="ans"><span class="bl m"></span></span></li>
+      <li><span class="n">2.</span><span class="eq w34"><i>π</i>(0.9) =</span><span class="ans"><span class="bl m"></span></span></li>
+      <li><span class="n">3.</span><span class="eq w34"><i>π</i>(1) =</span><span class="ans"><span class="bl m"></span></span></li>
+      <li><span class="n">4.</span><span class="eq w34"><i>π</i>(1.8) =</span><span class="ans"><span class="bl m"></span></span></li>
+      <li><span class="n">5.</span><span class="eq w34"><i>π</i>(3) =</span><span class="ans"><span class="bl m"></span></span></li>
+      <li><span class="n">6.</span><span class="eq w34"><i>π</i>(9) =</span><span class="ans"><span class="bl m"></span></span></li>
+      <li class="sub">Agora <i>H</i><sub>0</sub>: <i>θ</i> ≤ 1 vs <i>H</i><sub>1</sub>: <i>θ</i> &gt; 1. Nos itens 8 a 12, circule S (sim) ou N (não).</li>
+      <li><span class="n">7.</span><span class="eq w80">O supremo de <i>π</i>(<i>θ</i>) em <i>θ</i> ≤ 1 é atingido em <i>θ</i> =</span><span class="ans"><span class="bl s"></span></span></li>
+      <li><span class="n">8.</span><span class="eq w80">O teste tem tamanho 0.1?</span><span class="ans"><span class="opt">S &nbsp;&nbsp; N</span></span></li>
+      <li><span class="n">9.</span><span class="eq w80">O teste tem nível de significância 0.1?</span><span class="ans"><span class="opt">S &nbsp;&nbsp; N</span></span></li>
+      <li><span class="n">10.</span><span class="eq w80">O teste tem nível de significância 0.2?</span><span class="ans"><span class="opt">S &nbsp;&nbsp; N</span></span></li>
+      <li><span class="n">11.</span><span class="eq w80">O teste tem tamanho 0.2?</span><span class="ans"><span class="opt">S &nbsp;&nbsp; N</span></span></li>
+      <li><span class="n">12.</span><span class="eq w80">O teste tem nível de significância 0.05?</span><span class="ans"><span class="opt">S &nbsp;&nbsp; N</span></span></li>
+    </ol>
+    <div class="foot">A6 · gabarito na folha G2</div>
+  </div>
+</div>
+
+<!-- ======================= FOLHA 4: GABARITO ======================= -->
+<div class="sheet">
+
+  <div class="half gab">
+    <div class="top"><span class="code">G 1</span><span class="course">MAE0301 · Inferência · Nível A · GABARITO A1–A3</span></div>
+    <h3>A1 · Hipótese simples ou composta</h3>
+    <div class="cols">
+      <div><b>1.</b> <b>S</b></div>
+      <div><b>2.</b> <b>S</b></div>
+      <div><b>3.</b> <b>C</b></div>
+      <div><b>4.</b> <b>C</b></div>
+      <div><b>5.</b> <b>C</b></div>
+      <div><b>6.</b> <b>S</b></div>
+      <div><b>7.</b> <b>C</b></div>
+      <div><b>8.</b> <b>C</b></div>
+      <div><b>9.</b> <b>S</b></div>
+      <div><b>10.</b> <b>C</b></div>
+      <div><b>11.</b> <b>S</b></div>
+      <div><b>12.</b> <b>C</b></div>
+    </div>
+    <div class="note">Compare 9 e 10: o mesmo “<i>μ</i> = 0” é simples com <i>σ</i><sup>2</sup> conhecido e composta com <i>σ</i><sup>2</sup> desconhecido, porque Θ<sub>0</sub> = {(0, <i>σ</i><sup>2</sup>): <i>σ</i><sup>2</sup> &gt; 0} tem vários pontos. Item 7: dois pontos já tornam a hipótese composta. Item 12: fixar só <i>σ</i><sup>2</sup> deixa <i>μ</i> livre.</div>
+    <h3>A2 · Rejeita ou não rejeita?</h3>
+    <div class="cols">
+      <div><b>1.</b> <b>R</b></div>
+      <div><b>2.</b> <b>NR</b></div>
+      <div><b>3.</b> <b>R</b></div>
+      <div><b>4.</b> <b>NR</b></div>
+      <div><b>5.</b> <b>R</b></div>
+      <div><b>6.</b> ∑<i>x</i><sub><i>i</i></sub> = 3.5 → <b>R</b></div>
+      <div><b>7.</b> ∑<i>x</i><sub><i>i</i></sub> = 4.5 → <b>NR</b></div>
+      <div><b>8.</b> ∑<i>x</i><sub><i>i</i></sub> = 4.5 → <b>R</b></div>
+      <div><b>9.</b> <b>R</b></div>
+      <div><b>10.</b> <b>NR</b></div>
+      <div><b>11.</b> <b>NR</b></div>
+      <div><b>12.</b> <b>R</b></div>
+    </div>
+    <div class="note">Compare 1 com 4 e 2 com 5: mesmo dado, sentido trocado, decisão trocada. Itens 9 e 12: numa região bilateral rejeita-se nas duas caudas.</div>
+    <h3>A3 · Que erro pode ter ocorrido?</h3>
+    <div class="cols">
+      <div><b>1.</b> <b>I</b></div>
+      <div><b>2.</b> <b>A</b></div>
+      <div><b>3.</b> <b>A</b></div>
+      <div><b>4.</b> <b>II</b></div>
+      <div><b>5.</b> <b>I</b></div>
+      <div><b>6.</b> <b>II</b></div>
+      <div><b>7.</b> <b>I</b></div>
+      <div><b>8.</b> <b><i>H</i><sub>0</sub></b></div>
+      <div><b>9.</b> <b><i>H</i><sub>1</sub></b></div>
+      <div><b>10.</b> <b><i>H</i><sub>1</sub></b></div>
+      <div><b>11.</b> <b><i>H</i><sub>0</sub></b></div>
+    </div>
+    <div class="note">Item 7: <i>μ</i> = 0 pertence a <i>H</i><sub>0</sub> (<i>μ</i> ≤ 0), então rejeitar é erro tipo I. Itens 8 a 11: <i>α</i> e tamanho olham para <i>H</i><sub>0</sub>; <i>β</i> e poder olham para <i>H</i><sub>1</sub>.</div>
+  </div>
+
+  <div class="half gab">
+    <div class="top"><span class="code">G 2</span><span class="course">MAE0301 · Inferência · Nível A · GABARITO A4–A6</span></div>
+    <h3>A4 · Tamanho do teste</h3>
+    <div class="cols">
+      <div><b>1.</b> <b>0.2</b></div>
+      <div><b>2.</b> <b>0.05</b></div>
+      <div><b>3.</b> <b>0.05</b></div>
+      <div><b>4.</b> <b>0.1</b></div>
+      <div><b>5.</b> <b>0.1</b></div>
+      <div><b>6.</b> <b>0.05</b></div>
+      <div><b>7.</b> <b>0.1</b></div>
+      <div><b>8.</b> <b>0.25</b></div>
+      <div><b>9.</b> <b>0.25</b></div>
+      <div><b>10.</b> <b>0.2</b></div>
+    </div>
+    <div class="note">Itens 2 e 3: regiões diferentes com o mesmo tamanho 0.05. O tamanho sozinho não diz qual teste é melhor; quem decide é o poder (folha A5).</div>
+    <h3>A5 · Erro tipo II e poder</h3>
+    <div class="cols">
+      <div><b>1.</b> poder <b>0.6</b> · <i>β</i> = <b>0.4</b></div>
+      <div><b>2.</b> poder <b>0.525</b> · <i>β</i> = <b>0.475</b></div>
+      <div><b>3.</b> poder <b>0.025</b> · <i>β</i> = <b>0.975</b></div>
+      <div><b>4.</b> poder <b>0.05</b> · <i>β</i> = <b>0.95</b></div>
+      <div><b>5.</b> poder <b>0.8</b> · <i>β</i> = <b>0.2</b></div>
+      <div><b>6.</b> poder <b>0.7625</b> · <i>β</i> = <b>0.2375</b></div>
+      <div><b>7.</b> poder <b>0.0125</b> · <i>β</i> = <b>0.9875</b></div>
+      <div><b>8.</b> poder <b>0.1</b> · <i>β</i> = <b>0.9</b></div>
+      <div><b>9.</b> poder <b>0</b> · <i>β</i> = <b>1</b></div>
+      <div><b>10.</b> poder <b>0.2</b> · <i>β</i> = <b>0.8</b></div>
+    </div>
+    <div class="note">Itens 2 e 3 têm o mesmo tamanho 0.05 (folha A4), mas contra <i>θ</i><sub>1</sub> = 2 a região <i>x</i> ≥ 0.95 tem poder 0.525 e a região <i>x</i> ≤ 0.05 só 0.025. Escolher o de maior poder entre os testes de tamanho <i>α</i> ou menor, com hipóteses simples, é o que o Lema de Neyman-Pearson faz (bloco C).</div>
+    <h3>A6 · Função poder, tamanho e nível</h3>
+    <div class="cols">
+      <div><b>1.</b> <b>0</b></div>
+      <div><b>2.</b> <b>0</b></div>
+      <div><b>3.</b> <b>0.1</b></div>
+      <div><b>4.</b> <b>0.5</b></div>
+      <div><b>5.</b> <b>0.7</b></div>
+      <div><b>6.</b> <b>0.9</b></div>
+      <div><b>7.</b> <i>θ</i> = <b>1</b>, e vale <b>0.1</b></div>
+      <div><b>8.</b> <b>S</b></div>
+      <div><b>9.</b> <b>S</b></div>
+      <div><b>10.</b> <b>S</b></div>
+      <div><b>11.</b> <b>N</b></div>
+      <div><b>12.</b> <b>N</b></div>
+    </div>
+    <div class="note"><i>π</i>(<i>θ</i>) é não decrescente em <i>θ</i>, então o supremo em <i>H</i><sub>0</sub>: <i>θ</i> ≤ 1 fica na fronteira <i>θ</i> = 1. Itens 8 a 12: tamanho é “exatamente”, nível é “no máximo”.</div>
+  </div>
+</div>
+
+</body>
+</html>
