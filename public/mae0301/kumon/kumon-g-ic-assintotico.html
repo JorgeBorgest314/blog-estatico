@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>MAE0301 · Nível G · IC assintótico</title>
+<style>
+  @page { size: A4 landscape; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #888; }
+  body { font-family: "DejaVu Serif", "Liberation Serif", Georgia, serif; font-size: 10.5pt; color: #000; }
+
+  .sheet { width: 297mm; height: 209.5mm; background: #fff; display: flex; margin: 8mm auto; overflow: hidden; page-break-after: always; break-after: page; }
+  .sheet:last-child { page-break-after: auto; break-after: auto; }
+  .half { width: 148.5mm; height: 100%; padding: 9mm 10mm 8mm 10mm; display: flex; flex-direction: column; overflow: hidden; }
+  .half + .half { border-left: 1px dashed #777; }
+
+  .top { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid #000; padding-bottom: 1.5mm; }
+  .top .code { font-family: "DejaVu Sans", Arial, sans-serif; font-weight: bold; font-size: 15pt; }
+  .top .course { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 8pt; }
+  .meta { display: flex; gap: 4mm; font-family: "DejaVu Sans", Arial, sans-serif; font-size: 8pt; margin: 2mm 0 2.5mm; }
+  .meta span { flex: 1; border-bottom: 1px solid #000; padding-bottom: .5mm; white-space: nowrap; }
+  h2 { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 11.5pt; margin: 0 0 2mm; }
+  .task { margin: 0 0 2mm; font-size: 9.5pt; }
+
+  .ex, .dica { border: 1px solid #000; border-radius: 2mm; padding: 1.8mm 2.5mm; margin-bottom: 2mm; font-size: 9.3pt; line-height: 1.35; }
+  .ex { background: #f1f1f1; }
+  .dica { border-style: dashed; }
+  .ex b.tag, .dica b.tag { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 8pt; letter-spacing: .5px; text-transform: uppercase; }
+
+  ol.q { list-style: none; margin: 1mm 0 0; padding: 0; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+  ol.q li { display: flex; align-items: flex-end; gap: 2mm; min-height: 9mm; }
+  ol.q li .n { font-family: "DejaVu Sans", Arial, sans-serif; font-weight: bold; font-size: 9pt; width: 6mm; flex: none; }
+  ol.q li .eq { flex: none; min-width: 43mm; }
+  ol.q li .ans { flex: 1; display: flex; gap: 2mm; align-items: flex-end; font-size: 9pt; white-space: nowrap; }
+  .bl { display: inline-block; border-bottom: 1px solid #000; min-width: 14mm; flex: 1; height: 5mm; }
+  .bl.s { flex: none; min-width: 11mm; }
+  .opt { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 8.5pt; }
+  .sub { font-family: "DejaVu Sans", Arial, sans-serif; font-weight: bold; font-size: 9pt; margin-top: 1.5mm; border-bottom: 1px solid #999; padding-bottom: .5mm; }
+
+  ol.q li.sub { min-height: 0; display: block; }
+  ol.q.c li { min-height: 7mm; }
+  ol.v li { flex-direction: column; align-items: stretch; gap: 0; min-height: 15mm; }
+  ol.v li .l1, ol.v li .l2 { display: flex; align-items: flex-end; gap: 2mm; font-size: 9.3pt; white-space: nowrap; }
+  ol.v li .l2 { padding-left: 8mm; margin-top: 1mm; }
+
+  i { font-family: "DejaVu Serif", "Liberation Serif", Georgia, serif; }
+  .fr { display: inline-flex; flex-direction: column; text-align: center; vertical-align: middle; font-size: .85em; line-height: 1.1; margin: 0 .5mm; }
+  .fr span:first-child { border-bottom: 1px solid #000; padding: 0 .8mm; }
+  .fr span:last-child { padding: 0 .8mm; }
+  sup { font-size: .72em; line-height: 0; }
+
+  .foot { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 7pt; color: #444; text-align: right; margin-top: 1.5mm; }
+
+  .gab h2 { margin-bottom: 1.5mm; }
+  .gab h3 { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 9.5pt; margin: 2.5mm 0 1mm; border-bottom: 1px solid #000; }
+  .gab .cols { columns: 2; column-gap: 6mm; font-size: 9pt; line-height: 1.5; }
+  .gab .cols.one { columns: 1; }
+  .gab .cols div { break-inside: avoid; }
+  .gab .cols b { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 8.5pt; display: inline-block; width: 6mm; }
+  .gab .note { font-size: 8.7pt; border: 1px dashed #000; border-radius: 2mm; padding: 1.5mm 2.5mm; margin-top: 1.5mm; line-height: 1.35; }
+
+  @media print {
+    html, body { background: #fff; }
+    .sheet { margin: 0; }
+    .ex { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+
+  .rf { display: flex; align-items: center; flex: 1; min-width: 40mm; }
+  .rf .sg { flex: 1; border-top: 1.5px solid #000; height: 0; }
+  .rf .bx { width: 10mm; height: 6.5mm; border: 1px solid #000; text-align: center; line-height: 6mm; font-size: 12pt; flex: none; }
+  .rf .pt { min-width: 7.5mm; height: 7.5mm; border: 1.5px solid #000; border-radius: 4mm; text-align: center; line-height: 6.8mm; font-size: 8pt; flex: none; padding: 0 1mm; font-family: "DejaVu Sans", Arial, sans-serif; }
+  ol.q li.r { align-items: center; }
+  ol.v li .l1 { align-items: center; }
+  ol.v5 li { min-height: 13mm; }
+  ol.q.c6 li { min-height: 6.5mm; }
+
+  .mx { display: inline-grid; gap: 0 2.5mm; border-left: 1.3px solid #000; border-right: 1.3px solid #000; border-radius: 2.2mm; padding: .3mm 1.6mm; vertical-align: middle; text-align: center; font-size: .92em; line-height: 1.3; margin: 0 .6mm; flex: none; }
+  .mx.c1 { grid-template-columns: auto; } .mx.c2 { grid-template-columns: auto auto; }
+  .mx.e span { min-width: 9mm; height: 5.2mm; border-bottom: 1px dotted #666; }
+  ol.m li { min-height: 12.5mm; align-items: center; }
+  ol.m li .eq { min-width: 0; display: flex; align-items: center; gap: 1mm; white-space: nowrap; }
+  ol.m li .ans { align-items: center; }
+  .gab .cols.m div { margin-bottom: 1.2mm; }
+
+  ol.e5 li { min-height: 14.5mm; }
+  ol.e5 li .l2 { margin-top: .5mm; }
+  .tag2 { font-size: 7.5pt; font-family: "DejaVu Sans", Arial, sans-serif; color: #444; flex: none; }
+
+  ol.f6 li { min-height: 14mm; align-items: center; }
+  ol.f6 li .eq { min-width: 0; }
+  ol.f5 li { min-height: 11.6mm; }
+  ol.f5 li .ans, ol.f5 li .eq { gap: 1mm; }
+  ol.f6 li .ans { align-items: center; gap: .8mm; font-size: 8.6pt; }
+  ol.f6 .mx { margin: 0 .2mm; padding: .3mm 1.1mm; }
+
+  ol.g6 li { min-height: 20mm; }
+  ol.g6 li .l1, ol.g6 li .l2 { align-items: center; }
+  ol.g6 li .l2 { margin-top: 0; }
+  .mx sup { line-height: 1; }
+
+  ol.hv li { min-height: 0; }
+  ol.hv li .l1, ol.hv li .l2, ol.hv li .l3 { display: flex; align-items: center; gap: 1.6mm; font-size: 9.3pt; white-space: nowrap; }
+  ol.hv li .l2, ol.hv li .l3 { padding-left: 8mm; margin-top: .6mm; }
+  .fr .bk { min-width: 6mm; height: 4.6mm; border-bottom: 1px dotted #666; }
+  ol.h4 li { min-height: 10mm; }
+  ol.h4 li.sub { padding: .8mm 0; }
+
+  .gab .cols.c3 { columns: 3; } .gab .cols.c4 { columns: 4; }
+
+  ol.k6 li { min-height: 13mm; }
+  ol.k6 li .l2 { margin-top: .8mm; }
+
+  ol.n2 li { min-height: 12.5mm; }
+  ol.n2 li .l2 { margin-top: 1.4mm; }
+  ol.n2 li.sub { min-height: 0; }
+  ol.n3 li { min-height: 11.4mm; }
+  ol.n3 li .l2 { margin-top: .8mm; }
+
+  ol.q6 li { min-height: 0; margin-bottom: 2mm; }
+  ol.q6 li .l2 { margin-top: 1.6mm; }
+
+  /* ---- acréscimos de MAE0301 (não alteram as classes dos blocos de EDO) ---- */
+  sub { font-size: .72em; line-height: 0; }
+  .bar { text-decoration: overline; }
+  .ss { display: inline-flex; flex-direction: column; font-size: .66em; line-height: 1; vertical-align: .62em; margin-left: .2mm; text-align: left; white-space: nowrap; }
+  .ss span:first-child { margin-bottom: 0; }
+  ol.q li .eq.w { min-width: 0; }
+  ol.q li .eq.w60 { min-width: 60mm; } ol.q li .eq.w70 { min-width: 70mm; } ol.q li .eq.w80 { min-width: 80mm; } ol.q li .eq.w90 { min-width: 90mm; }
+  ol.q li .eq.w28 { min-width: 28mm; } ol.q li .eq.w34 { min-width: 34mm; } ol.q li .eq.w50 { min-width: 50mm; }
+  ol.v li .l3 { display: flex; align-items: flex-end; gap: 2mm; font-size: 9.3pt; white-space: nowrap; padding-left: 8mm; margin-top: 1mm; }
+  ol.v3 li { min-height: 21mm; }
+  ol.v13 li { min-height: 13mm; } ol.v12 li { min-height: 12mm; } ol.v11 li { min-height: 11mm; }
+  ol.q.c8 li { min-height: 8mm; }
+  .bl.m { flex: none; min-width: 20mm; } .bl.l { flex: none; min-width: 32mm; }
+  .qt { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 8pt; border: 1px solid #000; border-radius: 2mm; padding: 1mm 2.5mm; margin-bottom: 2mm; line-height: 1.45; }
+  .gab .cols b { width: auto; }
+  .gab .cols div > b:first-child { width: 6mm; }
+
+  /* ---- bloco G ---- */
+  .ss { vertical-align: .62em; } .ss span:first-child { margin-bottom: 0; }   /* expoente acima da linha, índice abaixo */
+  ol.q li .eq.w100 { min-width: 100mm; }
+  ol.gv li { min-height: 11mm; }
+  ol.g6 li { min-height: 16mm; }
+  ol.g6 li .l1, ol.g6 li .l2, ol.g6 li .l3 { align-items: flex-end; }
+  ol.g6 li .l2 { margin-top: 1mm; }
+</style>
+</head>
+<body>
+
+<!-- ======================= FOLHA 1 ======================= -->
+<div class="sheet">
+
+  <div class="half">
+    <div class="top"><span class="code">G 1</span><span class="course">MAE0301 · Inferência · Nível G: IC assintótico</span></div>
+    <div class="meta"><span>Nome:</span><span>Data: __/__/__</span><span>Início: __:__ Fim: __:__</span><span>Acertos: __/9</span></div>
+    <h2>Informação de Fisher de uma observação</h2>
+    <p class="task">Derive log <i>f</i> duas vezes em <i>θ</i> e calcule <i>I</i><span class="ss"><span>0</span><span><i>F</i></span></span>(<i>θ</i>) = E[−(2ª derivada)]. Nos itens 7 a 9 use a esperança dada.</p>
+    <div class="ex"><b class="tag">Exemplo</b><br>
+      <i>X</i> ∼ exp(<i>θ</i>): &nbsp; log <i>f</i> = log <i>θ</i> − <i>θ</i><i>x</i>. &nbsp; 1ª derivada: 1/<i>θ</i> − <i>x</i>. &nbsp; 2ª derivada: −1/<i>θ</i><sup>2</sup>. &nbsp; <i>I</i><span class="ss"><span>0</span><span><i>F</i></span></span>(<i>θ</i>) = E[−(−1/<i>θ</i><sup>2</sup>)] = <b>1/<i>θ</i><sup>2</sup></b>.</div>
+    <div class="dica"><b class="tag">Dica</b><br>
+      <i>I</i><span class="ss"><span>0</span><span><i>F</i></span></span>(<i>θ</i>) é a informação de <b>uma</b> observação. Termos sem <i>θ</i> somem na 1ª derivada; termos lineares em <i>θ</i>, na 2ª. A informação é a esperança da 2ª derivada com o <b>sinal trocado</b>: se der número negativo, faltou o menos.</div>
+
+    <ol class="q v gv">
+      <li><div class="l1"><span class="n">1.</span><span>log <i>f</i> = log <i>θ</i> − <i>θ</i><i>x</i><sup>2</sup> + log(2<i>x</i>)</span></div><div class="l2"><span>2ª derivada:</span><span class="bl"></span><span><i>I</i><span class="ss"><span>0</span><span><i>F</i></span></span>(<i>θ</i>) =</span><span class="bl"></span></div></li>
+      <li><div class="l1"><span class="n">2.</span><span>log <i>f</i> = log <i>θ</i> + (<i>θ</i> − 1) log <i>x</i></span></div><div class="l2"><span>2ª derivada:</span><span class="bl"></span><span><i>I</i><span class="ss"><span>0</span><span><i>F</i></span></span>(<i>θ</i>) =</span><span class="bl"></span></div></li>
+      <li><div class="l1"><span class="n">3.</span><span>log <i>f</i> = 2 log <i>θ</i> − <i>θ</i><i>x</i> + log <i>x</i></span></div><div class="l2"><span>2ª derivada:</span><span class="bl"></span><span><i>I</i><span class="ss"><span>0</span><span><i>F</i></span></span>(<i>θ</i>) =</span><span class="bl"></span></div></li>
+      <li><div class="l1"><span class="n">4.</span><span>log <i>f</i> = 3 log <i>θ</i> − <i>θ</i><i>x</i> + log(<i>x</i><sup>2</sup>/2)</span></div><div class="l2"><span>2ª derivada:</span><span class="bl"></span><span><i>I</i><span class="ss"><span>0</span><span><i>F</i></span></span>(<i>θ</i>) =</span><span class="bl"></span></div></li>
+      <li><div class="l1"><span class="n">5.</span><span>log <i>f</i> = 2 log <i>θ</i> − (<i>θ</i> + 1) log <i>x</i> + log(log <i>x</i>)</span></div><div class="l2"><span>2ª derivada:</span><span class="bl"></span><span><i>I</i><span class="ss"><span>0</span><span><i>F</i></span></span>(<i>θ</i>) =</span><span class="bl"></span></div></li>
+      <li><div class="l1"><span class="n">6.</span><span>log <i>f</i> = −½(<i>x</i> − <i>θ</i>)<sup>2</sup> − log √(2π)</span></div><div class="l2"><span>2ª derivada:</span><span class="bl"></span><span><i>I</i><span class="ss"><span>0</span><span><i>F</i></span></span>(<i>θ</i>) =</span><span class="bl"></span></div></li>
+      <li><div class="l1"><span class="n">7.</span><span>log <i>f</i> = <i>x</i> log <i>θ</i> + (1 − <i>x</i>) log(1 − <i>θ</i>) &nbsp;·&nbsp; E(<i>X</i>) = <i>θ</i></span></div><div class="l2"><span>2ª derivada:</span><span class="bl"></span><span><i>I</i><span class="ss"><span>0</span><span><i>F</i></span></span>(<i>θ</i>) =</span><span class="bl"></span></div></li>
+      <li><div class="l1"><span class="n">8.</span><span>log <i>f</i> = log <i>θ</i> + <i>x</i> log(1 − <i>θ</i>) &nbsp;·&nbsp; E(<i>X</i>) = (1 − <i>θ</i>)/<i>θ</i></span></div><div class="l2"><span>2ª derivada:</span><span class="bl"></span><span><i>I</i><span class="ss"><span>0</span><span><i>F</i></span></span>(<i>θ</i>) =</span><span class="bl"></span></div></li>
+      <li><div class="l1"><span class="n">9.</span><span>log <i>f</i> = −½ log <i>θ</i> − <i>x</i><sup>2</sup>/(2<i>θ</i>) − log √(2π) &nbsp;·&nbsp; E(<i>X</i><sup>2</sup>) = <i>θ</i></span></div><div class="l2"><span>2ª derivada:</span><span class="bl"></span><span><i>I</i><span class="ss"><span>0</span><span><i>F</i></span></span>(<i>θ</i>) =</span><span class="bl"></span></div></li>
+    </ol>
+    <div class="foot">G1 · gabarito na folha G1</div>
+  </div>
+
+  <div class="half">
+    <div class="top"><span class="code">G 2</span><span class="course">MAE0301 · Inferência · Nível G: IC assintótico</span></div>
+    <div class="meta"><span>Nome:</span><span>Data: __/__/__</span><span>Início: __:__ Fim: __:__</span><span>Acertos: __/12</span></div>
+    <h2>Erro-padrão estimado</h2>
+    <p class="task">Calcule <i>n</i>·<i>I</i><span class="ss"><span>0</span><span><i>F</i></span></span> = <i>n</i>·<i>I</i><span class="ss"><span>0</span><span><i>F</i></span></span>(<i>θ̂</i>) e o erro-padrão estimado de <i>θ̂</i>: &nbsp; e.p. = 1/√(<i>n</i>·<i>I</i><span class="ss"><span>0</span><span><i>F</i></span></span>(<i>θ̂</i>)).</p>
+    <div class="ex"><b class="tag">Exemplo</b><br>
+      <i>I</i><span class="ss"><span>0</span><span><i>F</i></span></span>(<i>θ</i>) = 1/<i>θ</i><sup>2</sup>, <i>n</i> = 100, <i>θ̂</i> = 2: &nbsp; <i>n</i>·<i>I</i><span class="ss"><span>0</span><span><i>F</i></span></span>(<i>θ̂</i>) = 100/4 = 25 &nbsp;→&nbsp; e.p. = 1/√25 = <b>0.2</b>.</div>
+    <div class="dica"><b class="tag">Dica</b><br>
+      Erros típicos: esquecer o <i>n</i> (<i>I</i><span class="ss"><span>0</span><span><i>F</i></span></span> é de <b>uma</b> observação); esquecer a <b>raiz</b>; calcular a informação em <i>θ</i> e não em <i>θ̂</i>. Atalho: se <i>I</i><span class="ss"><span>0</span><span><i>F</i></span></span>(<i>θ</i>) = <i>k</i>/<i>θ</i><sup>2</sup>, então e.p. = <i>θ̂</i>/√(<i>k</i><i>n</i>).</div>
+
+    <ol class="q c8">
+      <li><span class="n">1.</span><span class="eq w60"><i>I</i><span class="ss"><span>0</span><span><i>F</i></span></span>(<i>θ</i>) = <span class="fr"><span>1</span><span><i>θ</i><sup>2</sup></span></span>, &nbsp;<i>n</i> = 100, &nbsp;<i>θ̂</i> = 4</span><span class="ans"><span><i>n</i>·<i>I</i><span class="ss"><span>0</span><span><i>F</i></span></span> =</span><span class="bl"></span><span>e.p. =</span><span class="bl"></span></span></li>
+      <li><span class="n">2.</span><span class="eq w60"><i>I</i><span class="ss"><span>0</span><span><i>F</i></span></span>(<i>θ</i>) = <span class="fr"><span>1</span><span><i>θ</i><sup>2</sup></span></span>, &nbsp;<i>n</i> = 100, &nbsp;<i>θ̂</i> = 0.5</span><span class="ans"><span><i>n</i>·<i>I</i><span class="ss"><span>0</span><span><i>F</i></span></span> =</span><span class="bl"></span><span>e.p. =</span><span class="bl"></span></span></li>
+      <li><span class="n">3.</span><span class="eq w60"><i>I</i><span class="ss"><span>0</span><span><i>F</i></span></span>(<i>θ</i>) = <span class="fr"><span>1</span><span><i>θ</i><sup>2</sup></span></span>, &nbsp;<i>n</i> = 400, &nbsp;<i>θ̂</i> = 0.5</span><span class="ans"><span><i>n</i>·<i>I</i><span class="ss"><span>0</span><span><i>F</i></span></span> =</span><span class="bl"></span><span>e.p. =</span><span class="bl"></span></span></li>
+      <li><span class="n">4.</span><span class="eq w60"><i>I</i><span class="ss"><span>0</span><span><i>F</i></span></span>(<i>θ</i>) = <span class="fr"><span>1</span><span><i>θ</i><sup>2</sup></span></span>, &nbsp;<i>n</i> = 25, &nbsp;<i>θ̂</i> = 0.5</span><span class="ans"><span><i>n</i>·<i>I</i><span class="ss"><span>0</span><span><i>F</i></span></span> =</span><span class="bl"></span><span>e.p. =</span><span class="bl"></span></span></li>
+      <li><span class="n">5.</span><span class="eq w60"><i>I</i><span class="ss"><span>0</span><span><i>F</i></span></span>(<i>θ</i>) = <span class="fr"><span>2</span><span><i>θ</i><sup>2</sup></span></span>, &nbsp;<i>n</i> = 50, &nbsp;<i>θ̂</i> = 0.5</span><span class="ans"><span><i>n</i>·<i>I</i><span class="ss"><span>0</span><span><i>F</i></span></span> =</span><span class="bl"></span><span>e.p. =</span><span class="bl"></span></span></li>
+      <li><span class="n">6.</span><span class="eq w60"><i>I</i><span class="ss"><span>0</span><span><i>F</i></span></span>(<i>θ</i>) = <span class="fr"><span>2</span><span><i>θ</i><sup>2</sup></span></span>, &nbsp;<i>n</i> = 200, &nbsp;<i>θ̂</i> = 4</span><span class="ans"><span><i>n</i>·<i>I</i><span class="ss"><span>0</span><span><i>F</i></span></span> =</span><span class="bl"></span><span>e.p. =</span><span class="bl"></span></span></li>
+      <li><span class="n">7.</span><span class="eq w60"><i>I</i><span class="ss"><span>0</span><span><i>F</i></span></span>(<i>θ</i>) = <span class="fr"><span>3</span><span><i>θ</i><sup>2</sup></span></span>, &nbsp;<i>n</i> = 12, &nbsp;<i>θ̂</i> = 3</span><span class="ans"><span><i>n</i>·<i>I</i><span class="ss"><span>0</span><span><i>F</i></span></span> =</span><span class="bl"></span><span>e.p. =</span><span class="bl"></span></span></li>
+      <li><span class="n">8.</span><span class="eq w60"><i>I</i><span class="ss"><span>0</span><span><i>F</i></span></span>(<i>θ</i>) = <span class="fr"><span>1</span><span><i>θ</i>(1 − <i>θ</i>)</span></span>, &nbsp;<i>n</i> = 100, &nbsp;<i>θ̂</i> = 0.5</span><span class="ans"><span><i>n</i>·<i>I</i><span class="ss"><span>0</span><span><i>F</i></span></span> =</span><span class="bl"></span><span>e.p. =</span><span class="bl"></span></span></li>
+      <li><span class="n">9.</span><span class="eq w60"><i>I</i><span class="ss"><span>0</span><span><i>F</i></span></span>(<i>θ</i>) = <span class="fr"><span>1</span><span><i>θ</i>(1 − <i>θ</i>)</span></span>, &nbsp;<i>n</i> = 100, &nbsp;<i>θ̂</i> = 0.2</span><span class="ans"><span><i>n</i>·<i>I</i><span class="ss"><span>0</span><span><i>F</i></span></span> =</span><span class="bl"></span><span>e.p. =</span><span class="bl"></span></span></li>
+      <li><span class="n">10.</span><span class="eq w60"><i>I</i><span class="ss"><span>0</span><span><i>F</i></span></span>(<i>θ</i>) = <span class="fr"><span>1</span><span><i>θ</i>(1 − <i>θ</i>)</span></span>, &nbsp;<i>n</i> = 400, &nbsp;<i>θ̂</i> = 0.8</span><span class="ans"><span><i>n</i>·<i>I</i><span class="ss"><span>0</span><span><i>F</i></span></span> =</span><span class="bl"></span><span>e.p. =</span><span class="bl"></span></span></li>
+      <li><span class="n">11.</span><span class="eq w60"><i>I</i><span class="ss"><span>0</span><span><i>F</i></span></span>(<i>θ</i>) = <span class="fr"><span>1</span><span>2<i>θ</i><sup>2</sup></span></span>, &nbsp;<i>n</i> = 50, &nbsp;<i>θ̂</i> = 3</span><span class="ans"><span><i>n</i>·<i>I</i><span class="ss"><span>0</span><span><i>F</i></span></span> =</span><span class="bl"></span><span>e.p. =</span><span class="bl"></span></span></li>
+      <li><span class="n">12.</span><span class="eq w60"><i>I</i><span class="ss"><span>0</span><span><i>F</i></span></span>(<i>θ</i>) = 1, &nbsp;<i>n</i> = 25, &nbsp;<i>θ̂</i> = 2</span><span class="ans"><span><i>n</i>·<i>I</i><span class="ss"><span>0</span><span><i>F</i></span></span> =</span><span class="bl"></span><span>e.p. =</span><span class="bl"></span></span></li>
+    </ol>
+    <div class="foot">G2 · gabarito na folha G1</div>
+  </div>
+</div>
+
+<!-- ======================= FOLHA 2 ======================= -->
+<div class="sheet">
+
+  <div class="half">
+    <div class="top"><span class="code">G 3</span><span class="course">MAE0301 · Inferência · Nível G: IC assintótico</span></div>
+    <div class="meta"><span>Nome:</span><span>Data: __/__/__</span><span>Início: __:__ Fim: __:__</span><span>Acertos: __/9</span></div>
+    <h2>Intervalo: estimativa ± margem</h2>
+    <p class="task">Calcule a margem <i>z</i><sub><i>α</i>/2</sub> × e.p. e o intervalo IC(<i>θ</i>; <i>γ</i>) = [<i>θ̂</i> − margem; <i>θ̂</i> + margem], com <i>α</i> = 1 − <i>γ</i>.</p>
+    <div class="ex"><b class="tag">Exemplo</b><br>
+      <i>θ̂</i> = 2, e.p. = 0.2, <i>γ</i> = 0.95: &nbsp; <i>α</i>/2 = 0.025 e <i>z</i><sub>0.025</sub> = 1.96. &nbsp; Margem = 1.96 × 0.2 = 0.392. &nbsp; IC(<i>θ</i>; 0.95) = [2 − 0.392; 2 + 0.392] = <b>[1.608; 2.392]</b>.</div>
+    <div class="dica"><b class="tag">Dica</b><br>
+      <i>γ</i> = 0.90 → <i>z</i><sub>0.05</sub> = 1.645; &nbsp; <i>γ</i> = 0.95 → <i>z</i><sub>0.025</sub> = 1.96; &nbsp; <i>γ</i> = 0.99 → <i>z</i><sub>0.005</sub> = 2.576. Erro típico: usar <i>z</i><sub><i>α</i></sub> no lugar de <i>z</i><sub><i>α</i>/2</sub>. O coeficiente de confiança é <b>aproximadamente</b> <i>γ</i> (<i>n</i> grande).</div>
+
+    <ol class="q v gv">
+      <li><div class="l1"><span class="n">1.</span><span><i>θ̂</i> = 4 &nbsp;·&nbsp; e.p. = 0.2 &nbsp;·&nbsp; <i>γ</i> = 0.95</span></div><div class="l2"><span>margem =</span><span class="bl"></span><span>IC(<i>θ</i>; <i>γ</i>) = [</span><span class="bl"></span><span>;</span><span class="bl"></span><span>]</span></div></li>
+      <li><div class="l1"><span class="n">2.</span><span><i>θ̂</i> = 4 &nbsp;·&nbsp; e.p. = 0.1 &nbsp;·&nbsp; <i>γ</i> = 0.95</span></div><div class="l2"><span>margem =</span><span class="bl"></span><span>IC(<i>θ</i>; <i>γ</i>) = [</span><span class="bl"></span><span>;</span><span class="bl"></span><span>]</span></div></li>
+      <li><div class="l1"><span class="n">3.</span><span><i>θ̂</i> = 0.5 &nbsp;·&nbsp; e.p. = 0.1 &nbsp;·&nbsp; <i>γ</i> = 0.95</span></div><div class="l2"><span>margem =</span><span class="bl"></span><span>IC(<i>θ</i>; <i>γ</i>) = [</span><span class="bl"></span><span>;</span><span class="bl"></span><span>]</span></div></li>
+      <li><div class="l1"><span class="n">4.</span><span><i>θ̂</i> = 0.5 &nbsp;·&nbsp; e.p. = 0.05 &nbsp;·&nbsp; <i>γ</i> = 0.95</span></div><div class="l2"><span>margem =</span><span class="bl"></span><span>IC(<i>θ</i>; <i>γ</i>) = [</span><span class="bl"></span><span>;</span><span class="bl"></span><span>]</span></div></li>
+      <li><div class="l1"><span class="n">5.</span><span><i>θ̂</i> = 0.5 &nbsp;·&nbsp; e.p. = 0.025 &nbsp;·&nbsp; <i>γ</i> = 0.95</span></div><div class="l2"><span>margem =</span><span class="bl"></span><span>IC(<i>θ</i>; <i>γ</i>) = [</span><span class="bl"></span><span>;</span><span class="bl"></span><span>]</span></div></li>
+      <li><div class="l1"><span class="n">6.</span><span><i>θ̂</i> = 0.5 &nbsp;·&nbsp; e.p. = 0.1 &nbsp;·&nbsp; <i>γ</i> = 0.90</span></div><div class="l2"><span>margem =</span><span class="bl"></span><span>IC(<i>θ</i>; <i>γ</i>) = [</span><span class="bl"></span><span>;</span><span class="bl"></span><span>]</span></div></li>
+      <li><div class="l1"><span class="n">7.</span><span><i>θ̂</i> = 2 &nbsp;·&nbsp; e.p. = 0.2 &nbsp;·&nbsp; <i>γ</i> = 0.90</span></div><div class="l2"><span>margem =</span><span class="bl"></span><span>IC(<i>θ</i>; <i>γ</i>) = [</span><span class="bl"></span><span>;</span><span class="bl"></span><span>]</span></div></li>
+      <li><div class="l1"><span class="n">8.</span><span><i>θ̂</i> = 2 &nbsp;·&nbsp; e.p. = 0.2 &nbsp;·&nbsp; <i>γ</i> = 0.99</span></div><div class="l2"><span>margem =</span><span class="bl"></span><span>IC(<i>θ</i>; <i>γ</i>) = [</span><span class="bl"></span><span>;</span><span class="bl"></span><span>]</span></div></li>
+      <li><div class="l1"><span class="n">9.</span><span><i>θ̂</i> = 2 &nbsp;·&nbsp; e.p. = 0.1 &nbsp;·&nbsp; <i>γ</i> = 0.99</span></div><div class="l2"><span>margem =</span><span class="bl"></span><span>IC(<i>θ</i>; <i>γ</i>) = [</span><span class="bl"></span><span>;</span><span class="bl"></span><span>]</span></div></li>
+    </ol>
+    <div class="foot">G3 · gabarito na folha G1</div>
+  </div>
+
+  <div class="half">
+    <div class="top"><span class="code">G 4</span><span class="course">MAE0301 · Inferência · Nível G: IC assintótico</span></div>
+    <div class="meta"><span>Nome:</span><span>Data: __/__/__</span><span>Início: __:__ Fim: __:__</span><span>Acertos: __/9</span></div>
+    <h2>Método delta</h2>
+    <p class="task">Para estimar <i>g</i>(<i>θ</i>) usa-se <i>g</i>(<i>θ̂</i>). Calcule <i>g</i>(<i>θ̂</i>), |<i>g</i>′(<i>θ̂</i>)| e o erro-padrão de <i>g</i>(<i>θ̂</i>), que é |<i>g</i>′(<i>θ̂</i>)| × (e.p. de <i>θ̂</i>).</p>
+    <div class="ex"><b class="tag">Exemplo</b><br>
+      <i>g</i>(<i>θ</i>) = 1/<i>θ</i>, <i>θ̂</i> = 2, e.p. de <i>θ̂</i> = 0.2: &nbsp; <i>g</i>(<i>θ̂</i>) = 0.5; &nbsp; <i>g</i>′(<i>θ</i>) = −1/<i>θ</i><sup>2</sup>, logo |<i>g</i>′(<i>θ̂</i>)| = 0.25; &nbsp; e.p. de <i>g</i>(<i>θ̂</i>) = 0.25 × 0.2 = <b>0.05</b>. &nbsp; IC(<i>g</i>(<i>θ</i>); 0.95) = 0.5 ± 1.96 × 0.05 = [0.402; 0.598].</div>
+    <div class="dica"><b class="tag">Dica</b><br>
+      IC(<i>g</i>(<i>θ</i>); <i>γ</i>) = <i>g</i>(<i>θ̂</i>) ± <i>z</i><sub><i>α</i>/2</sub> × |<i>g</i>′(<i>θ̂</i>)| × (e.p. de <i>θ̂</i>), para <i>n</i> grande e <i>g</i>′(<i>θ</i>) ≠ 0. O slide escreve <i>g</i>′(<i>θ̂</i>); o módulo mantém a margem positiva quando <i>g</i> é decrescente. Erro típico: não multiplicar por |<i>g</i>′(<i>θ̂</i>)|.</div>
+
+    <ol class="q v gv">
+      <li><div class="l1"><span class="n">1.</span><span><i>g</i>(<i>θ</i>) = 1/<i>θ</i> &nbsp;·&nbsp; <i>θ̂</i> = 4 &nbsp;·&nbsp; e.p. de <i>θ̂</i> = 0.4</span></div><div class="l2"><span><i>g</i>(<i>θ̂</i>) =</span><span class="bl"></span><span>|<i>g</i>′(<i>θ̂</i>)| =</span><span class="bl"></span><span>e.p. de <i>g</i>(<i>θ̂</i>) =</span><span class="bl"></span></div></li>
+      <li><div class="l1"><span class="n">2.</span><span><i>g</i>(<i>θ</i>) = 1/<i>θ</i> &nbsp;·&nbsp; <i>θ̂</i> = 0.5 &nbsp;·&nbsp; e.p. de <i>θ̂</i> = 0.05</span></div><div class="l2"><span><i>g</i>(<i>θ̂</i>) =</span><span class="bl"></span><span>|<i>g</i>′(<i>θ̂</i>)| =</span><span class="bl"></span><span>e.p. de <i>g</i>(<i>θ̂</i>) =</span><span class="bl"></span></div></li>
+      <li><div class="l1"><span class="n">3.</span><span><i>g</i>(<i>θ</i>) = <i>θ</i><sup>2</sup> &nbsp;·&nbsp; <i>θ̂</i> = 2 &nbsp;·&nbsp; e.p. de <i>θ̂</i> = 0.2</span></div><div class="l2"><span><i>g</i>(<i>θ̂</i>) =</span><span class="bl"></span><span>|<i>g</i>′(<i>θ̂</i>)| =</span><span class="bl"></span><span>e.p. de <i>g</i>(<i>θ̂</i>) =</span><span class="bl"></span></div></li>
+      <li><div class="l1"><span class="n">4.</span><span><i>g</i>(<i>θ</i>) = <i>θ</i><sup>2</sup> &nbsp;·&nbsp; <i>θ̂</i> = 0.5 &nbsp;·&nbsp; e.p. de <i>θ̂</i> = 0.05</span></div><div class="l2"><span><i>g</i>(<i>θ̂</i>) =</span><span class="bl"></span><span>|<i>g</i>′(<i>θ̂</i>)| =</span><span class="bl"></span><span>e.p. de <i>g</i>(<i>θ̂</i>) =</span><span class="bl"></span></div></li>
+      <li><div class="l1"><span class="n">5.</span><span><i>g</i>(<i>θ</i>) = 2<i>θ</i> &nbsp;·&nbsp; <i>θ̂</i> = 2 &nbsp;·&nbsp; e.p. de <i>θ̂</i> = 0.2</span></div><div class="l2"><span><i>g</i>(<i>θ̂</i>) =</span><span class="bl"></span><span>|<i>g</i>′(<i>θ̂</i>)| =</span><span class="bl"></span><span>e.p. de <i>g</i>(<i>θ̂</i>) =</span><span class="bl"></span></div></li>
+      <li><div class="l1"><span class="n">6.</span><span><i>g</i>(<i>θ</i>) = log <i>θ</i> &nbsp;·&nbsp; <i>θ̂</i> = 2 &nbsp;·&nbsp; e.p. de <i>θ̂</i> = 0.2</span></div><div class="l2"><span><i>g</i>(<i>θ̂</i>) =</span><span class="bl"></span><span>|<i>g</i>′(<i>θ̂</i>)| =</span><span class="bl"></span><span>e.p. de <i>g</i>(<i>θ̂</i>) =</span><span class="bl"></span></div></li>
+      <li><div class="l1"><span class="n">7.</span><span><i>g</i>(<i>θ</i>) = <i>θ</i>(1 − <i>θ</i>) &nbsp;·&nbsp; <i>θ̂</i> = 0.2 &nbsp;·&nbsp; e.p. de <i>θ̂</i> = 0.04</span></div><div class="l2"><span><i>g</i>(<i>θ̂</i>) =</span><span class="bl"></span><span>|<i>g</i>′(<i>θ̂</i>)| =</span><span class="bl"></span><span>e.p. de <i>g</i>(<i>θ̂</i>) =</span><span class="bl"></span></div></li>
+      <li><div class="l1"><span class="n">8.</span><span><i>g</i>(<i>θ</i>) = <i>θ</i>(1 − <i>θ</i>) &nbsp;·&nbsp; <i>θ̂</i> = 0.8 &nbsp;·&nbsp; e.p. de <i>θ̂</i> = 0.04</span></div><div class="l2"><span><i>g</i>(<i>θ̂</i>) =</span><span class="bl"></span><span>|<i>g</i>′(<i>θ̂</i>)| =</span><span class="bl"></span><span>e.p. de <i>g</i>(<i>θ̂</i>) =</span><span class="bl"></span></div></li>
+      <li><div class="l1"><span class="n">9.</span><span><i>g</i>(<i>θ</i>) = <i>θ</i>(1 − <i>θ</i>) &nbsp;·&nbsp; <i>θ̂</i> = 0.5 &nbsp;·&nbsp; e.p. de <i>θ̂</i> = 0.05</span></div><div class="l2"><span><i>g</i>(<i>θ̂</i>) =</span><span class="bl"></span><span>|<i>g</i>′(<i>θ̂</i>)| =</span><span class="bl"></span><span>e.p. de <i>g</i>(<i>θ̂</i>) =</span><span class="bl"></span></div></li>
+    </ol>
+    <div class="foot">G4 · gabarito na folha G2</div>
+  </div>
+</div>
+
+<!-- ======================= FOLHA 3 ======================= -->
+<div class="sheet">
+
+  <div class="half">
+    <div class="top"><span class="code">G 5</span><span class="course">MAE0301 · Inferência · Nível G: IC assintótico</span></div>
+    <div class="meta"><span>Nome:</span><span>Data: __/__/__</span><span>Início: __:__ Fim: __:__</span><span>Acertos: __/12</span></div>
+    <h2>Exato ou aproximado?</h2>
+    <p class="task">Circule <b>E</b> se o coeficiente de confiança do intervalo é exato para todo <i>n</i>, ou <b>A</b> se é aproximado (só para <i>n</i> grande).</p>
+    <div class="ex"><b class="tag">Exemplo</b><br>
+      <i>X</i> ∼ exp(<i>θ</i>). &nbsp; Pelo pivô 2<i>θ</i>∑<i>X</i><sub><i>i</i></sub> ∼ <i>χ</i><span class="ss"><span>2</span><span>2<i>n</i></span></span>, que vale para todo <i>n</i> → <b>E</b>. &nbsp; Pelo EMV, com √<i>n</i>(<i>θ̂</i> − <i>θ</i>)/<i>θ̂</i> aproximadamente N(0, 1) para <i>n</i> grande → <b>A</b>.</div>
+    <div class="dica"><b class="tag">Dica</b><br>
+      <b>Exato</b>: o pivô tem distribuição conhecida para todo <i>n</i>. <b>Aproximado</b>: a distribuição do pivô vem do TCL ou da normalidade assintótica do EMV. Aproximado é o <b>coeficiente de confiança</b>, não os limites.</div>
+
+    <ol class="q c8">
+      <li><span class="n">1.</span><span class="eq w100">exp(<i>θ</i>): IC pelo pivô 2<i>θ</i>∑<i>X</i><sub><i>i</i></sub> ∼ <i>χ</i><span class="ss"><span>2</span><span>2<i>n</i></span></span></span><span class="ans"><span class="opt">E &nbsp;&nbsp; A</span></span></li>
+      <li><span class="n">2.</span><span class="eq w100">exp(<i>θ</i>): IC <span class="fr"><span>1</span><span><i class="bar">X</i></span></span> ± <i>z</i><sub><i>α</i>/2</sub> <span class="fr"><span>1</span><span>√<i>n</i> <i class="bar">X</i></span></span></span><span class="ans"><span class="opt">E &nbsp;&nbsp; A</span></span></li>
+      <li><span class="n">3.</span><span class="eq w100">N(<i>μ</i>, <i>σ</i><sup>2</sup>), <i>σ</i><sup>2</sup> conhecido: <i class="bar">X</i> ± <i>z</i><sub><i>α</i>/2</sub> <span class="fr"><span><i>σ</i></span><span>√<i>n</i></span></span></span><span class="ans"><span class="opt">E &nbsp;&nbsp; A</span></span></li>
+      <li><span class="n">4.</span><span class="eq w100">Distribuição desconhecida, <i>σ</i><sup>2</sup> conhecido: <i class="bar">X</i> ± <i>z</i><sub><i>α</i>/2</sub> <span class="fr"><span><i>σ</i></span><span>√<i>n</i></span></span></span><span class="ans"><span class="opt">E &nbsp;&nbsp; A</span></span></li>
+      <li><span class="n">5.</span><span class="eq w100">N(<i>μ</i>, <i>σ</i><sup>2</sup>), <i>σ</i><sup>2</sup> desconhecido: <i class="bar">X</i> ± <i>t</i><sub><i>n</i> − 1, <i>α</i>/2</sub> <span class="fr"><span><i>S</i></span><span>√<i>n</i></span></span></span><span class="ans"><span class="opt">E &nbsp;&nbsp; A</span></span></li>
+      <li><span class="n">6.</span><span class="eq w100">Distribuição desconhecida, <i>σ</i><sup>2</sup> desconhecido: <i class="bar">X</i> ± <i>z</i><sub><i>α</i>/2</sub> <span class="fr"><span><i>σ̂</i><sub><i>n</i></sub></span><span>√<i>n</i></span></span></span><span class="ans"><span class="opt">E &nbsp;&nbsp; A</span></span></li>
+      <li><span class="n">7.</span><span class="eq w100">Bernoulli(<i>θ</i>): <i>θ̂</i> ± <i>z</i><sub><i>α</i>/2</sub> √(<i>θ̂</i>(1 − <i>θ̂</i>)/<i>n</i>)</span><span class="ans"><span class="opt">E &nbsp;&nbsp; A</span></span></li>
+      <li><span class="n">8.</span><span class="eq w100">U(0, <i>θ</i>): IC pelo pivô <i>X</i><sub>(<i>n</i>)</sub>/<i>θ</i></span><span class="ans"><span class="opt">E &nbsp;&nbsp; A</span></span></li>
+      <li class="sub">Verdadeiro (V) ou falso (F)?</li>
+      <li><span class="n">9.</span><span class="eq w100">No IC assintótico, os limites é que são aproximados.</span><span class="ans"><span class="opt">V &nbsp;&nbsp; F</span></span></li>
+      <li><span class="n">10.</span><span class="eq w100">No IC assintótico, <i>P</i>(<i>θ</i> ∈ IC) → <i>γ</i> quando <i>n</i> → ∞.</span><span class="ans"><span class="opt">V &nbsp;&nbsp; F</span></span></li>
+      <li><span class="n">11.</span><span class="eq w100">Slutsky justifica trocar <i>σ</i> por <i>σ̂</i><sub><i>n</i></sub> no pivô.</span><span class="ans"><span class="opt">V &nbsp;&nbsp; F</span></span></li>
+      <li><span class="n">12.</span><span class="eq w100">Trocar <i>I</i><span class="ss"><span>0</span><span><i>F</i></span></span>(<i>θ</i>) por <i>I</i><span class="ss"><span>0</span><span><i>F</i></span></span>(<i>θ̂</i>) usa a consistência do EMV.</span><span class="ans"><span class="opt">V &nbsp;&nbsp; F</span></span></li>
+    </ol>
+    <div class="foot">G5 · gabarito na folha G2</div>
+  </div>
+
+  <div class="half">
+    <div class="top"><span class="code">G 6</span><span class="course">MAE0301 · Inferência · Nível G: IC assintótico</span></div>
+    <div class="meta"><span>Nome:</span><span>Data: __/__/__</span><span>Início: __:__ Fim: __:__</span><span>Acertos: __/5</span></div>
+    <h2>Intervalo assintótico completo</h2>
+    <p class="task">Amostra aleatória de tamanho <i>n</i>. Ache o EMV <i>θ̂</i>, a informação de Fisher de uma observação, o erro-padrão e o intervalo aproximado.</p>
+    <div class="ex"><b class="tag">Exemplo</b><br>
+      Modelo A, <i>n</i> = 200, <i class="bar">x</i> = 1, <i>γ</i> = 0.95: &nbsp; ℓ(<i>θ</i>) = 2<i>n</i> log <i>θ</i> − <i>θ</i>∑<i>x</i><sub><i>i</i></sub> + <i>c</i> → <i>θ̂</i> = 2<i>n</i>/∑<i>x</i><sub><i>i</i></sub> = 2/<i class="bar">x</i> = 2. &nbsp; <i>I</i><span class="ss"><span>0</span><span><i>F</i></span></span>(<i>θ</i>) = 2/<i>θ</i><sup>2</sup> → e.p. = <i>θ̂</i>/√(2<i>n</i>) = 2/20 = 0.1. &nbsp; IC(<i>θ</i>; 0.95) = 2 ± 1.96 × 0.1 = <b>[1.804; 2.196]</b>.</div>
+    <div class="dica"><b class="tag">Dica</b><br>
+      Roteiro: (1) EMV (se ℓ(<i>θ</i>) = <i>k</i><i>n</i> log <i>θ</i> − <i>θ</i><i>T</i> + <i>c</i>, então <i>θ̂</i> = <i>k</i><i>n</i>/<i>T</i>); (2) <i>I</i><span class="ss"><span>0</span><span><i>F</i></span></span>(<i>θ</i>); (3) e.p. = 1/√(<i>n</i>·<i>I</i><span class="ss"><span>0</span><span><i>F</i></span></span>(<i>θ̂</i>)); (4) <i>θ̂</i> ± <i>z</i><sub><i>α</i>/2</sub> × e.p., com coeficiente aproximadamente <i>γ</i> (<i>n</i> grande).</div>
+    <div class="qt">Modelo A: <i>f</i>(<i>x</i>; <i>θ</i>) = <i>θ</i><sup>2</sup><i>x</i><i>e</i><sup>−<i>θ</i><i>x</i></sup>, <i>x</i> &gt; 0. &nbsp; Modelo B: <i>f</i>(<i>x</i>; <i>θ</i>) = 2<i>θ</i><i>x</i><i>e</i><sup>−<i>θ</i><i>x</i>²</sup>, <i>x</i> &gt; 0.<br>Quantis para o item 4: &nbsp; <i>χ</i><span class="ss"><span>2</span><span>200, 0.975</span></span> = 162.73 &nbsp;·&nbsp; <i>χ</i><span class="ss"><span>2</span><span>200, 0.025</span></span> = 241.06</div>
+    <ol class="q v g6">
+      <li><div class="l1"><span class="n">1.</span><span>Modelo A &nbsp;·&nbsp; <i>n</i> = 200 &nbsp;·&nbsp; <i class="bar">x</i> = 4 &nbsp;·&nbsp; <i>γ</i> = 0.95</span></div><div class="l2"><span><i>θ̂</i> =</span><span class="bl"></span><span><i>I</i><span class="ss"><span>0</span><span><i>F</i></span></span>(<i>θ</i>) =</span><span class="bl"></span><span>e.p. =</span><span class="bl"></span></div><div class="l3"><span>IC(<i>θ</i>; <i>γ</i>) = [</span><span class="bl"></span><span>;</span><span class="bl"></span><span>]</span></div></li>
+      <li><div class="l1"><span class="n">2.</span><span>Modelo A &nbsp;·&nbsp; <i>n</i> = 50 &nbsp;·&nbsp; <i class="bar">x</i> = 4 &nbsp;·&nbsp; <i>γ</i> = 0.95</span></div><div class="l2"><span><i>θ̂</i> =</span><span class="bl"></span><span><i>I</i><span class="ss"><span>0</span><span><i>F</i></span></span>(<i>θ</i>) =</span><span class="bl"></span><span>e.p. =</span><span class="bl"></span></div><div class="l3"><span>IC(<i>θ</i>; <i>γ</i>) = [</span><span class="bl"></span><span>;</span><span class="bl"></span><span>]</span></div></li>
+      <li><div class="l1"><span class="n">3.</span><span>Modelo B &nbsp;·&nbsp; <i>n</i> = 100 &nbsp;·&nbsp; ∑<i>x</i><sub><i>i</i></sub><sup>2</sup> = 50 &nbsp;·&nbsp; <i>γ</i> = 0.95</span></div><div class="l2"><span><i>θ̂</i> =</span><span class="bl"></span><span><i>I</i><span class="ss"><span>0</span><span><i>F</i></span></span>(<i>θ</i>) =</span><span class="bl"></span><span>e.p. =</span><span class="bl"></span></div><div class="l3"><span>IC(<i>θ</i>; <i>γ</i>) = [</span><span class="bl"></span><span>;</span><span class="bl"></span><span>]</span></div></li>
+      <li><div class="l1"><span class="n">4.</span><span>Modelo B, dados do item 3. Dica: <i>X</i><sup>2</sup> ∼ exp(<i>θ</i>). Intervalo <b>exato</b>, <i>γ</i> = 0.95.</span></div><div class="l2"><span>pivô:</span><span class="bl"></span><span>∼ <i>χ</i><sup>2</sup> com</span><span class="bl s"></span><span>g.l.</span></div><div class="l3"><span>IC exato = [</span><span class="bl"></span><span>;</span><span class="bl"></span><span>]</span></div></li>
+      <li><div class="l1"><span class="n">5.</span><span>Modelo A, dados do item 2. Agora <i>g</i>(<i>θ</i>) = 2/<i>θ</i> = E(<i>X</i>), com <i>γ</i> = 0.95.</span></div><div class="l2"><span><i>g</i>(<i>θ̂</i>) =</span><span class="bl"></span><span>|<i>g</i>′(<i>θ̂</i>)| =</span><span class="bl"></span><span>e.p. de <i>g</i>(<i>θ̂</i>) =</span><span class="bl"></span></div><div class="l3"><span>IC(<i>g</i>(<i>θ</i>); <i>γ</i>) = [</span><span class="bl"></span><span>;</span><span class="bl"></span><span>]</span></div></li>
+    </ol>
+    <div class="foot">G6 · gabarito na folha G2</div>
+  </div>
+</div>
+
+<!-- ======================= FOLHA 4: GABARITO ======================= -->
+<div class="sheet">
+
+  <div class="half gab">
+    <div class="top"><span class="code">G 1</span><span class="course">MAE0301 · Inferência · Nível G · GABARITO G1–G3</span></div>
+    <h3>G1 · Informação de Fisher de uma observação</h3>
+    <div class="cols">
+      <div><b>1.</b> −1/<i>θ</i><sup>2</sup> &nbsp;·&nbsp; <b>1/<i>θ</i><sup>2</sup></b></div>
+      <div><b>2.</b> −1/<i>θ</i><sup>2</sup> &nbsp;·&nbsp; <b>1/<i>θ</i><sup>2</sup></b></div>
+      <div><b>3.</b> −2/<i>θ</i><sup>2</sup> &nbsp;·&nbsp; <b>2/<i>θ</i><sup>2</sup></b></div>
+      <div><b>4.</b> −3/<i>θ</i><sup>2</sup> &nbsp;·&nbsp; <b>3/<i>θ</i><sup>2</sup></b></div>
+      <div><b>5.</b> −2/<i>θ</i><sup>2</sup> &nbsp;·&nbsp; <b>2/<i>θ</i><sup>2</sup></b></div>
+      <div><b>6.</b> −1 &nbsp;·&nbsp; <b>1</b></div>
+      <div><b>7.</b> −<i>x</i>/<i>θ</i><sup>2</sup> − (1 − <i>x</i>)/(1 − <i>θ</i>)<sup>2</sup> &nbsp;·&nbsp; 1/<i>θ</i> + 1/(1 − <i>θ</i>) = <b>1/(<i>θ</i>(1 − <i>θ</i>))</b></div>
+      <div><b>8.</b> −1/<i>θ</i><sup>2</sup> − <i>x</i>/(1 − <i>θ</i>)<sup>2</sup> &nbsp;·&nbsp; 1/<i>θ</i><sup>2</sup> + 1/(<i>θ</i>(1 − <i>θ</i>)) = <b>1/(<i>θ</i><sup>2</sup>(1 − <i>θ</i>))</b></div>
+      <div><b>9.</b> 1/(2<i>θ</i><sup>2</sup>) − <i>x</i><sup>2</sup>/<i>θ</i><sup>3</sup> &nbsp;·&nbsp; −1/(2<i>θ</i><sup>2</sup>) + 1/<i>θ</i><sup>2</sup> = <b>1/(2<i>θ</i><sup>2</sup>)</b></div>
+    </div>
+    <div class="note">Gabarito: 2ª derivada · informação. Itens 1 a 5: se log <i>f</i> = <i>k</i> log <i>θ</i> + (termos lineares em <i>θ</i>) + (termos sem <i>θ</i>), a 2ª derivada é −<i>k</i>/<i>θ</i><sup>2</sup> e a informação é <i>k</i>/<i>θ</i><sup>2</sup>; só o coeficiente de log <i>θ</i> importa (compare 3 com 5). Itens 7 a 9: sobra <i>x</i> e é preciso tomar a esperança.</div>
+    <h3>G2 · Erro-padrão estimado</h3>
+    <div class="cols">
+      <div><b>1.</b> 6.25 &nbsp;·&nbsp; e.p. <b>0.4</b></div>
+      <div><b>2.</b> 400 &nbsp;·&nbsp; e.p. <b>0.05</b></div>
+      <div><b>3.</b> 1600 &nbsp;·&nbsp; e.p. <b>0.025</b></div>
+      <div><b>4.</b> 100 &nbsp;·&nbsp; e.p. <b>0.1</b></div>
+      <div><b>5.</b> 400 &nbsp;·&nbsp; e.p. <b>0.05</b></div>
+      <div><b>6.</b> 25 &nbsp;·&nbsp; e.p. <b>0.2</b></div>
+      <div><b>7.</b> 4 &nbsp;·&nbsp; e.p. <b>0.5</b></div>
+      <div><b>8.</b> 400 &nbsp;·&nbsp; e.p. <b>0.05</b></div>
+      <div><b>9.</b> 625 &nbsp;·&nbsp; e.p. <b>0.04</b></div>
+      <div><b>10.</b> 2500 &nbsp;·&nbsp; e.p. <b>0.02</b></div>
+      <div><b>11.</b> 25/9 &nbsp;·&nbsp; e.p. <b>0.6</b></div>
+      <div><b>12.</b> 25 &nbsp;·&nbsp; e.p. <b>0.2</b></div>
+    </div>
+    <div class="note">Gabarito: <i>n</i>·<i>I</i><span class="ss"><span>0</span><span><i>F</i></span></span> · erro-padrão. Compare 4, 2 e 3 (<i>θ̂</i> = 0.5; <i>n</i> = 25, 100, 400): o erro-padrão é 0.1, 0.05, 0.025. Quadruplicar <i>n</i> divide o erro-padrão por 2, não por 4. Item 12: com <i>I</i><span class="ss"><span>0</span><span><i>F</i></span></span>(<i>θ</i>) = 1, o erro-padrão não depende de <i>θ̂</i>.</div>
+    <h3>G3 · Intervalo: estimativa ± margem</h3>
+    <div class="cols">
+      <div><b>1.</b> 0.392 &nbsp;·&nbsp; <b>[3.608; 4.392]</b></div>
+      <div><b>2.</b> 0.196 &nbsp;·&nbsp; <b>[3.804; 4.196]</b></div>
+      <div><b>3.</b> 0.196 &nbsp;·&nbsp; <b>[0.304; 0.696]</b></div>
+      <div><b>4.</b> 0.098 &nbsp;·&nbsp; <b>[0.402; 0.598]</b></div>
+      <div><b>5.</b> 0.049 &nbsp;·&nbsp; <b>[0.451; 0.549]</b></div>
+      <div><b>6.</b> 0.1645 &nbsp;·&nbsp; <b>[0.3355; 0.6645]</b></div>
+      <div><b>7.</b> 0.329 &nbsp;·&nbsp; <b>[1.671; 2.329]</b></div>
+      <div><b>8.</b> 0.5152 &nbsp;·&nbsp; <b>[1.4848; 2.5152]</b></div>
+      <div><b>9.</b> 0.2576 &nbsp;·&nbsp; <b>[1.7424; 2.2576]</b></div>
+    </div>
+    <div class="note">Gabarito: margem · intervalo. Itens 3, 4 e 5: dividir o erro-padrão por 2 divide a margem por 2. Item 7, Exemplo e item 8 (mesmos <i>θ̂</i> e e.p.): aumentar <i>γ</i> alarga o intervalo, pois 1.645 &lt; 1.96 &lt; 2.576.</div>
+  </div>
+
+  <div class="half gab">
+    <div class="top"><span class="code">G 2</span><span class="course">MAE0301 · Inferência · Nível G · GABARITO G4–G6</span></div>
+    <h3>G4 · Método delta</h3>
+    <div class="cols">
+      <div><b>1.</b> 0.25 &nbsp;·&nbsp; 0.0625 &nbsp;·&nbsp; <b>0.025</b></div>
+      <div><b>2.</b> 2 &nbsp;·&nbsp; 4 &nbsp;·&nbsp; <b>0.2</b></div>
+      <div><b>3.</b> 4 &nbsp;·&nbsp; 4 &nbsp;·&nbsp; <b>0.8</b></div>
+      <div><b>4.</b> 0.25 &nbsp;·&nbsp; 1 &nbsp;·&nbsp; <b>0.05</b></div>
+      <div><b>5.</b> 4 &nbsp;·&nbsp; 2 &nbsp;·&nbsp; <b>0.4</b></div>
+      <div><b>6.</b> log 2 &nbsp;·&nbsp; 0.5 &nbsp;·&nbsp; <b>0.1</b></div>
+      <div><b>7.</b> 0.16 &nbsp;·&nbsp; 0.6 &nbsp;·&nbsp; <b>0.024</b></div>
+      <div><b>8.</b> 0.16 &nbsp;·&nbsp; 0.6 &nbsp;·&nbsp; <b>0.024</b></div>
+      <div><b>9.</b> 0.25 &nbsp;·&nbsp; 0 &nbsp;·&nbsp; <b>0</b> (ver a nota)</div>
+    </div>
+    <div class="note">Gabarito: <i>g</i>(<i>θ̂</i>) · |<i>g</i>′(<i>θ̂</i>)| · e.p. de <i>g</i>(<i>θ̂</i>). Itens 7 e 8: <i>g</i>′(<i>θ</i>) = 1 − 2<i>θ</i> vale 0.6 e −0.6; o módulo é o mesmo. Item 9: |<i>g</i>′(<i>θ̂</i>)| = 0 e o intervalo degenera num ponto; em <i>θ</i> = 1/2 a variância assintótica é nula e o método delta de primeira ordem não se aplica (Exemplo 4.6 dos slides). Item 5: <i>g</i> linear só muda a escala do erro-padrão.</div>
+    <h3>G5 · Exato ou aproximado?</h3>
+    <div class="cols">
+      <div><b>1.</b> <b>E</b> &nbsp;·&nbsp; pivô exato</div>
+      <div><b>2.</b> <b>A</b> &nbsp;·&nbsp; EMV, assintótico</div>
+      <div><b>3.</b> <b>E</b> &nbsp;·&nbsp; pivô N(0, 1) exato</div>
+      <div><b>4.</b> <b>A</b> &nbsp;·&nbsp; TCL</div>
+      <div><b>5.</b> <b>E</b> &nbsp;·&nbsp; pivô <i>t</i> exato</div>
+      <div><b>6.</b> <b>A</b> &nbsp;·&nbsp; TCL e Slutsky</div>
+      <div><b>7.</b> <b>A</b> &nbsp;·&nbsp; TCL e Slutsky</div>
+      <div><b>8.</b> <b>E</b> &nbsp;·&nbsp; pivô exato</div>
+      <div><b>9.</b> <b>F</b> &nbsp;·&nbsp; é o coeficiente</div>
+      <div><b>10.</b> <b>V</b></div>
+      <div><b>11.</b> <b>V</b></div>
+      <div><b>12.</b> <b>V</b></div>
+    </div>
+    <div class="note">Pares 1–2, 3–4 e 5–6: mesmo parâmetro; exato quando se conhece a distribuição do pivô, aproximado quando ela vem do TCL ou do EMV. Item 11: vale porque <i>σ̂</i><sub><i>n</i></sub> → <i>σ</i> em probabilidade. Item 12: usa-se também que <i>I</i><span class="ss"><span>0</span><span><i>F</i></span></span> é contínua.</div>
+    <h3>G6 · Intervalo assintótico completo</h3>
+    <div class="cols one">
+      <div><b>1.</b> <i>θ̂</i> = 2/<i class="bar">x</i> = 0.5 &nbsp;·&nbsp; 2/<i>θ</i><sup>2</sup> &nbsp;·&nbsp; e.p. 0.025 &nbsp;·&nbsp; <b>[0.451; 0.549]</b></div>
+      <div><b>2.</b> <i>θ̂</i> = 0.5 &nbsp;·&nbsp; 2/<i>θ</i><sup>2</sup> &nbsp;·&nbsp; e.p. 0.05 &nbsp;·&nbsp; <b>[0.402; 0.598]</b></div>
+      <div><b>3.</b> <i>θ̂</i> = <i>n</i>/∑<i>x</i><sub><i>i</i></sub><sup>2</sup> = 2 &nbsp;·&nbsp; 1/<i>θ</i><sup>2</sup> &nbsp;·&nbsp; e.p. 0.2 &nbsp;·&nbsp; <b>[1.608; 2.392]</b></div>
+      <div><b>4.</b> 2<i>θ</i>∑<i>X</i><sub><i>i</i></sub><sup>2</sup> ∼ <i>χ</i><sup>2</sup> com 200 g.l. &nbsp;·&nbsp; [162.73; 241.06]/(2∑<i>X</i><sub><i>i</i></sub><sup>2</sup>) = <b>[1.6273; 2.4106]</b></div>
+      <div><b>5.</b> <i>g</i>(<i>θ̂</i>) = 4 &nbsp;·&nbsp; |<i>g</i>′(<i>θ̂</i>)| = 2/<i>θ̂</i><sup>2</sup> = 8 &nbsp;·&nbsp; e.p. 0.4 &nbsp;·&nbsp; <b>[3.216; 4.784]</b></div>
+    </div>
+    <div class="note">Itens 1 e 2: <i>n</i> quatro vezes menor, erro-padrão dobrado. Itens 3 e 4: mesmos dados, intervalo aproximado [1.608; 2.392] e exato [1.6273; 2.4106]; com <i>n</i> = 100 quase coincidem, e só o aproximado é simétrico em torno de <i>θ̂</i> = 2. Item 5: é <i class="bar">x</i> ± <i>z</i><sub><i>α</i>/2</sub> × <i>σ̂</i><sub><i>n</i></sub>/√<i>n</i> com <i>σ̂</i><sub><i>n</i></sub> = √2/<i>θ̂</i>, pois Var(<i>X</i>) = 2/<i>θ</i><sup>2</sup>.</div>
+  </div>
+</div>
+
+</body>
+</html>

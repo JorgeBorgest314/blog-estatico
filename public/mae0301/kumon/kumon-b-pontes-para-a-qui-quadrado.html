@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>MAE0301 · Nível B · Pontes para a qui-quadrado</title>
+<style>
+  @page { size: A4 landscape; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #888; }
+  body { font-family: "DejaVu Serif", "Liberation Serif", Georgia, serif; font-size: 10.5pt; color: #000; }
+
+  .sheet { width: 297mm; height: 209.5mm; background: #fff; display: flex; margin: 8mm auto; overflow: hidden; page-break-after: always; break-after: page; }
+  .sheet:last-child { page-break-after: auto; break-after: auto; }
+  .half { width: 148.5mm; height: 100%; padding: 9mm 10mm 8mm 10mm; display: flex; flex-direction: column; overflow: hidden; }
+  .half + .half { border-left: 1px dashed #777; }
+
+  .top { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid #000; padding-bottom: 1.5mm; }
+  .top .code { font-family: "DejaVu Sans", Arial, sans-serif; font-weight: bold; font-size: 15pt; }
+  .top .course { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 8pt; }
+  .meta { display: flex; gap: 4mm; font-family: "DejaVu Sans", Arial, sans-serif; font-size: 8pt; margin: 2mm 0 2.5mm; }
+  .meta span { flex: 1; border-bottom: 1px solid #000; padding-bottom: .5mm; white-space: nowrap; }
+  h2 { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 11.5pt; margin: 0 0 2mm; }
+  .task { margin: 0 0 2mm; font-size: 9.5pt; }
+
+  .ex, .dica { border: 1px solid #000; border-radius: 2mm; padding: 1.8mm 2.5mm; margin-bottom: 2mm; font-size: 9.3pt; line-height: 1.35; }
+  .ex { background: #f1f1f1; }
+  .dica { border-style: dashed; }
+  .ex b.tag, .dica b.tag { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 8pt; letter-spacing: .5px; text-transform: uppercase; }
+
+  ol.q { list-style: none; margin: 1mm 0 0; padding: 0; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+  ol.q li { display: flex; align-items: flex-end; gap: 2mm; min-height: 9mm; }
+  ol.q li .n { font-family: "DejaVu Sans", Arial, sans-serif; font-weight: bold; font-size: 9pt; width: 6mm; flex: none; }
+  ol.q li .eq { flex: none; min-width: 43mm; }
+  ol.q li .ans { flex: 1; display: flex; gap: 2mm; align-items: flex-end; font-size: 9pt; white-space: nowrap; }
+  .bl { display: inline-block; border-bottom: 1px solid #000; min-width: 14mm; flex: 1; height: 5mm; }
+  .bl.s { flex: none; min-width: 11mm; }
+  .opt { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 8.5pt; }
+  .sub { font-family: "DejaVu Sans", Arial, sans-serif; font-weight: bold; font-size: 9pt; margin-top: 1.5mm; border-bottom: 1px solid #999; padding-bottom: .5mm; }
+
+  ol.q li.sub { min-height: 0; display: block; }
+  ol.q.c li { min-height: 7mm; }
+  ol.v li { flex-direction: column; align-items: stretch; gap: 0; min-height: 15mm; }
+  ol.v li .l1, ol.v li .l2 { display: flex; align-items: flex-end; gap: 2mm; font-size: 9.3pt; white-space: nowrap; }
+  ol.v li .l2 { padding-left: 8mm; margin-top: 1mm; }
+
+  i { font-family: "DejaVu Serif", "Liberation Serif", Georgia, serif; }
+  .fr { display: inline-flex; flex-direction: column; text-align: center; vertical-align: middle; font-size: .85em; line-height: 1.1; margin: 0 .5mm; }
+  .fr span:first-child { border-bottom: 1px solid #000; padding: 0 .8mm; }
+  .fr span:last-child { padding: 0 .8mm; }
+  sup { font-size: .72em; line-height: 0; }
+
+  .foot { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 7pt; color: #444; text-align: right; margin-top: 1.5mm; }
+
+  .gab h2 { margin-bottom: 1.5mm; }
+  .gab h3 { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 9.5pt; margin: 2.5mm 0 1mm; border-bottom: 1px solid #000; }
+  .gab .cols { columns: 2; column-gap: 6mm; font-size: 9pt; line-height: 1.5; }
+  .gab .cols.one { columns: 1; }
+  .gab .cols div { break-inside: avoid; }
+  .gab .cols b { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 8.5pt; display: inline-block; width: 6mm; }
+  .gab .note { font-size: 8.7pt; border: 1px dashed #000; border-radius: 2mm; padding: 1.5mm 2.5mm; margin-top: 1.5mm; line-height: 1.35; }
+
+  @media print {
+    html, body { background: #fff; }
+    .sheet { margin: 0; }
+    .ex { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+
+  .rf { display: flex; align-items: center; flex: 1; min-width: 40mm; }
+  .rf .sg { flex: 1; border-top: 1.5px solid #000; height: 0; }
+  .rf .bx { width: 10mm; height: 6.5mm; border: 1px solid #000; text-align: center; line-height: 6mm; font-size: 12pt; flex: none; }
+  .rf .pt { min-width: 7.5mm; height: 7.5mm; border: 1.5px solid #000; border-radius: 4mm; text-align: center; line-height: 6.8mm; font-size: 8pt; flex: none; padding: 0 1mm; font-family: "DejaVu Sans", Arial, sans-serif; }
+  ol.q li.r { align-items: center; }
+  ol.v li .l1 { align-items: center; }
+  ol.v5 li { min-height: 13mm; }
+  ol.q.c6 li { min-height: 6.5mm; }
+
+  .mx { display: inline-grid; gap: 0 2.5mm; border-left: 1.3px solid #000; border-right: 1.3px solid #000; border-radius: 2.2mm; padding: .3mm 1.6mm; vertical-align: middle; text-align: center; font-size: .92em; line-height: 1.3; margin: 0 .6mm; flex: none; }
+  .mx.c1 { grid-template-columns: auto; } .mx.c2 { grid-template-columns: auto auto; }
+  .mx.e span { min-width: 9mm; height: 5.2mm; border-bottom: 1px dotted #666; }
+  ol.m li { min-height: 12.5mm; align-items: center; }
+  ol.m li .eq { min-width: 0; display: flex; align-items: center; gap: 1mm; white-space: nowrap; }
+  ol.m li .ans { align-items: center; }
+  .gab .cols.m div { margin-bottom: 1.2mm; }
+
+  ol.e5 li { min-height: 14.5mm; }
+  ol.e5 li .l2 { margin-top: .5mm; }
+  .tag2 { font-size: 7.5pt; font-family: "DejaVu Sans", Arial, sans-serif; color: #444; flex: none; }
+
+  ol.f6 li { min-height: 14mm; align-items: center; }
+  ol.f6 li .eq { min-width: 0; }
+  ol.f5 li { min-height: 11.6mm; }
+  ol.f5 li .ans, ol.f5 li .eq { gap: 1mm; }
+  ol.f6 li .ans { align-items: center; gap: .8mm; font-size: 8.6pt; }
+  ol.f6 .mx { margin: 0 .2mm; padding: .3mm 1.1mm; }
+
+  ol.g6 li { min-height: 20mm; }
+  ol.g6 li .l1, ol.g6 li .l2 { align-items: center; }
+  ol.g6 li .l2 { margin-top: 0; }
+  .mx sup { line-height: 1; }
+
+  ol.hv li { min-height: 0; }
+  ol.hv li .l1, ol.hv li .l2, ol.hv li .l3 { display: flex; align-items: center; gap: 1.6mm; font-size: 9.3pt; white-space: nowrap; }
+  ol.hv li .l2, ol.hv li .l3 { padding-left: 8mm; margin-top: .6mm; }
+  .fr .bk { min-width: 6mm; height: 4.6mm; border-bottom: 1px dotted #666; }
+  ol.h4 li { min-height: 10mm; }
+  ol.h4 li.sub { padding: .8mm 0; }
+
+  .gab .cols.c3 { columns: 3; } .gab .cols.c4 { columns: 4; }
+
+  ol.k6 li { min-height: 13mm; }
+  ol.k6 li .l2 { margin-top: .8mm; }
+
+  ol.n2 li { min-height: 12.5mm; }
+  ol.n2 li .l2 { margin-top: 1.4mm; }
+  ol.n2 li.sub { min-height: 0; }
+  ol.n3 li { min-height: 11.4mm; }
+  ol.n3 li .l2 { margin-top: .8mm; }
+
+  ol.q6 li { min-height: 0; margin-bottom: 2mm; }
+  ol.q6 li .l2 { margin-top: 1.6mm; }
+
+  /* ---- acréscimos de MAE0301 (não alteram as classes dos blocos de EDO) ---- */
+  sub { font-size: .72em; line-height: 0; }
+  .bar { text-decoration: overline; }
+  .ss { display: inline-flex; flex-direction: column; font-size: .66em; line-height: 1; vertical-align: .62em; margin-left: .2mm; text-align: left; white-space: nowrap; }
+  .ss span:first-child { margin-bottom: 0; }
+  ol.q li .eq.w { min-width: 0; }
+  ol.q li .eq.w60 { min-width: 60mm; } ol.q li .eq.w70 { min-width: 70mm; } ol.q li .eq.w80 { min-width: 80mm; } ol.q li .eq.w90 { min-width: 90mm; }
+  ol.q li .eq.w28 { min-width: 28mm; } ol.q li .eq.w34 { min-width: 34mm; } ol.q li .eq.w50 { min-width: 50mm; }
+  ol.v li .l3 { display: flex; align-items: flex-end; gap: 2mm; font-size: 9.3pt; white-space: nowrap; padding-left: 8mm; margin-top: 1mm; }
+  ol.v3 li { min-height: 21mm; }
+  ol.v13 li { min-height: 13mm; } ol.v12 li { min-height: 12mm; } ol.v11 li { min-height: 11mm; }
+  ol.q.c8 li { min-height: 8mm; }
+  .bl.m { flex: none; min-width: 20mm; } .bl.l { flex: none; min-width: 32mm; }
+  .qt { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 8pt; border: 1px solid #000; border-radius: 2mm; padding: 1mm 2.5mm; margin-bottom: 2mm; line-height: 1.45; }
+  .gab .cols b { width: auto; }
+  .gab .cols div > b:first-child { width: 6mm; }
+
+  /* ---- bloco B ---- */
+  .ss { vertical-align: .62em; line-height: 1; }
+  .ss span:first-child { margin-bottom: 0; }
+  ol.b3 li { min-height: 19mm; }
+  ol.b6 li { min-height: 12.5mm; }
+</style>
+</head>
+<body>
+
+<!-- ======================= FOLHA 1 ======================= -->
+<div class="sheet">
+
+  <div class="half">
+    <div class="top"><span class="code">B 1</span><span class="course">MAE0301 · Inferência · Nível B: pontes para a qui-quadrado</span></div>
+    <div class="meta"><span>Nome:</span><span>Data: __/__/__</span><span>Início: __:__ Fim: __:__</span><span>Acertos: __/12</span></div>
+    <h2>Soma de exponenciais e de Gamas</h2>
+    <p class="task">As <i>X</i><sub><i>i</i></sub> são independentes e têm todas a mesma distribuição. Complete a distribuição da soma ∑<i>X</i><sub><i>i</i></sub> (de <i>i</i> = 1 até <i>n</i>). Notação dos slides: Gama(forma, taxa).</p>
+    <div class="ex"><b class="tag">Exemplo</b><br>
+      <i>n</i> = 5 e <i>X</i><sub><i>i</i></sub> ∼ exp(2) &nbsp;⇒&nbsp; ∑<i>X</i><sub><i>i</i></sub> ∼ Gama(<b>5</b>, <b>2</b>).<br><i>n</i> = 5 e <i>X</i><sub><i>i</i></sub> ∼ Gama(3, 2) &nbsp;⇒&nbsp; ∑<i>X</i><sub><i>i</i></sub> ∼ Gama(5 · 3, 2) = Gama(<b>15</b>, <b>2</b>).</div>
+    <div class="dica"><b class="tag">Dica</b><br>
+      Soma de <i>n</i> independentes exp(<i>θ</i>): Gama(<i>n</i>, <i>θ</i>). Soma de <i>n</i> independentes Gama(<i>k</i>, <i>θ</i>): Gama(<i>n</i><i>k</i>, <i>θ</i>). A <b>forma</b> soma; a <b>taxa</b> <i>θ</i> não muda (e tem de ser a mesma em todas as parcelas). Lembre: exp(<i>θ</i>) = Gama(1, <i>θ</i>).</div>
+
+    <ol class="q c8">
+      <li><span class="n">1.</span><span class="eq w60"><i>n</i> = 5 &nbsp;·&nbsp; <i>X</i><sub><i>i</i></sub> ∼ exp(3)</span><span class="ans"><span>∑<i>X</i><sub><i>i</i></sub> ∼ Gama(<span class="bl s"></span>, <span class="bl s"></span>)</span></span></li>
+      <li><span class="n">2.</span><span class="eq w60"><i>n</i> = 4 &nbsp;·&nbsp; <i>X</i><sub><i>i</i></sub> ∼ exp(3)</span><span class="ans"><span>∑<i>X</i><sub><i>i</i></sub> ∼ Gama(<span class="bl s"></span>, <span class="bl s"></span>)</span></span></li>
+      <li><span class="n">3.</span><span class="eq w60"><i>n</i> = 4 &nbsp;·&nbsp; <i>X</i><sub><i>i</i></sub> ∼ exp(0.5)</span><span class="ans"><span>∑<i>X</i><sub><i>i</i></sub> ∼ Gama(<span class="bl s"></span>, <span class="bl s"></span>)</span></span></li>
+      <li><span class="n">4.</span><span class="eq w60"><i>n</i> = 10 &nbsp;·&nbsp; <i>X</i><sub><i>i</i></sub> ∼ exp(0.5)</span><span class="ans"><span>∑<i>X</i><sub><i>i</i></sub> ∼ Gama(<span class="bl s"></span>, <span class="bl s"></span>)</span></span></li>
+      <li><span class="n">5.</span><span class="eq w60"><i>n</i> parcelas &nbsp;·&nbsp; <i>X</i><sub><i>i</i></sub> ∼ exp(2)</span><span class="ans"><span>∑<i>X</i><sub><i>i</i></sub> ∼ Gama(<span class="bl s"></span>, <span class="bl s"></span>)</span></span></li>
+      <li><span class="n">6.</span><span class="eq w60"><i>n</i> parcelas &nbsp;·&nbsp; <i>X</i><sub><i>i</i></sub> ∼ exp(<i>θ</i>)</span><span class="ans"><span>∑<i>X</i><sub><i>i</i></sub> ∼ Gama(<span class="bl s"></span>, <span class="bl s"></span>)</span></span></li>
+      <li><span class="n">7.</span><span class="eq w60"><i>n</i> parcelas &nbsp;·&nbsp; <i>X</i><sub><i>i</i></sub> ∼ exp(<i>θ</i><sub>0</sub>)</span><span class="ans"><span>∑<i>X</i><sub><i>i</i></sub> ∼ Gama(<span class="bl s"></span>, <span class="bl s"></span>)</span></span></li>
+      <li><span class="n">8.</span><span class="eq w60"><i>n</i> = 5 &nbsp;·&nbsp; <i>X</i><sub><i>i</i></sub> ∼ Gama(2, 3)</span><span class="ans"><span>∑<i>X</i><sub><i>i</i></sub> ∼ Gama(<span class="bl s"></span>, <span class="bl s"></span>)</span></span></li>
+      <li><span class="n">9.</span><span class="eq w60"><i>n</i> = 4 &nbsp;·&nbsp; <i>X</i><sub><i>i</i></sub> ∼ Gama(2, 3)</span><span class="ans"><span>∑<i>X</i><sub><i>i</i></sub> ∼ Gama(<span class="bl s"></span>, <span class="bl s"></span>)</span></span></li>
+      <li><span class="n">10.</span><span class="eq w60"><i>n</i> = 4 &nbsp;·&nbsp; <i>X</i><sub><i>i</i></sub> ∼ Gama(3, 3)</span><span class="ans"><span>∑<i>X</i><sub><i>i</i></sub> ∼ Gama(<span class="bl s"></span>, <span class="bl s"></span>)</span></span></li>
+      <li><span class="n">11.</span><span class="eq w60"><i>n</i> parcelas &nbsp;·&nbsp; <i>X</i><sub><i>i</i></sub> ∼ Gama(2, <i>θ</i>)</span><span class="ans"><span>∑<i>X</i><sub><i>i</i></sub> ∼ Gama(<span class="bl s"></span>, <span class="bl s"></span>)</span></span></li>
+      <li><span class="n">12.</span><span class="eq w60"><i>n</i> parcelas &nbsp;·&nbsp; <i>X</i><sub><i>i</i></sub> ∼ Gama(3, <i>θ</i><sub>0</sub>)</span><span class="ans"><span>∑<i>X</i><sub><i>i</i></sub> ∼ Gama(<span class="bl s"></span>, <span class="bl s"></span>)</span></span></li>
+    </ol>
+    <div class="foot">B1 · gabarito na folha G1</div>
+  </div>
+
+  <div class="half">
+    <div class="top"><span class="code">B 2</span><span class="course">MAE0301 · Inferência · Nível B: pontes para a qui-quadrado</span></div>
+    <div class="meta"><span>Nome:</span><span>Data: __/__/__</span><span>Início: __:__ Fim: __:__</span><span>Acertos: __/12</span></div>
+    <h2>De Gama para qui-quadrado</h2>
+    <p class="task">Se <i>T</i> ∼ Gama(<i>m</i>, <i>θ</i>), então 2<i>θ</i> · <i>T</i> ∼ <i>χ</i><sup>2</sup> com 2<i>m</i> graus de liberdade (g.l.). Complete o multiplicador e os graus de liberdade.</p>
+    <div class="ex"><b class="tag">Exemplo</b><br>
+      <i>T</i> ∼ Gama(3, 2) &nbsp;⇒&nbsp; 2 · 2 · <i>T</i> = <b>4</b><i>T</i> ∼ <i>χ</i><sup>2</sup> com <b>6</b> g.l.: multiplicador 2 × 2 = 4 e graus de liberdade 2 × 3 = 6.</div>
+    <div class="dica"><b class="tag">Dica</b><br>
+      Multiplicador = 2 × <b>taxa</b>. Graus de liberdade = 2 × <b>forma</b>. Erros típicos: usar a própria forma como g.l. (é o dobro) e multiplicar só pela taxa (falta o 2).</div>
+
+    <ol class="q c8">
+      <li><span class="n">1.</span><span class="eq w50"><i>T</i> ∼ Gama(3, 1)</span><span class="ans"><span><span class="bl s"></span> · <i>T</i> ∼ <i>χ</i><sup>2</sup> com <span class="bl s"></span> g.l.</span></span></li>
+      <li><span class="n">2.</span><span class="eq w50"><i>T</i> ∼ Gama(3, 5)</span><span class="ans"><span><span class="bl s"></span> · <i>T</i> ∼ <i>χ</i><sup>2</sup> com <span class="bl s"></span> g.l.</span></span></li>
+      <li><span class="n">3.</span><span class="eq w50"><i>T</i> ∼ Gama(4, 5)</span><span class="ans"><span><span class="bl s"></span> · <i>T</i> ∼ <i>χ</i><sup>2</sup> com <span class="bl s"></span> g.l.</span></span></li>
+      <li><span class="n">4.</span><span class="eq w50"><i>T</i> ∼ Gama(1, 5)</span><span class="ans"><span><span class="bl s"></span> · <i>T</i> ∼ <i>χ</i><sup>2</sup> com <span class="bl s"></span> g.l.</span></span></li>
+      <li><span class="n">5.</span><span class="eq w50"><i>T</i> ∼ Gama(10, 0.5)</span><span class="ans"><span><span class="bl s"></span> · <i>T</i> ∼ <i>χ</i><sup>2</sup> com <span class="bl s"></span> g.l.</span></span></li>
+      <li><span class="n">6.</span><span class="eq w50"><i>T</i> ∼ Gama(10, 0.25)</span><span class="ans"><span><span class="bl s"></span> · <i>T</i> ∼ <i>χ</i><sup>2</sup> com <span class="bl s"></span> g.l.</span></span></li>
+      <li><span class="n">7.</span><span class="eq w50"><i>T</i> ∼ Gama(<i>n</i>, 3)</span><span class="ans"><span><span class="bl s"></span> · <i>T</i> ∼ <i>χ</i><sup>2</sup> com <span class="bl s"></span> g.l.</span></span></li>
+      <li><span class="n">8.</span><span class="eq w50"><i>T</i> ∼ Gama(2<i>n</i>, 3)</span><span class="ans"><span><span class="bl s"></span> · <i>T</i> ∼ <i>χ</i><sup>2</sup> com <span class="bl s"></span> g.l.</span></span></li>
+      <li><span class="n">9.</span><span class="eq w50"><i>T</i> ∼ Gama(<i>n</i>, <i>θ</i>)</span><span class="ans"><span><span class="bl s"></span> · <i>T</i> ∼ <i>χ</i><sup>2</sup> com <span class="bl s"></span> g.l.</span></span></li>
+      <li><span class="n">10.</span><span class="eq w50"><i>T</i> ∼ Gama(2<i>n</i>, <i>θ</i>)</span><span class="ans"><span><span class="bl s"></span> · <i>T</i> ∼ <i>χ</i><sup>2</sup> com <span class="bl s"></span> g.l.</span></span></li>
+      <li><span class="n">11.</span><span class="eq w50"><i>T</i> ∼ Gama(<i>n</i>, <i>θ</i><sub>0</sub>)</span><span class="ans"><span><span class="bl s"></span> · <i>T</i> ∼ <i>χ</i><sup>2</sup> com <span class="bl s"></span> g.l.</span></span></li>
+      <li><span class="n">12.</span><span class="eq w50"><i>T</i> ∼ Gama(3<i>n</i>, <i>θ</i><sub>0</sub>)</span><span class="ans"><span><span class="bl s"></span> · <i>T</i> ∼ <i>χ</i><sup>2</sup> com <span class="bl s"></span> g.l.</span></span></li>
+    </ol>
+    <div class="foot">B2 · gabarito na folha G1</div>
+  </div>
+</div>
+
+<!-- ======================= FOLHA 2 ======================= -->
+<div class="sheet">
+
+  <div class="half">
+    <div class="top"><span class="code">B 3</span><span class="course">MAE0301 · Inferência · Nível B: pontes para a qui-quadrado</span></div>
+    <div class="meta"><span>Nome:</span><span>Data: __/__/__</span><span>Início: __:__ Fim: __:__</span><span>Acertos: __/5</span></div>
+    <h2>Usar a dica do enunciado</h2>
+    <p class="task"><i>X</i><sub>1</sub>, …, <i>X</i><sub><i>n</i></sub> é uma amostra aleatória de <i>X</i>. Escreva <i>T</i> (a soma das <i>n</i> parcelas que aparecem na dica), a distribuição de <i>T</i> e a ponte para a qui-quadrado.</p>
+    <div class="ex"><b class="tag">Exemplo</b><br>
+      <i>f</i>(<i>x</i>; <i>θ</i>) = <i>θ</i><i>x</i><sup><i>θ</i> − 1</sup>, 0 &lt; <i>x</i> &lt; 1 &nbsp;·&nbsp; dica: −log <i>X</i> ∼ exp(<i>θ</i>).<br><i>T</i> = <b>−∑log <i>X</i><sub><i>i</i></sub></b> ∼ Gama(<b><i>n</i></b>, <b><i>θ</i></b>) &nbsp;e&nbsp; <b>2<i>θ</i></b> · <i>T</i> ∼ <i>χ</i><sup>2</sup> com <b>2<i>n</i></b> g.l.</div>
+    <div class="dica"><b class="tag">Dica</b><br>
+      A dica vale para <b>uma</b> parcela: some as <i>n</i> parcelas (folha B1) e faça a ponte (B2). <i>T</i> soma as parcelas <b>da dica</b> (por exemplo −log <i>X</i><sub><i>i</i></sub>), que nem sempre são as próprias <i>X</i><sub><i>i</i></sub>.</div>
+
+    <ol class="q v b3">
+      <li><div class="l1"><span class="n">1.</span><span><i>f</i>(<i>x</i>; <i>θ</i>) = <i>θ</i>(1 − <i>x</i>)<sup><i>θ</i> − 1</sup>, &nbsp;0 &lt; <i>x</i> &lt; 1 &nbsp;·&nbsp; dica: −log(1 − <i>X</i>) ∼ exp(<i>θ</i>)</span></div><div class="l2"><span><i>T</i> = <span class="bl l"></span> ∼ Gama(<span class="bl s"></span>, <span class="bl s"></span>)</span></div><div class="l3"><span><span class="bl s"></span> · <i>T</i> ∼ <i>χ</i><sup>2</sup> com <span class="bl s"></span> g.l.</span></div></li>
+      <li><div class="l1"><span class="n">2.</span><span><i>f</i>(<i>x</i>; <i>θ</i>) = <i>θ</i>(1 + <i>x</i>)<sup>−(<i>θ</i> + 1)</sup>, &nbsp;<i>x</i> &gt; 0 &nbsp;·&nbsp; dica: log(1 + <i>X</i>) ∼ exp(<i>θ</i>)</span></div><div class="l2"><span><i>T</i> = <span class="bl l"></span> ∼ Gama(<span class="bl s"></span>, <span class="bl s"></span>)</span></div><div class="l3"><span><span class="bl s"></span> · <i>T</i> ∼ <i>χ</i><sup>2</sup> com <span class="bl s"></span> g.l.</span></div></li>
+      <li><div class="l1"><span class="n">3.</span><span><i>f</i>(<i>x</i>; <i>θ</i>) = 2<i>θ</i><i>x</i> exp{−<i>θ</i><i>x</i><sup>2</sup>}, &nbsp;<i>x</i> &gt; 0 &nbsp;·&nbsp; dica: <i>X</i><sup>2</sup> ∼ exp(<i>θ</i>)</span></div><div class="l2"><span><i>T</i> = <span class="bl l"></span> ∼ Gama(<span class="bl s"></span>, <span class="bl s"></span>)</span></div><div class="l3"><span><span class="bl s"></span> · <i>T</i> ∼ <i>χ</i><sup>2</sup> com <span class="bl s"></span> g.l.</span></div></li>
+      <li><div class="l1"><span class="n">4.</span><span><i>f</i>(<i>x</i>; <i>θ</i>) = <span class="fr"><span><i>θ</i><sup>3</sup><i>x</i><sup>2</sup></span><span>2</span></span><i>e</i><sup>−<i>θ</i><i>x</i></sup>, &nbsp;<i>x</i> &gt; 0 &nbsp;·&nbsp; dica: <i>X</i> ∼ Gama(3, <i>θ</i>)</span></div><div class="l2"><span><i>T</i> = <span class="bl l"></span> ∼ Gama(<span class="bl s"></span>, <span class="bl s"></span>)</span></div><div class="l3"><span><span class="bl s"></span> · <i>T</i> ∼ <i>χ</i><sup>2</sup> com <span class="bl s"></span> g.l.</span></div></li>
+      <li><div class="l1"><span class="n">5.</span><span><i>f</i>(<i>x</i>; <i>θ</i>) = <span class="fr"><span><i>θ</i><sup>2</sup> log <i>x</i></span><span><i>x</i><sup><i>θ</i> + 1</sup></span></span>, &nbsp;<i>x</i> &gt; 1 &nbsp;·&nbsp; dica: log <i>X</i> ∼ Gama(2, <i>θ</i>)</span></div><div class="l2"><span><i>T</i> = <span class="bl l"></span> ∼ Gama(<span class="bl s"></span>, <span class="bl s"></span>)</span></div><div class="l3"><span><span class="bl s"></span> · <i>T</i> ∼ <i>χ</i><sup>2</sup> com <span class="bl s"></span> g.l.</span></div></li>
+    </ol>
+    <div class="foot">B3 · gabarito na folha G1</div>
+  </div>
+
+  <div class="half">
+    <div class="top"><span class="code">B 4</span><span class="course">MAE0301 · Inferência · Nível B: pontes para a qui-quadrado</span></div>
+    <div class="meta"><span>Nome:</span><span>Data: __/__/__</span><span>Início: __:__ Fim: __:__</span><span>Acertos: __/12</span></div>
+    <h2>Notação de quantis superiores</h2>
+    <p class="task"><i>Z</i> ∼ N(0, 1) e <i>χ</i><span class="ss"><span>2</span><span>ν</span></span> é a qui-quadrado com ν g.l. Escreva <i>c</i> na notação de quantis superiores; nos itens da normal, dê também o valor.</p>
+    <div class="ex"><b class="tag">Exemplo</b><br>
+      <i>P</i>(<i>Z</i> ≥ <i>c</i>) = 0.05 ⇒ <i>c</i> = <i>z</i><sub>0.05</sub> = <b>1.645</b>. &nbsp; <i>P</i>(<i>χ</i><span class="ss"><span>2</span><span>8</span></span> ≥ <i>c</i>) = 0.05 ⇒ <i>c</i> = <b><i>χ</i><span class="ss"><span>2</span><span>8, 0.05</span></span></b>.<br><i>P</i>(<i>χ</i><span class="ss"><span>2</span><span>8</span></span> ≤ <i>c</i>) = 0.05 ⇒ <i>c</i> = <b><i>χ</i><span class="ss"><span>2</span><span>8, 0.95</span></span></b>: fica 0.05 à esquerda e 0.95 à direita.</div>
+    <div class="dica"><b class="tag">Dica</b><br>
+      O índice é a probabilidade à <b>direita</b>: <i>P</i>(<i>Z</i> &gt; <i>z</i><sub><i>α</i></sub>) = <i>α</i> e <i>P</i>(<i>χ</i><span class="ss"><span>2</span><span>ν</span></span> ≥ <i>χ</i><span class="ss"><span>2</span><span>ν, <i>α</i></span></span>) = <i>α</i>. Se a probabilidade dada está à <b>esquerda</b>, o índice vira 1 − <i>α</i>; na normal, por simetria, <i>c</i> = −<i>z</i><sub><i>α</i></sub>. Valores: <i>z</i><sub>0.10</sub> = 1.282, <i>z</i><sub>0.05</sub> = 1.645, <i>z</i><sub>0.025</sub> = 1.96.</div>
+
+    <ol class="q c8">
+      <li><span class="n">1.</span><span class="eq w50"><i>P</i>(<i>Z</i> ≥ <i>c</i>) = 0.025</span><span class="ans"><span><i>c</i> =</span><span class="bl"></span></span></li>
+      <li><span class="n">2.</span><span class="eq w50"><i>P</i>(<i>Z</i> ≥ <i>c</i>) = 0.10</span><span class="ans"><span><i>c</i> =</span><span class="bl"></span></span></li>
+      <li><span class="n">3.</span><span class="eq w50"><i>P</i>(<i>Z</i> ≤ <i>c</i>) = 0.05</span><span class="ans"><span><i>c</i> =</span><span class="bl"></span></span></li>
+      <li><span class="n">4.</span><span class="eq w50"><i>P</i>(<i>Z</i> ≤ <i>c</i>) = 0.025</span><span class="ans"><span><i>c</i> =</span><span class="bl"></span></span></li>
+      <li><span class="n">5.</span><span class="eq w50"><i>P</i>(|<i>Z</i>| ≥ <i>c</i>) = 0.05</span><span class="ans"><span><i>c</i> =</span><span class="bl"></span></span></li>
+      <li><span class="n">6.</span><span class="eq w50"><i>P</i>(|<i>Z</i>| ≥ <i>c</i>) = 0.10</span><span class="ans"><span><i>c</i> =</span><span class="bl"></span></span></li>
+      <li><span class="n">7.</span><span class="eq w50"><i>P</i>(<i>χ</i><span class="ss"><span>2</span><span>8</span></span> ≥ <i>c</i>) = 0.10</span><span class="ans"><span><i>c</i> =</span><span class="bl"></span></span></li>
+      <li><span class="n">8.</span><span class="eq w50"><i>P</i>(<i>χ</i><span class="ss"><span>2</span><span>6</span></span> ≥ <i>c</i>) = 0.05</span><span class="ans"><span><i>c</i> =</span><span class="bl"></span></span></li>
+      <li><span class="n">9.</span><span class="eq w50"><i>P</i>(<i>χ</i><span class="ss"><span>2</span><span>6</span></span> ≤ <i>c</i>) = 0.05</span><span class="ans"><span><i>c</i> =</span><span class="bl"></span></span></li>
+      <li><span class="n">10.</span><span class="eq w50"><i>P</i>(<i>χ</i><span class="ss"><span>2</span><span>6</span></span> ≤ <i>c</i>) = 0.10</span><span class="ans"><span><i>c</i> =</span><span class="bl"></span></span></li>
+      <li><span class="n">11.</span><span class="eq w50"><i>P</i>(<i>χ</i><span class="ss"><span>2</span><span>2<i>n</i></span></span> ≥ <i>c</i>) = <i>α</i></span><span class="ans"><span><i>c</i> =</span><span class="bl"></span></span></li>
+      <li><span class="n">12.</span><span class="eq w50"><i>P</i>(<i>χ</i><span class="ss"><span>2</span><span>2<i>n</i></span></span> ≤ <i>c</i>) = <i>α</i></span><span class="ans"><span><i>c</i> =</span><span class="bl"></span></span></li>
+    </ol>
+    <div class="foot">B4 · gabarito na folha G2</div>
+  </div>
+</div>
+
+<!-- ======================= FOLHA 3 ======================= -->
+<div class="sheet">
+
+  <div class="half">
+    <div class="top"><span class="code">B 5</span><span class="course">MAE0301 · Inferência · Nível B: pontes para a qui-quadrado</span></div>
+    <div class="meta"><span>Nome:</span><span>Data: __/__/__</span><span>Início: __:__ Fim: __:__</span><span>Acertos: __/11</span></div>
+    <h2>Isolar a constante</h2>
+    <p class="task">Sob <i>H</i><sub>0</sub>: <i>θ</i> = <i>θ</i><sub>0</sub>, um múltiplo de <i>T</i> tem distribuição qui-quadrado. Escreva a constante <i>k</i>.</p>
+    <div class="ex"><b class="tag">Exemplo</b><br>
+      6<i>T</i> ∼ <i>χ</i><span class="ss"><span>2</span><span>10</span></span> e <i>P</i><sub><i>θ</i><sub>0</sub></sub>(<i>T</i> ≤ <i>k</i>) = 0.05.<br><i>P</i><sub><i>θ</i><sub>0</sub></sub>(6<i>T</i> ≤ 6<i>k</i>) = 0.05 &nbsp;⇒&nbsp; 6<i>k</i> = <i>χ</i><span class="ss"><span>2</span><span>10, 0.95</span></span> &nbsp;⇒&nbsp; <i>k</i> = <b><i>χ</i><span class="ss"><span>2</span><span>10, 0.95</span></span>/6</b>.</div>
+    <div class="dica"><b class="tag">Dica</b><br>
+      Multiplique os dois lados pelo multiplicador (positivo: o sentido não muda), leia o quantil como na folha B4 e divida. <i>T</i> ≤ <i>k</i> é cauda <b>esquerda</b>: índice 1 − <i>α</i>. <i>T</i> ≥ <i>k</i> é cauda <b>direita</b>: índice <i>α</i>. Erro típico: esquecer de dividir pelo multiplicador.</div>
+
+    <ol class="q c8">
+      <li><span class="n">1.</span><span class="eq w70">6<i>T</i> ∼ <i>χ</i><span class="ss"><span>2</span><span>10</span></span> &nbsp;·&nbsp; <i>P</i><sub><i>θ</i><sub>0</sub></sub>(<i>T</i> ≤ <i>k</i>) = 0.10</span><span class="ans"><span><i>k</i> =</span><span class="bl"></span></span></li>
+      <li><span class="n">2.</span><span class="eq w70">6<i>T</i> ∼ <i>χ</i><span class="ss"><span>2</span><span>10</span></span> &nbsp;·&nbsp; <i>P</i><sub><i>θ</i><sub>0</sub></sub>(<i>T</i> ≥ <i>k</i>) = 0.10</span><span class="ans"><span><i>k</i> =</span><span class="bl"></span></span></li>
+      <li><span class="n">3.</span><span class="eq w70">6<i>T</i> ∼ <i>χ</i><span class="ss"><span>2</span><span>10</span></span> &nbsp;·&nbsp; <i>P</i><sub><i>θ</i><sub>0</sub></sub>(<i>T</i> ≥ <i>k</i>) = 0.05</span><span class="ans"><span><i>k</i> =</span><span class="bl"></span></span></li>
+      <li><span class="n">4.</span><span class="eq w70">4<i>T</i> ∼ <i>χ</i><span class="ss"><span>2</span><span>10</span></span> &nbsp;·&nbsp; <i>P</i><sub><i>θ</i><sub>0</sub></sub>(<i>T</i> ≥ <i>k</i>) = 0.05</span><span class="ans"><span><i>k</i> =</span><span class="bl"></span></span></li>
+      <li><span class="n">5.</span><span class="eq w70">4<i>T</i> ∼ <i>χ</i><span class="ss"><span>2</span><span>8</span></span> &nbsp;·&nbsp; <i>P</i><sub><i>θ</i><sub>0</sub></sub>(<i>T</i> ≥ <i>k</i>) = 0.05</span><span class="ans"><span><i>k</i> =</span><span class="bl"></span></span></li>
+      <li><span class="n">6.</span><span class="eq w70">4<i>T</i> ∼ <i>χ</i><span class="ss"><span>2</span><span>8</span></span> &nbsp;·&nbsp; <i>P</i><sub><i>θ</i><sub>0</sub></sub>(<i>T</i> ≤ <i>k</i>) = 0.05</span><span class="ans"><span><i>k</i> =</span><span class="bl"></span></span></li>
+      <li><span class="n">7.</span><span class="eq w70"><i>T</i> ∼ <i>χ</i><span class="ss"><span>2</span><span>8</span></span> &nbsp;·&nbsp; <i>P</i><sub><i>θ</i><sub>0</sub></sub>(<i>T</i> ≤ <i>k</i>) = 0.05</span><span class="ans"><span><i>k</i> =</span><span class="bl"></span></span></li>
+      <li><span class="n">8.</span><span class="eq w70">0.5<i>T</i> ∼ <i>χ</i><span class="ss"><span>2</span><span>8</span></span> &nbsp;·&nbsp; <i>P</i><sub><i>θ</i><sub>0</sub></sub>(<i>T</i> ≤ <i>k</i>) = 0.05</span><span class="ans"><span><i>k</i> =</span><span class="bl"></span></span></li>
+      <li><span class="n">9.</span><span class="eq w70">2<i>θ</i><sub>0</sub><i>T</i> ∼ <i>χ</i><span class="ss"><span>2</span><span>2<i>n</i></span></span> &nbsp;·&nbsp; <i>P</i><sub><i>θ</i><sub>0</sub></sub>(<i>T</i> ≤ <i>k</i>) = <i>α</i></span><span class="ans"><span><i>k</i> =</span><span class="bl"></span></span></li>
+      <li><span class="n">10.</span><span class="eq w70">2<i>θ</i><sub>0</sub><i>T</i> ∼ <i>χ</i><span class="ss"><span>2</span><span>2<i>n</i></span></span> &nbsp;·&nbsp; <i>P</i><sub><i>θ</i><sub>0</sub></sub>(<i>T</i> ≥ <i>k</i>) = <i>α</i></span><span class="ans"><span><i>k</i> =</span><span class="bl"></span></span></li>
+      <li><span class="n">11.</span><span class="eq w70">2<i>θ</i><sub>0</sub><i>T</i> ∼ <i>χ</i><span class="ss"><span>2</span><span>4<i>n</i></span></span> &nbsp;·&nbsp; <i>P</i><sub><i>θ</i><sub>0</sub></sub>(<i>T</i> ≤ <i>k</i>) = <i>α</i></span><span class="ans"><span><i>k</i> =</span><span class="bl"></span></span></li>
+    </ol>
+    <div class="foot">B5 · gabarito na folha G2</div>
+  </div>
+
+  <div class="half">
+    <div class="top"><span class="code">B 6</span><span class="course">MAE0301 · Inferência · Nível B: pontes para a qui-quadrado</span></div>
+    <div class="meta"><span>Nome:</span><span>Data: __/__/__</span><span>Início: __:__ Fim: __:__</span><span>Acertos: __/6</span></div>
+    <h2>Da dica até a constante</h2>
+    <p class="task">Amostra aleatória; o sentido da região crítica é dado. Sob <i>H</i><sub>0</sub>: <i>θ</i> = <i>θ</i><sub>0</sub>, escreva a distribuição de <i>T</i>, a ponte para a qui-quadrado e a constante <i>k</i> que dá tamanho <i>α</i>.</p>
+    <div class="ex"><b class="tag">Exemplo</b><br>
+      <i>X</i><sub><i>i</i></sub> ∼ exp(<i>θ</i>); <i>n</i> = 4; <i>θ</i><sub>0</sub> = 3; rejeita se <i>T</i> = ∑<i>X</i><sub><i>i</i></sub> ≤ <i>k</i>; <i>α</i> = 0.05.<br><i>T</i> ∼ Gama(4, 3) &nbsp;⇒&nbsp; 6<i>T</i> ∼ <i>χ</i><span class="ss"><span>2</span><span>8</span></span> &nbsp;⇒&nbsp; 6<i>k</i> = <i>χ</i><span class="ss"><span>2</span><span>8, 0.95</span></span> &nbsp;⇒&nbsp; <i>k</i> = <b><i>χ</i><span class="ss"><span>2</span><span>8, 0.95</span></span>/6</b>.</div>
+    <div class="dica"><b class="tag">Dica</b><br>
+      Sempre sob <i>H</i><sub>0</sub>: (1) distribuição de <i>T</i> (B1, B3); (2) ponte 2<i>θ</i><sub>0</sub><i>T</i> ∼ <i>χ</i><sup>2</sup> (B2); (3) isolar <i>k</i> (B4, B5). Impor <i>P</i><sub><i>θ</i><sub>0</sub></sub>(rejeitar <i>H</i><sub>0</sub>) = <i>α</i> é impor o <b>tamanho</b> (bloco A). Uma observação exp(<i>θ</i>): <i>P</i><sub><i>θ</i></sub>(<i>X</i> ≤ <i>c</i>) = 1 − <i>e</i><sup>−<i>θ</i><i>c</i></sup>.</div>
+
+    <ol class="q v b6">
+      <li><div class="l1"><span class="n">1.</span><span><i>X</i><sub><i>i</i></sub> ∼ exp(<i>θ</i>); <i>n</i> = 4; <i>θ</i><sub>0</sub> = 2; rejeita se <i>T</i> = ∑<i>X</i><sub><i>i</i></sub> ≤ <i>k</i>; <i>α</i> = 0.05</span></div><div class="l2"><span><i>T</i> ∼ Gama(<span class="bl s"></span>, <span class="bl s"></span>) &nbsp;⇒&nbsp; <span class="bl s"></span> · <i>T</i> ∼ <i>χ</i><sup>2</sup> com <span class="bl s"></span> g.l.</span></div><div class="l3"><span><i>k</i> = <span class="bl l"></span></span></div></li>
+      <li><div class="l1"><span class="n">2.</span><span><i>X</i><sub><i>i</i></sub> ∼ exp(<i>θ</i>); <i>n</i> = 4; <i>θ</i><sub>0</sub> = 2; rejeita se <i>T</i> = ∑<i>X</i><sub><i>i</i></sub> ≥ <i>k</i>; <i>α</i> = 0.05</span></div><div class="l2"><span><i>T</i> ∼ Gama(<span class="bl s"></span>, <span class="bl s"></span>) &nbsp;⇒&nbsp; <span class="bl s"></span> · <i>T</i> ∼ <i>χ</i><sup>2</sup> com <span class="bl s"></span> g.l.</span></div><div class="l3"><span><i>k</i> = <span class="bl l"></span></span></div></li>
+      <li><div class="l1"><span class="n">3.</span><span>log <i>X</i><sub><i>i</i></sub> ∼ Gama(2, <i>θ</i>); <i>n</i> = 3; <i>θ</i><sub>0</sub> = 2; rejeita se <i>T</i> = ∑log <i>X</i><sub><i>i</i></sub> ≤ <i>k</i>; <i>α</i> = 0.10</span></div><div class="l2"><span><i>T</i> ∼ Gama(<span class="bl s"></span>, <span class="bl s"></span>) &nbsp;⇒&nbsp; <span class="bl s"></span> · <i>T</i> ∼ <i>χ</i><sup>2</sup> com <span class="bl s"></span> g.l.</span></div><div class="l3"><span><i>k</i> = <span class="bl l"></span></span></div></li>
+      <li class="sub">Uma única observação <i>X</i> ∼ exp(<i>θ</i>), com <i>H</i><sub>0</sub>: <i>θ</i> = 2.</li>
+      <li><div class="l1"><span class="n">4.</span><span><i>ϕ</i> = 1 se <i>x</i> ≤ 0.1. &nbsp;Qual é o tamanho do teste?</span></div><div class="l2"><span><i>α</i> = <i>P</i><sub>2</sub>(<i>X</i> ≤ 0.1) = <span class="bl l"></span></span></div></li>
+      <li><div class="l1"><span class="n">5.</span><span><i>ϕ</i> = 1 se <i>x</i> ≤ <i>k</i>, e o tamanho deve ser <i>α</i> = 0.05.</span></div><div class="l2"><span>1 − <i>e</i><sup>−2<i>k</i></sup> = <span class="bl s"></span> &nbsp;⇒&nbsp; <i>k</i> = <span class="bl l"></span></span></div></li>
+      <li><div class="l1"><span class="n">6.</span><span><i>ϕ</i> = 1 se <i>x</i> ≥ <i>k</i>, e o tamanho deve ser <i>α</i> = 0.05.</span></div><div class="l2"><span><i>e</i><sup>−2<i>k</i></sup> = <span class="bl s"></span> &nbsp;⇒&nbsp; <i>k</i> = <span class="bl l"></span></span></div></li>
+    </ol>
+    <div class="foot">B6 · gabarito na folha G2</div>
+  </div>
+</div>
+
+<!-- ======================= FOLHA 4: GABARITO ======================= -->
+<div class="sheet">
+
+  <div class="half gab">
+    <div class="top"><span class="code">G 1</span><span class="course">MAE0301 · Inferência · Nível B · GABARITO B1–B3</span></div>
+    <h3>B1 · Soma de exponenciais e de Gamas</h3>
+    <div class="cols">
+      <div><b>1.</b> Gama(<b>5</b>, <b>3</b>)</div>
+      <div><b>2.</b> Gama(<b>4</b>, <b>3</b>)</div>
+      <div><b>3.</b> Gama(<b>4</b>, <b>0.5</b>)</div>
+      <div><b>4.</b> Gama(<b>10</b>, <b>0.5</b>)</div>
+      <div><b>5.</b> Gama(<b><i>n</i></b>, <b>2</b>)</div>
+      <div><b>6.</b> Gama(<b><i>n</i></b>, <b><i>θ</i></b>)</div>
+      <div><b>7.</b> Gama(<b><i>n</i></b>, <b><i>θ</i><sub>0</sub></b>)</div>
+      <div><b>8.</b> Gama(<b>10</b>, <b>3</b>)</div>
+      <div><b>9.</b> Gama(<b>8</b>, <b>3</b>)</div>
+      <div><b>10.</b> Gama(<b>12</b>, <b>3</b>)</div>
+      <div><b>11.</b> Gama(<b>2<i>n</i></b>, <b><i>θ</i></b>)</div>
+      <div><b>12.</b> Gama(<b>3<i>n</i></b>, <b><i>θ</i><sub>0</sub></b>)</div>
+    </div>
+    <div class="note">A forma é <i>n</i> × (forma de cada parcela); a taxa fica igual. Compare 2 com 9: trocar exp(3) por Gama(2, 3) dobra a forma. Item 7: sob <i>H</i><sub>0</sub>: <i>θ</i> = <i>θ</i><sub>0</sub> a soma é Gama(<i>n</i>, <i>θ</i><sub>0</sub>); é a distribuição usada para impor o tamanho de um teste baseado em ∑<i>X</i><sub><i>i</i></sub>.</div>
+    <h3>B2 · De Gama para qui-quadrado</h3>
+    <div class="cols">
+      <div><b>1.</b> multiplicador <b>2</b>; &nbsp;<b>6</b> g.l.</div>
+      <div><b>2.</b> multiplicador <b>10</b>; &nbsp;<b>6</b> g.l.</div>
+      <div><b>3.</b> multiplicador <b>10</b>; &nbsp;<b>8</b> g.l.</div>
+      <div><b>4.</b> multiplicador <b>10</b>; &nbsp;<b>2</b> g.l.</div>
+      <div><b>5.</b> multiplicador <b>1</b>; &nbsp;<b>20</b> g.l.</div>
+      <div><b>6.</b> multiplicador <b>0.5</b>; &nbsp;<b>20</b> g.l.</div>
+      <div><b>7.</b> multiplicador <b>6</b>; &nbsp;<b>2<i>n</i></b> g.l.</div>
+      <div><b>8.</b> multiplicador <b>6</b>; &nbsp;<b>4<i>n</i></b> g.l.</div>
+      <div><b>9.</b> multiplicador <b>2<i>θ</i></b>; &nbsp;<b>2<i>n</i></b> g.l.</div>
+      <div><b>10.</b> multiplicador <b>2<i>θ</i></b>; &nbsp;<b>4<i>n</i></b> g.l.</div>
+      <div><b>11.</b> multiplicador <b>2<i>θ</i><sub>0</sub></b>; &nbsp;<b>2<i>n</i></b> g.l.</div>
+      <div><b>12.</b> multiplicador <b>2<i>θ</i><sub>0</sub></b>; &nbsp;<b>6<i>n</i></b> g.l.</div>
+    </div>
+    <div class="note">Item 5: Gama(10, 0.5) já é a qui-quadrado com 20 g.l., porque o multiplicador é 2 × 0.5 = 1. Itens 8, 10 e 12: forma 2<i>n</i> ou 3<i>n</i> dá 4<i>n</i> ou 6<i>n</i> g.l.; é o caso de parcelas Gama(2, <i>θ</i>) ou Gama(3, <i>θ</i>) (folha B1).</div>
+    <h3>B3 · Usar a dica do enunciado</h3>
+    <div class="cols one">
+      <div><b>1.</b> <i>T</i> = <b>−∑log(1 − <i>X</i><sub><i>i</i></sub>)</b> ∼ Gama(<b><i>n</i></b>, <b><i>θ</i></b>) &nbsp;·&nbsp; <b>2<i>θ</i></b> · <i>T</i> ∼ <i>χ</i><sup>2</sup> com <b>2<i>n</i></b> g.l.</div>
+      <div><b>2.</b> <i>T</i> = <b>∑log(1 + <i>X</i><sub><i>i</i></sub>)</b> ∼ Gama(<b><i>n</i></b>, <b><i>θ</i></b>) &nbsp;·&nbsp; <b>2<i>θ</i></b> · <i>T</i> ∼ <i>χ</i><sup>2</sup> com <b>2<i>n</i></b> g.l.</div>
+      <div><b>3.</b> <i>T</i> = <b>∑<i>X</i><span class="ss"><span>2</span><span><i>i</i></span></span></b> ∼ Gama(<b><i>n</i></b>, <b><i>θ</i></b>) &nbsp;·&nbsp; <b>2<i>θ</i></b> · <i>T</i> ∼ <i>χ</i><sup>2</sup> com <b>2<i>n</i></b> g.l.</div>
+      <div><b>4.</b> <i>T</i> = <b>∑<i>X</i><sub><i>i</i></sub></b> ∼ Gama(<b>3<i>n</i></b>, <b><i>θ</i></b>) &nbsp;·&nbsp; <b>2<i>θ</i></b> · <i>T</i> ∼ <i>χ</i><sup>2</sup> com <b>6<i>n</i></b> g.l.</div>
+      <div><b>5.</b> <i>T</i> = <b>∑log <i>X</i><sub><i>i</i></sub></b> ∼ Gama(<b>2<i>n</i></b>, <b><i>θ</i></b>) &nbsp;·&nbsp; <b>2<i>θ</i></b> · <i>T</i> ∼ <i>χ</i><sup>2</sup> com <b>4<i>n</i></b> g.l.</div>
+    </div>
+    <div class="note">Nestes itens a taxa é sempre <i>θ</i> e o multiplicador é sempre 2<i>θ</i>; o que muda é a forma. Itens 4 e 5: parcela Gama(3, <i>θ</i>) ou Gama(2, <i>θ</i>) dá forma 3<i>n</i> ou 2<i>n</i>, isto é, 6<i>n</i> ou 4<i>n</i> g.l. Item 1: o sinal de menos faz parte de <i>T</i>.</div>
+  </div>
+
+  <div class="half gab">
+    <div class="top"><span class="code">G 2</span><span class="course">MAE0301 · Inferência · Nível B · GABARITO B4–B6</span></div>
+    <h3>B4 · Notação de quantis superiores</h3>
+    <div class="cols">
+      <div><b>1.</b> <i>c</i> = <i>z</i><sub>0.025</sub> = <b>1.96</b></div>
+      <div><b>2.</b> <i>c</i> = <i>z</i><sub>0.10</sub> = <b>1.282</b></div>
+      <div><b>3.</b> <i>c</i> = −<i>z</i><sub>0.05</sub> = <b>−1.645</b></div>
+      <div><b>4.</b> <i>c</i> = −<i>z</i><sub>0.025</sub> = <b>−1.96</b></div>
+      <div><b>5.</b> <i>c</i> = <i>z</i><sub>0.025</sub> = <b>1.96</b></div>
+      <div><b>6.</b> <i>c</i> = <i>z</i><sub>0.05</sub> = <b>1.645</b></div>
+      <div><b>7.</b> <i>c</i> = <i>χ</i><span class="ss"><span>2</span><span>8, 0.10</span></span></div>
+      <div><b>8.</b> <i>c</i> = <i>χ</i><span class="ss"><span>2</span><span>6, 0.05</span></span></div>
+      <div><b>9.</b> <i>c</i> = <i>χ</i><span class="ss"><span>2</span><span>6, 0.95</span></span></div>
+      <div><b>10.</b> <i>c</i> = <i>χ</i><span class="ss"><span>2</span><span>6, 0.90</span></span></div>
+      <div><b>11.</b> <i>c</i> = <i>χ</i><span class="ss"><span>2</span><span>2<i>n</i>, <i>α</i></span></span></div>
+      <div><b>12.</b> <i>c</i> = <i>χ</i><span class="ss"><span>2</span><span>2<i>n</i>, 1 − <i>α</i></span></span></div>
+    </div>
+    <div class="note">Compare 8 com 9 e 11 com 12: probabilidade à direita, índice <i>α</i>; à esquerda, índice 1 − <i>α</i>. Itens 5 e 6: em |<i>Z</i>| ≥ <i>c</i> cada cauda fica com metade da probabilidade, por isso o índice é a metade. Itens 3 e 4: <i>z</i><sub>0.95</sub> e <i>z</i><sub>0.975</sub> são os mesmos números; o costume é usar a simetria.</div>
+    <h3>B5 · Isolar a constante</h3>
+    <div class="cols">
+      <div><b>1.</b> <i>k</i> = <i>χ</i><span class="ss"><span>2</span><span>10, 0.90</span></span>/6</div>
+      <div><b>2.</b> <i>k</i> = <i>χ</i><span class="ss"><span>2</span><span>10, 0.10</span></span>/6</div>
+      <div><b>3.</b> <i>k</i> = <i>χ</i><span class="ss"><span>2</span><span>10, 0.05</span></span>/6</div>
+      <div><b>4.</b> <i>k</i> = <i>χ</i><span class="ss"><span>2</span><span>10, 0.05</span></span>/4</div>
+      <div><b>5.</b> <i>k</i> = <i>χ</i><span class="ss"><span>2</span><span>8, 0.05</span></span>/4</div>
+      <div><b>6.</b> <i>k</i> = <i>χ</i><span class="ss"><span>2</span><span>8, 0.95</span></span>/4</div>
+      <div><b>7.</b> <i>k</i> = <i>χ</i><span class="ss"><span>2</span><span>8, 0.95</span></span></div>
+      <div><b>8.</b> <i>k</i> = 2<i>χ</i><span class="ss"><span>2</span><span>8, 0.95</span></span></div>
+      <div><b>9.</b> <i>k</i> = <i>χ</i><span class="ss"><span>2</span><span>2<i>n</i>, 1 − <i>α</i></span></span>/(2<i>θ</i><sub>0</sub>)</div>
+      <div><b>10.</b> <i>k</i> = <i>χ</i><span class="ss"><span>2</span><span>2<i>n</i>, <i>α</i></span></span>/(2<i>θ</i><sub>0</sub>)</div>
+      <div><b>11.</b> <i>k</i> = <i>χ</i><span class="ss"><span>2</span><span>4<i>n</i>, 1 − <i>α</i></span></span>/(2<i>θ</i><sub>0</sub>)</div>
+    </div>
+    <div class="note">Compare 1 com 2 e 5 com 6: mesma estatística, cauda trocada, índice trocado. Item 8: dividir por 0.5 é multiplicar por 2. Os itens 9 a 11 são as constantes que aparecem nos testes dos blocos C e D.</div>
+    <h3>B6 · Da dica até a constante</h3>
+    <div class="cols one">
+      <div><b>1.</b> Gama(<b>4</b>, <b>2</b>) &nbsp;·&nbsp; <b>4</b><i>T</i> ∼ <i>χ</i><span class="ss"><span>2</span><span>8</span></span> &nbsp;·&nbsp; <i>k</i> = <b><i>χ</i><span class="ss"><span>2</span><span>8, 0.95</span></span>/4</b></div>
+      <div><b>2.</b> Gama(<b>4</b>, <b>2</b>) &nbsp;·&nbsp; <b>4</b><i>T</i> ∼ <i>χ</i><span class="ss"><span>2</span><span>8</span></span> &nbsp;·&nbsp; <i>k</i> = <b><i>χ</i><span class="ss"><span>2</span><span>8, 0.05</span></span>/4</b></div>
+      <div><b>3.</b> Gama(<b>6</b>, <b>2</b>) &nbsp;·&nbsp; <b>4</b><i>T</i> ∼ <i>χ</i><span class="ss"><span>2</span><span>12</span></span> &nbsp;·&nbsp; <i>k</i> = <b><i>χ</i><span class="ss"><span>2</span><span>12, 0.90</span></span>/4</b></div>
+      <div><b>4.</b> <i>α</i> = 1 − <i>e</i><sup>−0.2</sup> ≈ <b>0.181</b></div>
+      <div><b>5.</b> 1 − <i>e</i><sup>−2<i>k</i></sup> = <b>0.05</b> &nbsp;⇒&nbsp; <i>k</i> = −(log 0.95)/2 ≈ <b>0.0256</b></div>
+      <div><b>6.</b> <i>e</i><sup>−2<i>k</i></sup> = <b>0.05</b> &nbsp;⇒&nbsp; <i>k</i> = −(log 0.05)/2 ≈ <b>1.498</b></div>
+    </div>
+    <div class="note">Itens 1 e 2: mesmos dados, cauda trocada, índice 0.95 no item 1 e 0.05 no item 2. Item 3: parcelas Gama(2, <i>θ</i>) dobram a forma (6) e os g.l. (12). Itens 4 a 6: com uma observação exponencial não é preciso qui-quadrado; no item 4 o tamanho é calculado, nos itens 5 e 6 é imposto.</div>
+  </div>
+</div>
+
+</body>
+</html>

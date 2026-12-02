@@ -1,12 +1,15 @@
 #!/usr/bin/env node
-// Copia as folhas de treino "Kumon X - Título.html" (MAP2226) para
-// public/map2226/kumon/, com nomes seguros para URL. Os arquivos vão como
-// estão, byte a byte: são páginas prontas para imprimir e não passam pelo
-// layout do site.
+// Copia as folhas de treino "Kumon X - Título.html" de uma disciplina para
+// public/<disciplina>/kumon/, com nomes seguros para URL. Os arquivos vão
+// como estão, byte a byte: são páginas prontas para imprimir e não passam
+// pelo layout do site.
 //
 // Uso:
-//   node scripts/sync-kumon.mjs <pasta-de-origem>
-//   KUMON_SRC=<pasta-de-origem> node scripts/sync-kumon.mjs
+//   node scripts/sync-kumon.mjs <pasta-de-origem> [disciplina]
+//   KUMON_SRC=<pasta> KUMON_COURSE=<disciplina> node scripts/sync-kumon.mjs
+//
+// <disciplina> é a sigla em minúsculas que vira pasta e URL (map2226,
+// mae0301). Sem ela, vale map2226.
 //
 // Pode rodar quantas vezes quiser: só regrava o que mudou e apaga do destino
 // os kumon-*.html que não têm mais arquivo de origem. A pasta de origem nunca
@@ -17,15 +20,10 @@ import path from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
 
-const URL_BASE = "/map2226/kumon/";
+const DEFAULT_COURSE = "map2226";
 const repoRoot = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
   ".."
-);
-const destDir = path.join(
-  repoRoot,
-  "public",
-  ...URL_BASE.split("/").filter(Boolean)
 );
 
 const SOURCE_NAME = /^Kumon (\S+) - (.+)\.html$/u;
@@ -61,6 +59,13 @@ function main() {
     fail(`pasta de origem não encontrada: ${srcDir}`);
   }
 
+  const course = process.argv[3] ?? process.env.KUMON_COURSE ?? DEFAULT_COURSE;
+  if (!/^[a-z0-9]+$/u.test(course)) {
+    fail(`disciplina inválida: "${course}" (use a sigla, como mae0301).`);
+  }
+  const urlBase = `/${course}/kumon/`;
+  const destDir = path.join(repoRoot, "public", course, "kumon");
+
   const sources = fs
     .readdirSync(srcDir)
     .filter(name => SOURCE_NAME.test(name))
@@ -86,14 +91,14 @@ function main() {
     const unchanged = sameBytes(from, to);
     if (!unchanged) fs.copyFileSync(from, to);
     out(
-      `${unchanged ? "igual   " : "copiado "} ${name}  →  ${URL_BASE}${slug}`
+      `${unchanged ? "igual   " : "copiado "} ${name}  →  ${urlBase}${slug}`
     );
   }
 
   for (const name of fs.readdirSync(destDir)) {
     if (/^kumon-.*\.html$/u.test(name) && !bySlug.has(name)) {
       fs.rmSync(path.join(destDir, name));
-      out(`removido ${URL_BASE}${name} (sem arquivo de origem)`);
+      out(`removido ${urlBase}${name} (sem arquivo de origem)`);
     }
   }
 

@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>MAE0301 · Nível D · UMP e RVM</title>
+<style>
+  @page { size: A4 landscape; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #888; }
+  body { font-family: "DejaVu Serif", "Liberation Serif", Georgia, serif; font-size: 10.5pt; color: #000; }
+
+  .sheet { width: 297mm; height: 209.5mm; background: #fff; display: flex; margin: 8mm auto; overflow: hidden; page-break-after: always; break-after: page; }
+  .sheet:last-child { page-break-after: auto; break-after: auto; }
+  .half { width: 148.5mm; height: 100%; padding: 9mm 10mm 8mm 10mm; display: flex; flex-direction: column; overflow: hidden; }
+  .half + .half { border-left: 1px dashed #777; }
+
+  .top { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid #000; padding-bottom: 1.5mm; }
+  .top .code { font-family: "DejaVu Sans", Arial, sans-serif; font-weight: bold; font-size: 15pt; }
+  .top .course { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 8pt; }
+  .meta { display: flex; gap: 4mm; font-family: "DejaVu Sans", Arial, sans-serif; font-size: 8pt; margin: 2mm 0 2.5mm; }
+  .meta span { flex: 1; border-bottom: 1px solid #000; padding-bottom: .5mm; white-space: nowrap; }
+  h2 { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 11.5pt; margin: 0 0 2mm; }
+  .task { margin: 0 0 2mm; font-size: 9.5pt; }
+
+  .ex, .dica { border: 1px solid #000; border-radius: 2mm; padding: 1.8mm 2.5mm; margin-bottom: 2mm; font-size: 9.3pt; line-height: 1.35; }
+  .ex { background: #f1f1f1; }
+  .dica { border-style: dashed; }
+  .ex b.tag, .dica b.tag { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 8pt; letter-spacing: .5px; text-transform: uppercase; }
+
+  ol.q { list-style: none; margin: 1mm 0 0; padding: 0; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+  ol.q li { display: flex; align-items: flex-end; gap: 2mm; min-height: 9mm; }
+  ol.q li .n { font-family: "DejaVu Sans", Arial, sans-serif; font-weight: bold; font-size: 9pt; width: 6mm; flex: none; }
+  ol.q li .eq { flex: none; min-width: 43mm; }
+  ol.q li .ans { flex: 1; display: flex; gap: 2mm; align-items: flex-end; font-size: 9pt; white-space: nowrap; }
+  .bl { display: inline-block; border-bottom: 1px solid #000; min-width: 14mm; flex: 1; height: 5mm; }
+  .bl.s { flex: none; min-width: 11mm; }
+  .opt { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 8.5pt; }
+  .sub { font-family: "DejaVu Sans", Arial, sans-serif; font-weight: bold; font-size: 9pt; margin-top: 1.5mm; border-bottom: 1px solid #999; padding-bottom: .5mm; }
+
+  ol.q li.sub { min-height: 0; display: block; }
+  ol.q.c li { min-height: 7mm; }
+  ol.v li { flex-direction: column; align-items: stretch; gap: 0; min-height: 15mm; }
+  ol.v li .l1, ol.v li .l2 { display: flex; align-items: flex-end; gap: 2mm; font-size: 9.3pt; white-space: nowrap; }
+  ol.v li .l2 { padding-left: 8mm; margin-top: 1mm; }
+
+  i { font-family: "DejaVu Serif", "Liberation Serif", Georgia, serif; }
+  .fr { display: inline-flex; flex-direction: column; text-align: center; vertical-align: middle; font-size: .85em; line-height: 1.1; margin: 0 .5mm; }
+  .fr span:first-child { border-bottom: 1px solid #000; padding: 0 .8mm; }
+  .fr span:last-child { padding: 0 .8mm; }
+  sup { font-size: .72em; line-height: 0; }
+
+  .foot { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 7pt; color: #444; text-align: right; margin-top: 1.5mm; }
+
+  .gab h2 { margin-bottom: 1.5mm; }
+  .gab h3 { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 9.5pt; margin: 2.5mm 0 1mm; border-bottom: 1px solid #000; }
+  .gab .cols { columns: 2; column-gap: 6mm; font-size: 9pt; line-height: 1.5; }
+  .gab .cols.one { columns: 1; }
+  .gab .cols div { break-inside: avoid; }
+  .gab .cols b { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 8.5pt; display: inline-block; width: 6mm; }
+  .gab .note { font-size: 8.7pt; border: 1px dashed #000; border-radius: 2mm; padding: 1.5mm 2.5mm; margin-top: 1.5mm; line-height: 1.35; }
+
+  @media print {
+    html, body { background: #fff; }
+    .sheet { margin: 0; }
+    .ex { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+
+  .rf { display: flex; align-items: center; flex: 1; min-width: 40mm; }
+  .rf .sg { flex: 1; border-top: 1.5px solid #000; height: 0; }
+  .rf .bx { width: 10mm; height: 6.5mm; border: 1px solid #000; text-align: center; line-height: 6mm; font-size: 12pt; flex: none; }
+  .rf .pt { min-width: 7.5mm; height: 7.5mm; border: 1.5px solid #000; border-radius: 4mm; text-align: center; line-height: 6.8mm; font-size: 8pt; flex: none; padding: 0 1mm; font-family: "DejaVu Sans", Arial, sans-serif; }
+  ol.q li.r { align-items: center; }
+  ol.v li .l1 { align-items: center; }
+  ol.v5 li { min-height: 13mm; }
+  ol.q.c6 li { min-height: 6.5mm; }
+
+  .mx { display: inline-grid; gap: 0 2.5mm; border-left: 1.3px solid #000; border-right: 1.3px solid #000; border-radius: 2.2mm; padding: .3mm 1.6mm; vertical-align: middle; text-align: center; font-size: .92em; line-height: 1.3; margin: 0 .6mm; flex: none; }
+  .mx.c1 { grid-template-columns: auto; } .mx.c2 { grid-template-columns: auto auto; }
+  .mx.e span { min-width: 9mm; height: 5.2mm; border-bottom: 1px dotted #666; }
+  ol.m li { min-height: 12.5mm; align-items: center; }
+  ol.m li .eq { min-width: 0; display: flex; align-items: center; gap: 1mm; white-space: nowrap; }
+  ol.m li .ans { align-items: center; }
+  .gab .cols.m div { margin-bottom: 1.2mm; }
+
+  ol.e5 li { min-height: 14.5mm; }
+  ol.e5 li .l2 { margin-top: .5mm; }
+  .tag2 { font-size: 7.5pt; font-family: "DejaVu Sans", Arial, sans-serif; color: #444; flex: none; }
+
+  ol.f6 li { min-height: 14mm; align-items: center; }
+  ol.f6 li .eq { min-width: 0; }
+  ol.f5 li { min-height: 11.6mm; }
+  ol.f5 li .ans, ol.f5 li .eq { gap: 1mm; }
+  ol.f6 li .ans { align-items: center; gap: .8mm; font-size: 8.6pt; }
+  ol.f6 .mx { margin: 0 .2mm; padding: .3mm 1.1mm; }
+
+  ol.g6 li { min-height: 20mm; }
+  ol.g6 li .l1, ol.g6 li .l2 { align-items: center; }
+  ol.g6 li .l2 { margin-top: 0; }
+  .mx sup { line-height: 1; }
+
+  ol.hv li { min-height: 0; }
+  ol.hv li .l1, ol.hv li .l2, ol.hv li .l3 { display: flex; align-items: center; gap: 1.6mm; font-size: 9.3pt; white-space: nowrap; }
+  ol.hv li .l2, ol.hv li .l3 { padding-left: 8mm; margin-top: .6mm; }
+  .fr .bk { min-width: 6mm; height: 4.6mm; border-bottom: 1px dotted #666; }
+  ol.h4 li { min-height: 10mm; }
+  ol.h4 li.sub { padding: .8mm 0; }
+
+  .gab .cols.c3 { columns: 3; } .gab .cols.c4 { columns: 4; }
+
+  ol.k6 li { min-height: 13mm; }
+  ol.k6 li .l2 { margin-top: .8mm; }
+
+  ol.n2 li { min-height: 12.5mm; }
+  ol.n2 li .l2 { margin-top: 1.4mm; }
+  ol.n2 li.sub { min-height: 0; }
+  ol.n3 li { min-height: 11.4mm; }
+  ol.n3 li .l2 { margin-top: .8mm; }
+
+  ol.q6 li { min-height: 0; margin-bottom: 2mm; }
+  ol.q6 li .l2 { margin-top: 1.6mm; }
+
+  /* ---- acréscimos de MAE0301 (não alteram as classes dos blocos de EDO) ---- */
+  sub { font-size: .72em; line-height: 0; }
+  .bar { text-decoration: overline; }
+  .ss { display: inline-flex; flex-direction: column; font-size: .66em; line-height: 1; vertical-align: .62em; margin-left: .2mm; text-align: left; white-space: nowrap; }
+  .ss span:first-child { margin-bottom: 0; }
+  ol.q li .eq.w { min-width: 0; }
+  ol.q li .eq.w60 { min-width: 60mm; } ol.q li .eq.w70 { min-width: 70mm; } ol.q li .eq.w80 { min-width: 80mm; } ol.q li .eq.w90 { min-width: 90mm; }
+  ol.q li .eq.w28 { min-width: 28mm; } ol.q li .eq.w34 { min-width: 34mm; } ol.q li .eq.w50 { min-width: 50mm; }
+  ol.v li .l3 { display: flex; align-items: flex-end; gap: 2mm; font-size: 9.3pt; white-space: nowrap; padding-left: 8mm; margin-top: 1mm; }
+  ol.v3 li { min-height: 21mm; }
+  ol.v13 li { min-height: 13mm; } ol.v12 li { min-height: 12mm; } ol.v11 li { min-height: 11mm; }
+  ol.q.c8 li { min-height: 8mm; }
+  .bl.m { flex: none; min-width: 20mm; } .bl.l { flex: none; min-width: 32mm; }
+  .qt { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 8pt; border: 1px solid #000; border-radius: 2mm; padding: 1mm 2.5mm; margin-bottom: 2mm; line-height: 1.45; }
+  .gab .cols b { width: auto; }
+  .gab .cols div > b:first-child { width: 6mm; }
+
+  .den { border: 1px solid #000; border-radius: 2mm; padding: 1.2mm 2.5mm; margin-bottom: 2mm; font-size: 9pt; line-height: 1.5; }
+  .den b.tag { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 8pt; letter-spacing: .5px; text-transform: uppercase; }
+</style>
+</head>
+<body>
+
+<!-- ======================= FOLHA 1 ======================= -->
+<div class="sheet">
+
+  <div class="half">
+    <div class="top"><span class="code">D 1</span><span class="course">MAE0301 · Inferência · Nível D: teste UMP</span></div>
+    <div class="meta"><span>Nome:</span><span>Data: __/__/__</span><span>Início: __:__ Fim: __:__</span><span>Acertos: __/12</span></div>
+    <h2>Família exponencial: <i>a</i>(<i>θ</i>) e <i>T</i>(<i>x</i>)</h2>
+    <p class="task">Escreva cada <i>f</i>(<i>x</i>; <i>θ</i>) na forma <i>c</i>(<i>x</i>) exp{<i>a</i>(<i>θ</i>)<i>T</i>(<i>x</i>) − <i>b</i>(<i>θ</i>)} e leia <i>a</i>(<i>θ</i>) e <i>T</i>(<i>x</i>).</p>
+    <div class="ex"><b class="tag">Exemplo</b><br>
+      exp(<i>θ</i>): &nbsp; <i>θ</i><i>e</i><sup>−<i>θ</i><i>x</i></sup> = exp{(−<i>θ</i>)·<i>x</i> − (−log <i>θ</i>)} → <i>a</i>(<i>θ</i>) = <b>−<i>θ</i></b>, <i>T</i>(<i>x</i>) = <b><i>x</i></b>.<br>Potência: <i>x</i><sup><i>θ</i></sup> = <i>e</i><sup><i>θ</i> log <i>x</i></sup>. Assim <i>θ</i><i>x</i><sup><i>θ</i>−1</sup> = <i>x</i><sup>−1</sup> exp{<i>θ</i>·log <i>x</i> + log <i>θ</i>} → <i>a</i>(<i>θ</i>) = <b><i>θ</i></b>, <i>T</i>(<i>x</i>) = <b>log <i>x</i></b>.</div>
+    <div class="dica"><b class="tag">Dica</b><br>
+      O que é só de <i>x</i> vai para <i>c</i>(<i>x</i>); o que é só de <i>θ</i> vai para <i>b</i>(<i>θ</i>). O termo do expoente que <b>mistura</b> <i>θ</i> e <i>x</i> é <i>a</i>(<i>θ</i>)·<i>T</i>(<i>x</i>). A escrita não é única: (−<i>θ</i>)·<i>x</i> = <i>θ</i>·(−<i>x</i>). Nesta folha, deixe o sinal de menos em <i>a</i>(<i>θ</i>).</div>
+
+    <ol class="q c8">
+      <li><span class="n">1.</span><span class="eq w50"><i>θ</i><sup>2</sup><i>x</i><i>e</i><sup>−<i>θ</i><i>x</i></sup>, &nbsp;<i>x</i> &gt; 0</span><span class="ans"><span><i>a</i>(<i>θ</i>) =</span> <span class="bl"></span> <span><i>T</i>(<i>x</i>) =</span> <span class="bl"></span></span></li>
+      <li><span class="n">2.</span><span class="eq w50"><span class="fr"><span><i>θ</i><sup>3</sup></span><span>2</span></span><i>x</i><sup>2</sup><i>e</i><sup>−<i>θ</i><i>x</i></sup>, &nbsp;<i>x</i> &gt; 0</span><span class="ans"><span><i>a</i>(<i>θ</i>) =</span> <span class="bl"></span> <span><i>T</i>(<i>x</i>) =</span> <span class="bl"></span></span></li>
+      <li><span class="n">3.</span><span class="eq w50">2<i>θ</i><i>x</i> exp{−<i>θ</i><i>x</i><sup>2</sup>}, &nbsp;<i>x</i> &gt; 0</span><span class="ans"><span><i>a</i>(<i>θ</i>) =</span> <span class="bl"></span> <span><i>T</i>(<i>x</i>) =</span> <span class="bl"></span></span></li>
+      <li><span class="n">4.</span><span class="eq w50">3<i>θ</i><i>x</i><sup>2</sup> exp{−<i>θ</i><i>x</i><sup>3</sup>}, &nbsp;<i>x</i> &gt; 0</span><span class="ans"><span><i>a</i>(<i>θ</i>) =</span> <span class="bl"></span> <span><i>T</i>(<i>x</i>) =</span> <span class="bl"></span></span></li>
+      <li><span class="n">5.</span><span class="eq w50"><i>θ</i><i>x</i><sup>−2</sup> exp{−<i>θ</i>/<i>x</i>}, &nbsp;<i>x</i> &gt; 0</span><span class="ans"><span><i>a</i>(<i>θ</i>) =</span> <span class="bl"></span> <span><i>T</i>(<i>x</i>) =</span> <span class="bl"></span></span></li>
+      <li><span class="n">6.</span><span class="eq w50"><span class="fr"><span><i>θ</i></span><span>2</span></span><i>e</i><sup>−<i>θ</i>|<i>x</i>|</sup>, &nbsp;<i>x</i> real</span><span class="ans"><span><i>a</i>(<i>θ</i>) =</span> <span class="bl"></span> <span><i>T</i>(<i>x</i>) =</span> <span class="bl"></span></span></li>
+      <li><span class="n">7.</span><span class="eq w50"><i>θ</i>(1 − <i>x</i>)<sup><i>θ</i>−1</sup>, &nbsp;0 &lt; <i>x</i> &lt; 1</span><span class="ans"><span><i>a</i>(<i>θ</i>) =</span> <span class="bl"></span> <span><i>T</i>(<i>x</i>) =</span> <span class="bl"></span></span></li>
+      <li><span class="n">8.</span><span class="eq w50"><i>θ</i>(1 + <i>x</i>)<sup>−(<i>θ</i>+1)</sup>, &nbsp;<i>x</i> &gt; 0</span><span class="ans"><span><i>a</i>(<i>θ</i>) =</span> <span class="bl"></span> <span><i>T</i>(<i>x</i>) =</span> <span class="bl"></span></span></li>
+      <li><span class="n">9.</span><span class="eq w50"><i>θ</i><sup>2</sup> <span class="fr"><span>log <i>x</i></span><span><i>x</i><sup><i>θ</i>+1</sup></span></span>, &nbsp;<i>x</i> &gt; 1</span><span class="ans"><span><i>a</i>(<i>θ</i>) =</span> <span class="bl"></span> <span><i>T</i>(<i>x</i>) =</span> <span class="bl"></span></span></li>
+      <li><span class="n">10.</span><span class="eq w50"><span class="fr"><span><i>e</i><sup>−<i>θ</i></sup><i>θ</i><sup><i>x</i></sup></span><span><i>x</i>!</span></span>, &nbsp;<i>x</i> = 0, 1, 2, …</span><span class="ans"><span><i>a</i>(<i>θ</i>) =</span> <span class="bl"></span> <span><i>T</i>(<i>x</i>) =</span> <span class="bl"></span></span></li>
+      <li><span class="n">11.</span><span class="eq w50"><i>θ</i><sup><i>x</i></sup>(1 − <i>θ</i>)<sup>1−<i>x</i></sup>, &nbsp;<i>x</i> ∈ {0, 1}</span><span class="ans"><span><i>a</i>(<i>θ</i>) =</span> <span class="bl"></span> <span><i>T</i>(<i>x</i>) =</span> <span class="bl"></span></span></li>
+      <li><span class="n">12.</span><span class="eq w50"><i>θ</i>(1 − <i>θ</i>)<sup><i>x</i></sup>, &nbsp;<i>x</i> = 0, 1, 2, …</span><span class="ans"><span><i>a</i>(<i>θ</i>) =</span> <span class="bl"></span> <span><i>T</i>(<i>x</i>) =</span> <span class="bl"></span></span></li>
+    </ol>
+    <div class="foot">D1 · gabarito na folha G1</div>
+  </div>
+
+  <div class="half">
+    <div class="top"><span class="code">D 2</span><span class="course">MAE0301 · Inferência · Nível D: teste UMP</span></div>
+    <div class="meta"><span>Nome:</span><span>Data: __/__/__</span><span>Início: __:__ Fim: __:__</span><span>Acertos: __/12</span></div>
+    <h2><i>a</i>(<i>θ</i>) cresce ou decresce? Onde há RVM?</h2>
+    <p class="task">Circule <b>C</b> se <i>a</i> é crescente no parâmetro e <b>D</b> se é decrescente; depois escreva a estatística em que a distribuição de <b><i>X</i></b> tem RVM. (<i>θ</i> &gt; 0; na Bernoulli e na geométrica, 0 &lt; <i>θ</i> &lt; 1.)</p>
+    <div class="ex"><b class="tag">Exemplo</b><br>
+      exp(<i>θ</i>): <i>a</i>(<i>θ</i>) = −<i>θ</i>, <i>T</i>(<i>x</i>) = <i>x</i>. &nbsp;<i>a</i> é decrescente (<b>D</b>); como <i>a</i>·<i>T</i> = <i>θ</i>·(−<i>x</i>), há RVM em <b>−∑<i>X</i><sub><i>i</i></sub></b> (Exemplo 5.8).<br>N(<i>θ</i>, 1): <i>a</i>(<i>θ</i>) = <i>θ</i>, <i>T</i>(<i>x</i>) = <i>x</i>. &nbsp;<i>a</i> é crescente (<b>C</b>): RVM em <b>∑<i>X</i><sub><i>i</i></sub></b>.</div>
+    <div class="dica"><b class="tag">Dica</b><br>
+      Família exponencial com um parâmetro: se <i>a</i>(<i>θ</i>) é <b>crescente</b>, há RVM em ∑<i>T</i>(<i>X</i><sub><i>i</i></sub>); se é <b>decrescente</b>, há RVM em −∑<i>T</i>(<i>X</i><sub><i>i</i></sub>). Quem decide é <i>a</i> crescer ou não com o parâmetro, não o sinal de menos na fórmula: −1/<i>θ</i> é crescente para <i>θ</i> &gt; 0.</div>
+
+    <ol class="q c8">
+      <li><span class="n">1.</span><span class="eq w70"><i>a</i>(<i>θ</i>) = −<i>θ</i>, &nbsp;<i>T</i>(<i>x</i>) = <i>x</i></span><span class="ans"><span class="opt">C &nbsp;&nbsp; D</span> <span>RVM em</span> <span class="bl"></span></span></li>
+      <li><span class="n">2.</span><span class="eq w70"><i>a</i>(<i>θ</i>) = −<i>θ</i>, &nbsp;<i>T</i>(<i>x</i>) = <i>x</i><sup>2</sup></span><span class="ans"><span class="opt">C &nbsp;&nbsp; D</span> <span>RVM em</span> <span class="bl"></span></span></li>
+      <li><span class="n">3.</span><span class="eq w70"><i>a</i>(<i>θ</i>) = −<i>θ</i>, &nbsp;<i>T</i>(<i>x</i>) = 1/<i>x</i></span><span class="ans"><span class="opt">C &nbsp;&nbsp; D</span> <span>RVM em</span> <span class="bl"></span></span></li>
+      <li><span class="n">4.</span><span class="eq w70"><i>a</i>(<i>θ</i>) = −<i>θ</i>, &nbsp;<i>T</i>(<i>x</i>) = log(1 + <i>x</i>)</span><span class="ans"><span class="opt">C &nbsp;&nbsp; D</span> <span>RVM em</span> <span class="bl"></span></span></li>
+      <li><span class="n">5.</span><span class="eq w70"><i>a</i>(<i>θ</i>) = −<i>θ</i>, &nbsp;<i>T</i>(<i>x</i>) = log <i>x</i></span><span class="ans"><span class="opt">C &nbsp;&nbsp; D</span> <span>RVM em</span> <span class="bl"></span></span></li>
+      <li><span class="n">6.</span><span class="eq w70"><i>a</i>(<i>θ</i>) = <i>θ</i>, &nbsp;<i>T</i>(<i>x</i>) = log <i>x</i></span><span class="ans"><span class="opt">C &nbsp;&nbsp; D</span> <span>RVM em</span> <span class="bl"></span></span></li>
+      <li><span class="n">7.</span><span class="eq w70"><i>a</i>(<i>θ</i>) = <i>θ</i>, &nbsp;<i>T</i>(<i>x</i>) = log(1 − <i>x</i>)</span><span class="ans"><span class="opt">C &nbsp;&nbsp; D</span> <span>RVM em</span> <span class="bl"></span></span></li>
+      <li><span class="n">8.</span><span class="eq w70">Poisson(<i>θ</i>): &nbsp;<i>a</i>(<i>θ</i>) = log <i>θ</i>, &nbsp;<i>T</i>(<i>x</i>) = <i>x</i></span><span class="ans"><span class="opt">C &nbsp;&nbsp; D</span> <span>RVM em</span> <span class="bl"></span></span></li>
+      <li><span class="n">9.</span><span class="eq w70">Bernoulli(<i>θ</i>): &nbsp;<i>a</i>(<i>θ</i>) = log <span class="fr"><span><i>θ</i></span><span>1 − <i>θ</i></span></span>, &nbsp;<i>T</i>(<i>x</i>) = <i>x</i></span><span class="ans"><span class="opt">C &nbsp;&nbsp; D</span> <span>RVM em</span> <span class="bl"></span></span></li>
+      <li><span class="n">10.</span><span class="eq w70">geométrica: &nbsp;<i>a</i>(<i>θ</i>) = log(1 − <i>θ</i>), &nbsp;<i>T</i>(<i>x</i>) = <i>x</i></span><span class="ans"><span class="opt">C &nbsp;&nbsp; D</span> <span>RVM em</span> <span class="bl"></span></span></li>
+      <li><span class="n">11.</span><span class="eq w70"><span class="fr"><span>1</span><span><i>θ</i></span></span><i>e</i><sup>−<i>x</i>/<i>θ</i></sup>: &nbsp;<i>a</i>(<i>θ</i>) = −<span class="fr"><span>1</span><span><i>θ</i></span></span>, &nbsp;<i>T</i>(<i>x</i>) = <i>x</i></span><span class="ans"><span class="opt">C &nbsp;&nbsp; D</span> <span>RVM em</span> <span class="bl"></span></span></li>
+      <li><span class="n">12.</span><span class="eq w70">N(0, <i>σ</i><sup>2</sup>): &nbsp;<i>a</i>(<i>σ</i><sup>2</sup>) = −<span class="fr"><span>1</span><span>2<i>σ</i><sup>2</sup></span></span>, &nbsp;<i>T</i>(<i>x</i>) = <i>x</i><sup>2</sup></span><span class="ans"><span class="opt">C &nbsp;&nbsp; D</span> <span>RVM em</span> <span class="bl"></span></span></li>
+    </ol>
+    <div class="foot">D2 · gabarito na folha G1</div>
+  </div>
+</div>
+
+<!-- ======================= FOLHA 2 ======================= -->
+<div class="sheet">
+
+  <div class="half">
+    <div class="top"><span class="code">D 3</span><span class="course">MAE0301 · Inferência · Nível D: teste UMP</span></div>
+    <div class="meta"><span>Nome:</span><span>Data: __/__/__</span><span>Início: __:__ Fim: __:__</span><span>Acertos: __/12</span></div>
+    <h2>Forma do teste UMP</h2>
+    <p class="task">Complete com ≥ ou ≤. Nos itens 1 a 4, a distribuição tem RVM em <i>T</i>(<b><i>X</i></b>).</p>
+    <div class="ex"><b class="tag">Exemplo</b><br>
+      RVM em <i>T</i>(<b><i>X</i></b>): &nbsp;<i>H</i><sub>1</sub>: <i>θ</i> &gt; <i>θ</i><sub>0</sub> → <i>ϕ</i> = 1 se <i>T</i>(<b><i>x</i></b>) <b>≥</b> <i>c</i>; &nbsp;<i>H</i><sub>1</sub>: <i>θ</i> &lt; <i>θ</i><sub>0</sub> → <i>ϕ</i> = 1 se <i>T</i>(<b><i>x</i></b>) <b>≤</b> <i>c</i> (Teorema 5.2 e observação).<br>RVM em −∑<i>X</i><sub><i>i</i></sub>, <i>H</i><sub>1</sub>: <i>θ</i> &gt; <i>θ</i><sub>0</sub>: &nbsp;−∑<i>x</i><sub><i>i</i></sub> ≥ <i>c</i> ⇔ ∑<i>x</i><sub><i>i</i></sub> <b>≤</b> <i>c</i>′, com <i>c</i>′ = −<i>c</i> (Exemplo 5.9).</div>
+    <div class="dica"><b class="tag">Dica</b><br>
+      RVM em <i>T</i>: <i>T</i> grande é mais compatível com <i>θ</i> grande. Alternativa à direita rejeita para <i>T</i> grande; à esquerda, para <i>T</i> pequeno. <i>H</i><sub>0</sub> composta do lado oposto ao de <i>H</i><sub>1</sub> não muda a forma. Multiplicar por −1 <b>inverte</b> a desigualdade.</div>
+
+    <ol class="q c c6">
+      <li><span class="n">1.</span><span class="eq w60"><i>H</i><sub>0</sub>: <i>θ</i> = <i>θ</i><sub>0</sub> vs <i>H</i><sub>1</sub>: <i>θ</i> &gt; <i>θ</i><sub>0</sub></span><span class="ans"><span><i>ϕ</i> = 1 se <i>T</i>(<b><i>x</i></b>)</span> <span class="bl s"></span> <span><i>c</i></span></span></li>
+      <li><span class="n">2.</span><span class="eq w60"><i>H</i><sub>0</sub>: <i>θ</i> = <i>θ</i><sub>0</sub> vs <i>H</i><sub>1</sub>: <i>θ</i> &lt; <i>θ</i><sub>0</sub></span><span class="ans"><span><i>ϕ</i> = 1 se <i>T</i>(<b><i>x</i></b>)</span> <span class="bl s"></span> <span><i>c</i></span></span></li>
+      <li><span class="n">3.</span><span class="eq w60"><i>H</i><sub>0</sub>: <i>θ</i> ≤ <i>θ</i><sub>0</sub> vs <i>H</i><sub>1</sub>: <i>θ</i> &gt; <i>θ</i><sub>0</sub></span><span class="ans"><span><i>ϕ</i> = 1 se <i>T</i>(<b><i>x</i></b>)</span> <span class="bl s"></span> <span><i>c</i></span></span></li>
+      <li><span class="n">4.</span><span class="eq w60"><i>H</i><sub>0</sub>: <i>θ</i> ≥ <i>θ</i><sub>0</sub> vs <i>H</i><sub>1</sub>: <i>θ</i> &lt; <i>θ</i><sub>0</sub></span><span class="ans"><span><i>ϕ</i> = 1 se <i>T</i>(<b><i>x</i></b>)</span> <span class="bl s"></span> <span><i>c</i></span></span></li>
+      <li class="sub">Multiplique por −1 (<i>c</i>′ = −<i>c</i>).</li>
+      <li><span class="n">5.</span><span class="eq w60">−∑<i>x</i><sub><i>i</i></sub> ≥ <i>c</i> &nbsp;⇔</span><span class="ans"><span>∑<i>x</i><sub><i>i</i></sub></span> <span class="bl s"></span> <span><i>c</i>′</span></span></li>
+      <li><span class="n">6.</span><span class="eq w60">−∑<i>x</i><sub><i>i</i></sub> ≤ <i>c</i> &nbsp;⇔</span><span class="ans"><span>∑<i>x</i><sub><i>i</i></sub></span> <span class="bl s"></span> <span><i>c</i>′</span></span></li>
+      <li><span class="n">7.</span><span class="eq w60">−∑<i>x</i><sub><i>i</i></sub><sup>2</sup> ≥ <i>c</i> &nbsp;⇔</span><span class="ans"><span>∑<i>x</i><sub><i>i</i></sub><sup>2</sup></span> <span class="bl s"></span> <span><i>c</i>′</span></span></li>
+      <li><span class="n">8.</span><span class="eq w60">−∑log(1 + <i>x</i><sub><i>i</i></sub>) ≤ <i>c</i> &nbsp;⇔</span><span class="ans"><span>∑log(1 + <i>x</i><sub><i>i</i></sub>)</span> <span class="bl s"></span> <span><i>c</i>′</span></span></li>
+      <li class="sub">Os dois passos juntos.</li>
+      <li><span class="n">9.</span><span class="eq w60">RVM em −∑<i>X</i><sub><i>i</i></sub> &nbsp;·&nbsp; <i>H</i><sub>1</sub>: <i>θ</i> &gt; <i>θ</i><sub>0</sub></span><span class="ans"><span><i>ϕ</i> = 1 se ∑<i>x</i><sub><i>i</i></sub></span> <span class="bl s"></span> <span><i>c</i>′</span></span></li>
+      <li><span class="n">10.</span><span class="eq w60">RVM em −∑<i>X</i><sub><i>i</i></sub> &nbsp;·&nbsp; <i>H</i><sub>1</sub>: <i>θ</i> &lt; <i>θ</i><sub>0</sub></span><span class="ans"><span><i>ϕ</i> = 1 se ∑<i>x</i><sub><i>i</i></sub></span> <span class="bl s"></span> <span><i>c</i>′</span></span></li>
+      <li><span class="n">11.</span><span class="eq w60">RVM em ∑log <i>X</i><sub><i>i</i></sub> &nbsp;·&nbsp; <i>H</i><sub>1</sub>: <i>θ</i> &gt; <i>θ</i><sub>0</sub></span><span class="ans"><span><i>ϕ</i> = 1 se ∑log <i>x</i><sub><i>i</i></sub></span> <span class="bl s"></span> <span><i>c</i></span></span></li>
+      <li><span class="n">12.</span><span class="eq w60">RVM em ∑log <i>X</i><sub><i>i</i></sub> &nbsp;·&nbsp; <i>H</i><sub>1</sub>: <i>θ</i> &lt; <i>θ</i><sub>0</sub></span><span class="ans"><span><i>ϕ</i> = 1 se ∑log <i>x</i><sub><i>i</i></sub></span> <span class="bl s"></span> <span><i>c</i></span></span></li>
+    </ol>
+    <div class="foot">D3 · gabarito na folha G1</div>
+  </div>
+
+  <div class="half">
+    <div class="top"><span class="code">D 4</span><span class="course">MAE0301 · Inferência · Nível D: teste UMP</span></div>
+    <div class="meta"><span>Nome:</span><span>Data: __/__/__</span><span>Início: __:__ Fim: __:__</span><span>Acertos: __/11</span></div>
+    <h2>O teste MP não depende de <i>θ</i><sub>1</sub>: é UMP?</h2>
+    <p class="task">Circule <b>S</b> (sim) ou <b>N</b> (não). Os itens 1 a 7 são sobre os testes <i>ϕ</i><sub>+</sub> e <i>ϕ</i><sub>−</sub> do exemplo.</p>
+    <div class="ex"><b class="tag">Exemplo</b><br>
+      Exemplo 5.6: N(<i>μ</i>, 1), <i>H</i><sub>0</sub>: <i>μ</i> = <i>μ</i><sub>0</sub>. &nbsp;<i>ϕ</i><sub>+</sub> = 1 se <i class="bar">x</i> ≥ <i>μ</i><sub>0</sub> + <span class="fr"><span><i>z</i><sub><i>α</i></sub></span><span>√<i>n</i></span></span> é o teste MP de tamanho <i>α</i> contra <i>H</i><sub>1</sub><sup>∗</sup>: <i>μ</i> = <i>μ</i><sub>1</sub>, para qualquer <i>μ</i><sub>1</sub> &gt; <i>μ</i><sub>0</sub>. Como <i>ϕ</i><sub>+</sub> não depende de <i>μ</i><sub>1</sub>, é <b>UMP</b> para <i>H</i><sub>1</sub>: <i>μ</i> &gt; <i>μ</i><sub>0</sub>. &nbsp;Para qualquer <i>μ</i><sub>1</sub> &lt; <i>μ</i><sub>0</sub>, o teste MP é <i>ϕ</i><sub>−</sub> = 1 se <i class="bar">x</i> ≤ <i>μ</i><sub>0</sub> − <span class="fr"><span><i>z</i><sub><i>α</i></sub></span><span>√<i>n</i></span></span>.</div>
+    <div class="dica"><b class="tag">Dica</b><br>
+      Frase para a prova: “o teste não depende de <i>θ</i><sub>1</sub>, só de <i>θ</i><sub>1</sub> &gt; <i>θ</i><sub>0</sub>; logo é MP contra todo <i>θ</i><sub>1</sub> &gt; <i>θ</i><sub>0</sub> e, portanto, UMP para <i>H</i><sub>1</sub>: <i>θ</i> &gt; <i>θ</i><sub>0</sub>”. Do outro lado de <i>θ</i><sub>0</sub> o teste MP é outro; por isso, neste exemplo, <b>não existe</b> UMP para <i>H</i><sub>1</sub>: <i>μ</i> ≠ <i>μ</i><sub>0</sub> (slides 55 e 56).</div>
+
+    <ol class="q c">
+      <li><span class="n">1.</span><span class="eq w90">A região de <i>ϕ</i><sub>+</sub> depende do valor de <i>μ</i><sub>1</sub>?</span><span class="ans"><span class="opt">S &nbsp;&nbsp; N</span></span></li>
+      <li><span class="n">2.</span><span class="eq w90"><i>ϕ</i><sub>+</sub> é MP de tamanho <i>α</i> contra <i>μ</i><sub>1</sub> = <i>μ</i><sub>0</sub> + 1?</span><span class="ans"><span class="opt">S &nbsp;&nbsp; N</span></span></li>
+      <li><span class="n">3.</span><span class="eq w90"><i>ϕ</i><sub>+</sub> é UMP de tamanho <i>α</i> para <i>H</i><sub>1</sub>: <i>μ</i> &gt; <i>μ</i><sub>0</sub>?</span><span class="ans"><span class="opt">S &nbsp;&nbsp; N</span></span></li>
+      <li><span class="n">4.</span><span class="eq w90"><i>ϕ</i><sub>+</sub> é MP de tamanho <i>α</i> contra <i>μ</i><sub>1</sub> = <i>μ</i><sub>0</sub> − 1?</span><span class="ans"><span class="opt">S &nbsp;&nbsp; N</span></span></li>
+      <li><span class="n">5.</span><span class="eq w90"><i>ϕ</i><sub>+</sub> é UMP de tamanho <i>α</i> para <i>H</i><sub>1</sub>: <i>μ</i> ≠ <i>μ</i><sub>0</sub>?</span><span class="ans"><span class="opt">S &nbsp;&nbsp; N</span></span></li>
+      <li><span class="n">6.</span><span class="eq w90"><i>ϕ</i><sub>−</sub> é UMP de tamanho <i>α</i> para <i>H</i><sub>1</sub>: <i>μ</i> &lt; <i>μ</i><sub>0</sub>?</span><span class="ans"><span class="opt">S &nbsp;&nbsp; N</span></span></li>
+      <li><span class="n">7.</span><span class="eq w90">Existe teste UMP de tamanho <i>α</i> para <i>H</i><sub>1</sub>: <i>μ</i> ≠ <i>μ</i><sub>0</sub>?</span><span class="ans"><span class="opt">S &nbsp;&nbsp; N</span></span></li>
+      <li class="sub">exp(<i>θ</i>): <i>ϕ</i> = 1 se ∑<i>x</i><sub><i>i</i></sub> ≤ <i>c</i> é o teste MP de tamanho <i>α</i> contra qualquer <i>θ</i><sub>1</sub> &gt; <i>θ</i><sub>0</sub>.</li>
+      <li><span class="n">8.</span><span class="eq w90"><i>ϕ</i> é UMP de tamanho <i>α</i> para <i>H</i><sub>1</sub>: <i>θ</i> &gt; <i>θ</i><sub>0</sub>?</span><span class="ans"><span class="opt">S &nbsp;&nbsp; N</span></span></li>
+      <li><span class="n">9.</span><span class="eq w90"><i>ϕ</i> é UMP para <i>H</i><sub>0</sub>: <i>θ</i> ≤ <i>θ</i><sub>0</sub> vs <i>H</i><sub>1</sub>: <i>θ</i> &gt; <i>θ</i><sub>0</sub>?</span><span class="ans"><span class="opt">S &nbsp;&nbsp; N</span></span></li>
+      <li><span class="n">10.</span><span class="eq w90"><i>ϕ</i> é UMP de tamanho <i>α</i> para <i>H</i><sub>1</sub>: <i>θ</i> &lt; <i>θ</i><sub>0</sub>?</span><span class="ans"><span class="opt">S &nbsp;&nbsp; N</span></span></li>
+      <li><span class="n">11.</span><span class="eq w90"><i>ϕ</i> é UMP de tamanho <i>α</i> para <i>H</i><sub>1</sub>: <i>θ</i> ≠ <i>θ</i><sub>0</sub>?</span><span class="ans"><span class="opt">S &nbsp;&nbsp; N</span></span></li>
+    </ol>
+    <div class="foot">D4 · gabarito na folha G2</div>
+  </div>
+</div>
+
+<!-- ======================= FOLHA 3 ======================= -->
+<div class="sheet">
+
+  <div class="half">
+    <div class="top"><span class="code">D 5</span><span class="course">MAE0301 · Inferência · Nível D: teste UMP</span></div>
+    <div class="meta"><span>Nome:</span><span>Data: __/__/__</span><span>Início: __:__ Fim: __:__</span><span>Acertos: __/10</span></div>
+    <h2><i>H</i><sub>0</sub> composta: onde está o supremo?</h2>
+    <p class="task">Circule <b>C</b> se a função poder <i>π</i> do teste é não decrescente e <b>D</b> se é não crescente. Depois escreva o ponto de Θ<sub>0</sub> em que o supremo de <i>π</i> é atingido (é nele que se calcula o tamanho).</p>
+    <div class="ex"><b class="tag">Exemplo</b><br>
+      RVM em <i>T</i>, rejeita-se quando <i>T</i> ≥ <i>c</i>, <i>H</i><sub>0</sub>: <i>θ</i> ≤ 2 vs <i>H</i><sub>1</sub>: <i>θ</i> &gt; 2. &nbsp;<i>π</i>(<i>θ</i>) é não decrescente (<b>C</b>); logo sup<sub><i>θ</i>≤2</sub> <i>π</i>(<i>θ</i>) = <i>π</i>(2). O tamanho é calculado em <i>θ</i> = <b>2</b>: <i>P</i><sub>2</sub>(<i>T</i> ≥ <i>c</i>) = <i>α</i>, a mesma equação de <i>H</i><sub>0</sub>: <i>θ</i> = 2 (Corolário 5.1).</div>
+    <div class="dica"><b class="tag">Dica</b><br>
+      Sob RVM em <i>T</i>: rejeitar para <i>T</i> ≥ <i>c</i> dá poder não decrescente em <i>θ</i>; pelo mesmo argumento, rejeitar para <i>T</i> ≤ <i>c</i> dá poder não crescente. Quando <i>H</i><sub>1</sub> fica do lado para onde o poder cresce, o supremo em Θ<sub>0</sub> está na <b>fronteira</b> <i>θ</i><sub>0</sub>. Erro típico: achar que <i>H</i><sub>0</sub> composta muda a constante.</div>
+
+    <ol class="q c">
+      <li class="sub">RVM em <i>T</i>. Rejeita-se <i>H</i><sub>0</sub> quando:</li>
+      <li><span class="n">1.</span><span class="eq w70"><i>T</i> ≥ <i>c</i> &nbsp;·&nbsp; <i>H</i><sub>0</sub>: <i>θ</i> ≤ 3 vs <i>H</i><sub>1</sub>: <i>θ</i> &gt; 3</span><span class="ans"><span class="opt">C &nbsp;&nbsp; D</span> <span>sup em <i>θ</i> =</span> <span class="bl s"></span></span></li>
+      <li><span class="n">2.</span><span class="eq w70"><i>T</i> ≥ <i>c</i> &nbsp;·&nbsp; <i>H</i><sub>0</sub>: <i>θ</i> ≤ 0.5 vs <i>H</i><sub>1</sub>: <i>θ</i> &gt; 0.5</span><span class="ans"><span class="opt">C &nbsp;&nbsp; D</span> <span>sup em <i>θ</i> =</span> <span class="bl s"></span></span></li>
+      <li><span class="n">3.</span><span class="eq w70"><i>T</i> ≥ <i>c</i> &nbsp;·&nbsp; <i>H</i><sub>0</sub>: <i>θ</i> = 3 vs <i>H</i><sub>1</sub>: <i>θ</i> &gt; 3</span><span class="ans"><span class="opt">C &nbsp;&nbsp; D</span> <span>sup em <i>θ</i> =</span> <span class="bl s"></span></span></li>
+      <li><span class="n">4.</span><span class="eq w70"><i>T</i> ≤ <i>c</i> &nbsp;·&nbsp; <i>H</i><sub>0</sub>: <i>θ</i> ≥ 3 vs <i>H</i><sub>1</sub>: <i>θ</i> &lt; 3</span><span class="ans"><span class="opt">C &nbsp;&nbsp; D</span> <span>sup em <i>θ</i> =</span> <span class="bl s"></span></span></li>
+      <li><span class="n">5.</span><span class="eq w70"><i>T</i> ≤ <i>c</i> &nbsp;·&nbsp; <i>H</i><sub>0</sub>: <i>θ</i> ≥ 0.5 vs <i>H</i><sub>1</sub>: <i>θ</i> &lt; 0.5</span><span class="ans"><span class="opt">C &nbsp;&nbsp; D</span> <span>sup em <i>θ</i> =</span> <span class="bl s"></span></span></li>
+      <li><span class="n">6.</span><span class="eq w70"><i>T</i> ≤ <i>c</i> &nbsp;·&nbsp; <i>H</i><sub>0</sub>: <i>θ</i> = 3 vs <i>H</i><sub>1</sub>: <i>θ</i> &lt; 3</span><span class="ans"><span class="opt">C &nbsp;&nbsp; D</span> <span>sup em <i>θ</i> =</span> <span class="bl s"></span></span></li>
+      <li class="sub">exp(<i>θ</i>), que tem RVM em −∑<i>X</i><sub><i>i</i></sub>. Rejeita-se <i>H</i><sub>0</sub> quando:</li>
+      <li><span class="n">7.</span><span class="eq w70">∑<i>x</i><sub><i>i</i></sub> ≤ <i>c</i> &nbsp;·&nbsp; <i>H</i><sub>0</sub>: <i>θ</i> ≤ 2 vs <i>H</i><sub>1</sub>: <i>θ</i> &gt; 2</span><span class="ans"><span class="opt">C &nbsp;&nbsp; D</span> <span>sup em <i>θ</i> =</span> <span class="bl s"></span></span></li>
+      <li><span class="n">8.</span><span class="eq w70">∑<i>x</i><sub><i>i</i></sub> ≥ <i>c</i> &nbsp;·&nbsp; <i>H</i><sub>0</sub>: <i>θ</i> ≥ 2 vs <i>H</i><sub>1</sub>: <i>θ</i> &lt; 2</span><span class="ans"><span class="opt">C &nbsp;&nbsp; D</span> <span>sup em <i>θ</i> =</span> <span class="bl s"></span></span></li>
+      <li class="sub">N(<i>μ</i>, 1), que tem RVM em ∑<i>X</i><sub><i>i</i></sub>. Rejeita-se <i>H</i><sub>0</sub> quando:</li>
+      <li><span class="n">9.</span><span class="eq w70"><i class="bar">x</i> ≥ <i>c</i> &nbsp;·&nbsp; <i>H</i><sub>0</sub>: <i>μ</i> ≤ 0 vs <i>H</i><sub>1</sub>: <i>μ</i> &gt; 0</span><span class="ans"><span class="opt">C &nbsp;&nbsp; D</span> <span>sup em <i>μ</i> =</span> <span class="bl s"></span></span></li>
+      <li><span class="n">10.</span><span class="eq w70"><i class="bar">x</i> ≤ <i>c</i> &nbsp;·&nbsp; <i>H</i><sub>0</sub>: <i>μ</i> ≥ 0 vs <i>H</i><sub>1</sub>: <i>μ</i> &lt; 0</span><span class="ans"><span class="opt">C &nbsp;&nbsp; D</span> <span>sup em <i>μ</i> =</span> <span class="bl s"></span></span></li>
+    </ol>
+    <div class="foot">D5 · gabarito na folha G2</div>
+  </div>
+
+  <div class="half">
+    <div class="top"><span class="code">D 6</span><span class="course">MAE0301 · Inferência · Nível D: teste UMP</span></div>
+    <div class="meta"><span>Nome:</span><span>Data: __/__/__</span><span>Início: __:__ Fim: __:__</span><span>Acertos: __/5</span></div>
+    <h2>Teste UMP completo</h2>
+    <p class="task">Em todos os itens <i>α</i> = 0.05. Escreva a região crítica com a estatística da dica (a que tem distribuição Gama).</p>
+    <div class="ex"><b class="tag">Exemplo</b><br>
+      exp(<i>θ</i>), <i>n</i> = 3, <i>H</i><sub>0</sub>: <i>θ</i> = 2 vs <i>H</i><sub>1</sub>: <i>θ</i> &gt; 2. &nbsp;<i>a</i>(<i>θ</i>) = −<i>θ</i> decresce: RVM em <b>−∑<i>X</i><sub><i>i</i></sub></b>. Alternativa à direita: −∑<i>x</i><sub><i>i</i></sub> ≥ <i>c</i>′, isto é, <i>ϕ</i> = 1 se <b>∑<i>x</i><sub><i>i</i></sub> ≤ <i>c</i></b>. Sob <i>θ</i> = 2, 4∑<i>X</i><sub><i>i</i></sub> ∼ <i>χ</i><sup>2</sup><sub>6</sub>: &nbsp;<i>c</i> = <b><i>χ</i><sup>2</sup><sub>6, 0.95</sub>/4</b> (Exemplo 5.9).</div>
+    <div class="dica"><b class="tag">Dica</b><br>
+      Ordem: <i>a</i>(<i>θ</i>) e <i>T</i>(<i>x</i>) → estatística de RVM → lado de <i>H</i><sub>1</sub> (≥ ou ≤) → constante pela ponte para a qui-quadrado (blocos B e C): cauda inferior usa <i>χ</i><sup>2</sup><sub>2<i>m</i>, 1−<i>α</i></sub>; cauda superior, <i>χ</i><sup>2</sup><sub>2<i>m</i>, <i>α</i></sub>.</div>
+    <div class="den"><b class="tag">Densidades e dicas</b><br>(I) 2<i>θ</i><i>x</i> exp{−<i>θ</i><i>x</i><sup>2</sup>}, <i>x</i> &gt; 0; &nbsp;<i>X</i><sup>2</sup> ∼ exp(<i>θ</i>). &emsp; (II) <i>θ</i>(1 − <i>x</i>)<sup><i>θ</i>−1</sup>, 0 &lt; <i>x</i> &lt; 1; &nbsp;−log(1 − <i>X</i>) ∼ exp(<i>θ</i>).<br>(III) <i>θ</i><sup>2</sup> <span class="fr"><span>log <i>x</i></span><span><i>x</i><sup><i>θ</i>+1</sup></span></span>, <i>x</i> &gt; 1; &nbsp;log <i>X</i> ∼ Gama(2, <i>θ</i>).</div>
+    <ol class="q v v13">
+      <li><div class="l1"><span class="n">1.</span><span>(I) &nbsp;·&nbsp; <i>n</i> = 4 &nbsp;·&nbsp; <i>H</i><sub>0</sub>: <i>θ</i> = 2 vs <i>H</i><sub>1</sub>: <i>θ</i> &gt; 2</span></div><div class="l2"><span>RVM em</span> <span class="bl"></span> <span><i>ϕ</i> = 1 se</span> <span class="bl"></span> <span><i>c</i> =</span> <span class="bl"></span></div></li>
+      <li><div class="l1"><span class="n">2.</span><span>(I) &nbsp;·&nbsp; <i>n</i> = 4 &nbsp;·&nbsp; <i>H</i><sub>0</sub>: <i>θ</i> = 2 vs <i>H</i><sub>1</sub>: <i>θ</i> &lt; 2</span></div><div class="l2"><span>RVM em</span> <span class="bl"></span> <span><i>ϕ</i> = 1 se</span> <span class="bl"></span> <span><i>c</i> =</span> <span class="bl"></span></div></li>
+      <li><div class="l1"><span class="n">3.</span><span>(II) &nbsp;·&nbsp; <i>n</i> = 5 &nbsp;·&nbsp; <i>H</i><sub>0</sub>: <i>θ</i> ≤ 3 vs <i>H</i><sub>1</sub>: <i>θ</i> &gt; 3</span></div><div class="l2"><span>RVM em</span> <span class="bl"></span> <span><i>ϕ</i> = 1 se</span> <span class="bl"></span> <span><i>c</i> =</span> <span class="bl"></span></div></li>
+      <li><div class="l1"><span class="n">4.</span><span>(III) &nbsp;·&nbsp; <i>n</i> = 2 &nbsp;·&nbsp; <i>H</i><sub>0</sub>: <i>θ</i> = 1 vs <i>H</i><sub>1</sub>: <i>θ</i> &gt; 1</span></div><div class="l2"><span>RVM em</span> <span class="bl"></span> <span><i>ϕ</i> = 1 se</span> <span class="bl"></span> <span><i>c</i> =</span> <span class="bl"></span></div></li>
+      <li><div class="l1"><span class="n">5.</span><span>(I) &nbsp;·&nbsp; <i>n</i> = 4 &nbsp;·&nbsp; teste MP (bloco C) de <i>H</i><sub>0</sub>: <i>θ</i> = 2 vs <i>H</i><sub>1</sub><sup>∗</sup>: <i>θ</i> = 5</span></div><div class="l2"><span><i>ϕ</i> = 1 se</span> <span class="bl"></span> <span><i>k</i> =</span> <span class="bl"></span> <span>igual ao item 1?</span> <span class="opt">S &nbsp;&nbsp; N</span></div></li>
+    </ol>
+    <div class="foot">D6 · gabarito na folha G2</div>
+  </div>
+</div>
+
+<!-- ======================= FOLHA 4: GABARITO ======================= -->
+<div class="sheet">
+
+  <div class="half gab">
+    <div class="top"><span class="code">G 1</span><span class="course">MAE0301 · Inferência · Nível D · GABARITO D1–D3</span></div>
+    <h3>D1 · Família exponencial: <i>a</i>(<i>θ</i>) e <i>T</i>(<i>x</i>)</h3>
+    <div class="cols">
+      <div><b>1.</b> <i>a</i>(<i>θ</i>) = <b>−<i>θ</i></b> · <i>T</i>(<i>x</i>) = <b><i>x</i></b></div>
+      <div><b>2.</b> <i>a</i>(<i>θ</i>) = <b>−<i>θ</i></b> · <i>T</i>(<i>x</i>) = <b><i>x</i></b></div>
+      <div><b>3.</b> <i>a</i>(<i>θ</i>) = <b>−<i>θ</i></b> · <i>T</i>(<i>x</i>) = <b><i>x</i><sup>2</sup></b></div>
+      <div><b>4.</b> <i>a</i>(<i>θ</i>) = <b>−<i>θ</i></b> · <i>T</i>(<i>x</i>) = <b><i>x</i><sup>3</sup></b></div>
+      <div><b>5.</b> <i>a</i>(<i>θ</i>) = <b>−<i>θ</i></b> · <i>T</i>(<i>x</i>) = <b>1/<i>x</i></b></div>
+      <div><b>6.</b> <i>a</i>(<i>θ</i>) = <b>−<i>θ</i></b> · <i>T</i>(<i>x</i>) = <b>|<i>x</i>|</b></div>
+      <div><b>7.</b> <i>a</i>(<i>θ</i>) = <b><i>θ</i></b> (ou <i>θ</i> − 1) · <i>T</i>(<i>x</i>) = <b>log(1 − <i>x</i>)</b></div>
+      <div><b>8.</b> <i>a</i>(<i>θ</i>) = <b>−<i>θ</i></b> (ou −(<i>θ</i> + 1)) · <i>T</i>(<i>x</i>) = <b>log(1 + <i>x</i>)</b></div>
+      <div><b>9.</b> <i>a</i>(<i>θ</i>) = <b>−<i>θ</i></b> (ou −(<i>θ</i> + 1)) · <i>T</i>(<i>x</i>) = <b>log <i>x</i></b></div>
+      <div><b>10.</b> <i>a</i>(<i>θ</i>) = <b>log <i>θ</i></b> · <i>T</i>(<i>x</i>) = <b><i>x</i></b></div>
+      <div><b>11.</b> <i>a</i>(<i>θ</i>) = <b>log <span class="fr"><span><i>θ</i></span><span>1 − <i>θ</i></span></span></b> · <i>T</i>(<i>x</i>) = <b><i>x</i></b></div>
+      <div><b>12.</b> <i>a</i>(<i>θ</i>) = <b>log(1 − <i>θ</i>)</b> · <i>T</i>(<i>x</i>) = <b><i>x</i></b></div>
+    </div>
+    <div class="note">Nos itens 1 a 6 só <i>T</i>(<i>x</i>) muda; <i>a</i>(<i>θ</i>) = −<i>θ</i> em todos. Nos itens 7 a 9 também vale a resposta entre parênteses: somar uma constante a <i>a</i>(<i>θ</i>) só muda <i>c</i>(<i>x</i>). Itens 10 a 12: com <i>x</i> no expoente, use <i>u</i><sup><i>x</i></sup> = <i>e</i><sup><i>x</i> log <i>u</i></sup>; por isso <i>a</i>(<i>θ</i>) é um logaritmo.</div>
+    <h3>D2 · <i>a</i>(<i>θ</i>) cresce ou decresce? Onde há RVM?</h3>
+    <div class="cols">
+      <div><b>1.</b> <b>D</b> · RVM em <b>−∑<i>X</i><sub><i>i</i></sub></b></div>
+      <div><b>2.</b> <b>D</b> · RVM em <b>−∑<i>X</i><sub><i>i</i></sub><sup>2</sup></b></div>
+      <div><b>3.</b> <b>D</b> · RVM em <b>−∑(1/<i>X</i><sub><i>i</i></sub>)</b></div>
+      <div><b>4.</b> <b>D</b> · RVM em <b>−∑log(1 + <i>X</i><sub><i>i</i></sub>)</b></div>
+      <div><b>5.</b> <b>D</b> · RVM em <b>−∑log <i>X</i><sub><i>i</i></sub></b></div>
+      <div><b>6.</b> <b>C</b> · RVM em <b>∑log <i>X</i><sub><i>i</i></sub></b></div>
+      <div><b>7.</b> <b>C</b> · RVM em <b>∑log(1 − <i>X</i><sub><i>i</i></sub>)</b></div>
+      <div><b>8.</b> <b>C</b> · RVM em <b>∑<i>X</i><sub><i>i</i></sub></b></div>
+      <div><b>9.</b> <b>C</b> · RVM em <b>∑<i>X</i><sub><i>i</i></sub></b></div>
+      <div><b>10.</b> <b>D</b> · RVM em <b>−∑<i>X</i><sub><i>i</i></sub></b></div>
+      <div><b>11.</b> <b>C</b> · RVM em <b>∑<i>X</i><sub><i>i</i></sub></b></div>
+      <div><b>12.</b> <b>C</b> · RVM em <b>∑<i>X</i><sub><i>i</i></sub><sup>2</sup></b></div>
+    </div>
+    <div class="note">Itens 11 e 12 têm sinal de menos em <i>a</i> e mesmo assim <i>a</i> é crescente. Compare o exemplo com o item 11: a mesma exponencial tem RVM em −∑<i>X</i><sub><i>i</i></sub> quando o parâmetro é a taxa e em ∑<i>X</i><sub><i>i</i></sub> quando o parâmetro é a média.</div>
+    <h3>D3 · Forma do teste UMP</h3>
+    <div class="cols">
+      <div><b>1.</b> <b>≥</b></div>
+      <div><b>2.</b> <b>≤</b></div>
+      <div><b>3.</b> <b>≥</b></div>
+      <div><b>4.</b> <b>≤</b></div>
+      <div><b>5.</b> <b>≤</b></div>
+      <div><b>6.</b> <b>≥</b></div>
+      <div><b>7.</b> <b>≤</b></div>
+      <div><b>8.</b> <b>≥</b></div>
+      <div><b>9.</b> <b>≤</b></div>
+      <div><b>10.</b> <b>≥</b></div>
+      <div><b>11.</b> <b>≥</b></div>
+      <div><b>12.</b> <b>≤</b></div>
+    </div>
+    <div class="note">Itens 3 e 4 repetem 1 e 2: <i>H</i><sub>0</sub>: <i>θ</i> ≤ <i>θ</i><sub>0</sub> (ou ≥) não muda a forma do teste. Item 10: duas inversões (RVM com sinal de menos e alternativa à esquerda) se cancelam, e rejeita-se para ∑<i>x</i><sub><i>i</i></sub> grande.</div>
+  </div>
+
+  <div class="half gab">
+    <div class="top"><span class="code">G 2</span><span class="course">MAE0301 · Inferência · Nível D · GABARITO D4–D6</span></div>
+    <h3>D4 · O teste MP não depende de <i>θ</i><sub>1</sub>: é UMP?</h3>
+    <div class="cols c3">
+      <div><b>1.</b> <b>N</b></div>
+      <div><b>2.</b> <b>S</b></div>
+      <div><b>3.</b> <b>S</b></div>
+      <div><b>4.</b> <b>N</b></div>
+      <div><b>5.</b> <b>N</b></div>
+      <div><b>6.</b> <b>S</b></div>
+      <div><b>7.</b> <b>N</b></div>
+      <div><b>8.</b> <b>S</b></div>
+      <div><b>9.</b> <b>S</b></div>
+      <div><b>10.</b> <b>N</b></div>
+      <div><b>11.</b> <b>N</b></div>
+    </div>
+    <div class="note">Itens 4, 5, 10 e 11: um UMP bilateral teria de ser MP dos dois lados de <i>θ</i><sub>0</sub>, e o teste MP de cada lado é diferente. Nos slides, a saída para a alternativa bilateral é o teste da razão de verossimilhanças (bloco E). Item 9: Corolário 5.1.</div>
+    <h3>D5 · <i>H</i><sub>0</sub> composta: onde está o supremo?</h3>
+    <div class="cols c3">
+      <div><b>1.</b> <b>C</b> · <i>θ</i> = <b>3</b></div>
+      <div><b>2.</b> <b>C</b> · <i>θ</i> = <b>0.5</b></div>
+      <div><b>3.</b> <b>C</b> · <i>θ</i> = <b>3</b></div>
+      <div><b>4.</b> <b>D</b> · <i>θ</i> = <b>3</b></div>
+      <div><b>5.</b> <b>D</b> · <i>θ</i> = <b>0.5</b></div>
+      <div><b>6.</b> <b>D</b> · <i>θ</i> = <b>3</b></div>
+      <div><b>7.</b> <b>C</b> · <i>θ</i> = <b>2</b></div>
+      <div><b>8.</b> <b>D</b> · <i>θ</i> = <b>2</b></div>
+      <div><b>9.</b> <b>C</b> · <i>μ</i> = <b>0</b></div>
+      <div><b>10.</b> <b>D</b> · <i>μ</i> = <b>0</b></div>
+    </div>
+    <div class="note">Itens 3 e 6: com <i>H</i><sub>0</sub> simples o tamanho é calculado no único ponto de Θ<sub>0</sub>, o mesmo ponto dos itens 1 e 4; por isso o teste e a constante não mudam. Item 7: ∑<i>x</i><sub><i>i</i></sub> ≤ <i>c</i> é o mesmo que −∑<i>x</i><sub><i>i</i></sub> ≥ −<i>c</i>, uma rejeição para a estatística de RVM grande.</div>
+    <h3>D6 · Teste UMP completo</h3>
+    <div class="cols one">
+      <div><b>1.</b> RVM em <b>−∑<i>X</i><sub><i>i</i></sub><sup>2</sup></b> · <i>ϕ</i> = 1 se <b>∑<i>x</i><sub><i>i</i></sub><sup>2</sup> ≤ <i>c</i></b> · <i>c</i> = <b><i>χ</i><sup>2</sup><sub>8, 0.95</sub>/4</b></div>
+      <div><b>2.</b> RVM em <b>−∑<i>X</i><sub><i>i</i></sub><sup>2</sup></b> · <i>ϕ</i> = 1 se <b>∑<i>x</i><sub><i>i</i></sub><sup>2</sup> ≥ <i>c</i></b> · <i>c</i> = <b><i>χ</i><sup>2</sup><sub>8, 0.05</sub>/4</b></div>
+      <div><b>3.</b> RVM em <b>∑log(1 − <i>X</i><sub><i>i</i></sub>)</b> · <i>ϕ</i> = 1 se <b>−∑log(1 − <i>x</i><sub><i>i</i></sub>) ≤ <i>c</i></b> · <i>c</i> = <b><i>χ</i><sup>2</sup><sub>10, 0.95</sub>/6</b> (tamanho em <i>θ</i> = 3)</div>
+      <div><b>4.</b> RVM em <b>−∑log <i>X</i><sub><i>i</i></sub></b> · <i>ϕ</i> = 1 se <b>∑log <i>x</i><sub><i>i</i></sub> ≤ <i>c</i></b> · <i>c</i> = <b><i>χ</i><sup>2</sup><sub>8, 0.95</sub>/2</b></div>
+      <div><b>5.</b> <i>ϕ</i> = 1 se <b>∑<i>x</i><sub><i>i</i></sub><sup>2</sup> ≤ <i>k</i></b> · <i>k</i> = <b><i>χ</i><sup>2</sup><sub>8, 0.95</sub>/4</b> · <b>S</b>: não depende de <i>θ</i><sub>1</sub> = 5, por isso o teste do item 1 é UMP</div>
+    </div>
+    <div class="note">Nas três densidades a estatística da dica tem distribuição Gama(·, <i>θ</i>) e <i>θ</i> maior a puxa para baixo: <i>H</i><sub>1</sub>: <i>θ</i> &gt; <i>θ</i><sub>0</sub> sempre rejeita para ela pequena. Em (II) a RVM é em ∑log(1 − <i>X</i><sub><i>i</i></sub>), sem sinal de menos, mas a estatística da dica é −∑log(1 − <i>X</i><sub><i>i</i></sub>). Item 5: o teste MP do bloco C é o próprio UMP.</div>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>MAE0301 · Nível F · Quantidade pivotal</title>
+<style>
+  @page { size: A4 landscape; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #888; }
+  body { font-family: "DejaVu Serif", "Liberation Serif", Georgia, serif; font-size: 10.5pt; color: #000; }
+
+  .sheet { width: 297mm; height: 209.5mm; background: #fff; display: flex; margin: 8mm auto; overflow: hidden; page-break-after: always; break-after: page; }
+  .sheet:last-child { page-break-after: auto; break-after: auto; }
+  .half { width: 148.5mm; height: 100%; padding: 9mm 10mm 8mm 10mm; display: flex; flex-direction: column; overflow: hidden; }
+  .half + .half { border-left: 1px dashed #777; }
+
+  .top { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid #000; padding-bottom: 1.5mm; }
+  .top .code { font-family: "DejaVu Sans", Arial, sans-serif; font-weight: bold; font-size: 15pt; }
+  .top .course { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 8pt; }
+  .meta { display: flex; gap: 4mm; font-family: "DejaVu Sans", Arial, sans-serif; font-size: 8pt; margin: 2mm 0 2.5mm; }
+  .meta span { flex: 1; border-bottom: 1px solid #000; padding-bottom: .5mm; white-space: nowrap; }
+  h2 { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 11.5pt; margin: 0 0 2mm; }
+  .task { margin: 0 0 2mm; font-size: 9.5pt; }
+
+  .ex, .dica { border: 1px solid #000; border-radius: 2mm; padding: 1.8mm 2.5mm; margin-bottom: 2mm; font-size: 9.3pt; line-height: 1.35; }
+  .ex { background: #f1f1f1; }
+  .dica { border-style: dashed; }
+  .ex b.tag, .dica b.tag { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 8pt; letter-spacing: .5px; text-transform: uppercase; }
+
+  ol.q { list-style: none; margin: 1mm 0 0; padding: 0; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+  ol.q li { display: flex; align-items: flex-end; gap: 2mm; min-height: 9mm; }
+  ol.q li .n { font-family: "DejaVu Sans", Arial, sans-serif; font-weight: bold; font-size: 9pt; width: 6mm; flex: none; }
+  ol.q li .eq { flex: none; min-width: 43mm; }
+  ol.q li .ans { flex: 1; display: flex; gap: 2mm; align-items: flex-end; font-size: 9pt; white-space: nowrap; }
+  .bl { display: inline-block; border-bottom: 1px solid #000; min-width: 14mm; flex: 1; height: 5mm; }
+  .bl.s { flex: none; min-width: 11mm; }
+  .opt { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 8.5pt; }
+  .sub { font-family: "DejaVu Sans", Arial, sans-serif; font-weight: bold; font-size: 9pt; margin-top: 1.5mm; border-bottom: 1px solid #999; padding-bottom: .5mm; }
+
+  ol.q li.sub { min-height: 0; display: block; }
+  ol.q.c li { min-height: 7mm; }
+  ol.v li { flex-direction: column; align-items: stretch; gap: 0; min-height: 15mm; }
+  ol.v li .l1, ol.v li .l2 { display: flex; align-items: flex-end; gap: 2mm; font-size: 9.3pt; white-space: nowrap; }
+  ol.v li .l2 { padding-left: 8mm; margin-top: 1mm; }
+
+  i { font-family: "DejaVu Serif", "Liberation Serif", Georgia, serif; }
+  .fr { display: inline-flex; flex-direction: column; text-align: center; vertical-align: middle; font-size: .85em; line-height: 1.1; margin: 0 .5mm; }
+  .fr span:first-child { border-bottom: 1px solid #000; padding: 0 .8mm; }
+  .fr span:last-child { padding: 0 .8mm; }
+  sup { font-size: .72em; line-height: 0; }
+
+  .foot { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 7pt; color: #444; text-align: right; margin-top: 1.5mm; }
+
+  .gab h2 { margin-bottom: 1.5mm; }
+  .gab h3 { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 9.5pt; margin: 2.5mm 0 1mm; border-bottom: 1px solid #000; }
+  .gab .cols { columns: 2; column-gap: 6mm; font-size: 9pt; line-height: 1.5; }
+  .gab .cols.one { columns: 1; }
+  .gab .cols div { break-inside: avoid; }
+  .gab .cols b { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 8.5pt; display: inline-block; width: 6mm; }
+  .gab .note { font-size: 8.7pt; border: 1px dashed #000; border-radius: 2mm; padding: 1.5mm 2.5mm; margin-top: 1.5mm; line-height: 1.35; }
+
+  @media print {
+    html, body { background: #fff; }
+    .sheet { margin: 0; }
+    .ex { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+
+  .rf { display: flex; align-items: center; flex: 1; min-width: 40mm; }
+  .rf .sg { flex: 1; border-top: 1.5px solid #000; height: 0; }
+  .rf .bx { width: 10mm; height: 6.5mm; border: 1px solid #000; text-align: center; line-height: 6mm; font-size: 12pt; flex: none; }
+  .rf .pt { min-width: 7.5mm; height: 7.5mm; border: 1.5px solid #000; border-radius: 4mm; text-align: center; line-height: 6.8mm; font-size: 8pt; flex: none; padding: 0 1mm; font-family: "DejaVu Sans", Arial, sans-serif; }
+  ol.q li.r { align-items: center; }
+  ol.v li .l1 { align-items: center; }
+  ol.v5 li { min-height: 13mm; }
+  ol.q.c6 li { min-height: 6.5mm; }
+
+  .mx { display: inline-grid; gap: 0 2.5mm; border-left: 1.3px solid #000; border-right: 1.3px solid #000; border-radius: 2.2mm; padding: .3mm 1.6mm; vertical-align: middle; text-align: center; font-size: .92em; line-height: 1.3; margin: 0 .6mm; flex: none; }
+  .mx.c1 { grid-template-columns: auto; } .mx.c2 { grid-template-columns: auto auto; }
+  .mx.e span { min-width: 9mm; height: 5.2mm; border-bottom: 1px dotted #666; }
+  ol.m li { min-height: 12.5mm; align-items: center; }
+  ol.m li .eq { min-width: 0; display: flex; align-items: center; gap: 1mm; white-space: nowrap; }
+  ol.m li .ans { align-items: center; }
+  .gab .cols.m div { margin-bottom: 1.2mm; }
+
+  ol.e5 li { min-height: 14.5mm; }
+  ol.e5 li .l2 { margin-top: .5mm; }
+  .tag2 { font-size: 7.5pt; font-family: "DejaVu Sans", Arial, sans-serif; color: #444; flex: none; }
+
+  ol.f6 li { min-height: 14mm; align-items: center; }
+  ol.f6 li .eq { min-width: 0; }
+  ol.f5 li { min-height: 11.6mm; }
+  ol.f5 li .ans, ol.f5 li .eq { gap: 1mm; }
+  ol.f6 li .ans { align-items: center; gap: .8mm; font-size: 8.6pt; }
+  ol.f6 .mx { margin: 0 .2mm; padding: .3mm 1.1mm; }
+
+  ol.g6 li { min-height: 20mm; }
+  ol.g6 li .l1, ol.g6 li .l2 { align-items: center; }
+  ol.g6 li .l2 { margin-top: 0; }
+  .mx sup { line-height: 1; }
+
+  ol.hv li { min-height: 0; }
+  ol.hv li .l1, ol.hv li .l2, ol.hv li .l3 { display: flex; align-items: center; gap: 1.6mm; font-size: 9.3pt; white-space: nowrap; }
+  ol.hv li .l2, ol.hv li .l3 { padding-left: 8mm; margin-top: .6mm; }
+  .fr .bk { min-width: 6mm; height: 4.6mm; border-bottom: 1px dotted #666; }
+  ol.h4 li { min-height: 10mm; }
+  ol.h4 li.sub { padding: .8mm 0; }
+
+  .gab .cols.c3 { columns: 3; } .gab .cols.c4 { columns: 4; }
+
+  ol.k6 li { min-height: 13mm; }
+  ol.k6 li .l2 { margin-top: .8mm; }
+
+  ol.n2 li { min-height: 12.5mm; }
+  ol.n2 li .l2 { margin-top: 1.4mm; }
+  ol.n2 li.sub { min-height: 0; }
+  ol.n3 li { min-height: 11.4mm; }
+  ol.n3 li .l2 { margin-top: .8mm; }
+
+  ol.q6 li { min-height: 0; margin-bottom: 2mm; }
+  ol.q6 li .l2 { margin-top: 1.6mm; }
+
+  /* ---- acréscimos de MAE0301 (não alteram as classes dos blocos de EDO) ---- */
+  sub { font-size: .72em; line-height: 0; }
+  .bar { text-decoration: overline; }
+  .ss { display: inline-flex; flex-direction: column; font-size: .66em; line-height: 1; vertical-align: .62em; margin-left: .2mm; text-align: left; white-space: nowrap; }
+  .ss span:first-child { margin-bottom: 0; }
+  ol.q li .eq.w { min-width: 0; }
+  ol.q li .eq.w60 { min-width: 60mm; } ol.q li .eq.w70 { min-width: 70mm; } ol.q li .eq.w80 { min-width: 80mm; } ol.q li .eq.w90 { min-width: 90mm; }
+  ol.q li .eq.w28 { min-width: 28mm; } ol.q li .eq.w34 { min-width: 34mm; } ol.q li .eq.w50 { min-width: 50mm; }
+  ol.v li .l3 { display: flex; align-items: flex-end; gap: 2mm; font-size: 9.3pt; white-space: nowrap; padding-left: 8mm; margin-top: 1mm; }
+  ol.v3 li { min-height: 21mm; }
+  ol.v13 li { min-height: 13mm; } ol.v12 li { min-height: 12mm; } ol.v11 li { min-height: 11mm; }
+  ol.q.c8 li { min-height: 8mm; }
+  .bl.m { flex: none; min-width: 20mm; } .bl.l { flex: none; min-width: 32mm; }
+  .qt { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 8pt; border: 1px solid #000; border-radius: 2mm; padding: 1mm 2.5mm; margin-bottom: 2mm; line-height: 1.45; }
+  .gab .cols b { width: auto; }
+  .gab .cols div > b:first-child { width: 6mm; }
+
+  /* ---- bloco F ---- */
+  .cat { border: 1px solid #000; border-radius: 2mm; padding: 1.2mm 2.5mm .6mm; margin-bottom: 2mm; font-size: 8.8pt; line-height: 1.9; }
+  .cat b.tag { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 8pt; letter-spacing: .5px; text-transform: uppercase; }
+  .cat .pv { white-space: nowrap; margin-right: 2.2mm; display: inline-block; }
+  .rad { border-top: 1px solid #000; padding: 0 .4mm; }
+  .ss { vertical-align: .62em; line-height: 1; }
+  .ss span:first-child { margin-bottom: 0; }
+  ol.pf6 li { min-height: 0; }
+  ol.pf6 li .l1 .tx { flex: 1; }
+  ol.v li .l1 .bl.s, ol.v li .l2 .bl.s { align-self: flex-end; }
+</style>
+</head>
+<body>
+
+<!-- ======================= FOLHA 1 ======================= -->
+<div class="sheet">
+
+  <div class="half">
+    <div class="top"><span class="code">F 1</span><span class="course">MAE0301 · Inferência · Nível F: quantidade pivotal</span></div>
+    <div class="meta"><span>Nome:</span><span>Data: __/__/__</span><span>Início: __:__ Fim: __:__</span><span>Acertos: __/12</span></div>
+    <h2>É quantidade pivotal?</h2>
+    <p class="task"><i>X</i><sub>1</sub>, …, <i>X</i><sub><i>n</i></sub> é a.a. do modelo escrito antes dos dois-pontos; a distribuição de cada quantidade vem ao lado dela. É quantidade pivotal? Circule <b>S</b> (sim) ou <b>N</b> (não).</p>
+    <div class="ex"><b class="tag">Exemplo</b><br>
+      <i>X</i><sub>1</sub>, …, <i>X</i><sub><i>n</i></sub> a.a. de N(<i>θ</i>, 1). &nbsp; <i>Q</i> = √<i>n</i>(<i class="bar">X</i> − <i>θ</i>) ∼ N(0, 1): a distribuição não tem <i>θ</i> → <b>S</b>.<br><i class="bar">X</i> ∼ N(<i>θ</i>, 1/<i>n</i>): a distribuição tem <i>θ</i> → <b>N</b>.</div>
+    <div class="dica"><b class="tag">Dica</b><br>
+      Quantidade pivotal: função da amostra <b>e</b> do parâmetro cuja distribuição <b>não depende</b> do parâmetro. Procure o parâmetro na distribuição. Ter <i>θ</i> na fórmula não basta.</div>
+
+    <ol class="q c">
+      <li><span class="n">1.</span><span class="eq w90">N(<i>θ</i>, 1): &nbsp; √<i>n</i>(<i class="bar">X</i> − <i>θ</i>) ∼ N(0, 1)</span><span class="ans"><span class="opt">S &nbsp;&nbsp; N</span></span></li>
+      <li><span class="n">2.</span><span class="eq w90">N(<i>θ</i>, 1): &nbsp; <i class="bar">X</i> ∼ N(<i>θ</i>, 1/<i>n</i>)</span><span class="ans"><span class="opt">S &nbsp;&nbsp; N</span></span></li>
+      <li><span class="n">3.</span><span class="eq w90">N(<i>θ</i>, 1): &nbsp; <i class="bar">X</i> − <i>θ</i> ∼ N(0, 1/<i>n</i>)</span><span class="ans"><span class="opt">S &nbsp;&nbsp; N</span></span></li>
+      <li><span class="n">4.</span><span class="eq w90">N(<i>θ</i>, 1): &nbsp; <i>θ</i><i class="bar">X</i> ∼ N(<i>θ</i><sup>2</sup>, <i>θ</i><sup>2</sup>/<i>n</i>)</span><span class="ans"><span class="opt">S &nbsp;&nbsp; N</span></span></li>
+      <li><span class="n">5.</span><span class="eq w90">exp(<i>θ</i>): &nbsp; ∑<i>X</i><sub><i>i</i></sub> ∼ Gama(<i>n</i>, <i>θ</i>)</span><span class="ans"><span class="opt">S &nbsp;&nbsp; N</span></span></li>
+      <li><span class="n">6.</span><span class="eq w90">exp(<i>θ</i>): &nbsp; 2<i>θ</i>∑<i>X</i><sub><i>i</i></sub> ∼ <i>χ</i><span class="ss"><span>2</span><span>2<i>n</i></span></span></span><span class="ans"><span class="opt">S &nbsp;&nbsp; N</span></span></li>
+      <li><span class="n">7.</span><span class="eq w90">exp(<i>θ</i>): &nbsp; <i>θ</i>∑<i>X</i><sub><i>i</i></sub> ∼ Gama(<i>n</i>, 1)</span><span class="ans"><span class="opt">S &nbsp;&nbsp; N</span></span></li>
+      <li><span class="n">8.</span><span class="eq w90">exp(<i>θ</i>): &nbsp; ∑<i>X</i><sub><i>i</i></sub>/<i>θ</i> ∼ Gama(<i>n</i>, <i>θ</i><sup>2</sup>)</span><span class="ans"><span class="opt">S &nbsp;&nbsp; N</span></span></li>
+      <li><span class="n">9.</span><span class="eq w90">U(0, <i>θ</i>): &nbsp; <i>X</i><sub>(<i>n</i>)</sub>, com f.d.p. <i>n</i><i>t</i><sup><i>n</i>−1</sup>/<i>θ</i><sup><i>n</i></sup> em (0, <i>θ</i>)</span><span class="ans"><span class="opt">S &nbsp;&nbsp; N</span></span></li>
+      <li><span class="n">10.</span><span class="eq w90">U(0, <i>θ</i>): &nbsp; <i>X</i><sub>(<i>n</i>)</sub>/<i>θ</i>, com f.d.p. <i>n</i><i>q</i><sup><i>n</i>−1</sup> em (0, 1)</span><span class="ans"><span class="opt">S &nbsp;&nbsp; N</span></span></li>
+      <li><span class="n">11.</span><span class="eq w90">N(0, <i>σ</i><sup>2</sup>): &nbsp; ∑<i>X</i><span class="ss"><span>2</span><span><i>i</i></span></span> ∼ Gama(<i>n</i>/2, 1/(2<i>σ</i><sup>2</sup>))</span><span class="ans"><span class="opt">S &nbsp;&nbsp; N</span></span></li>
+      <li><span class="n">12.</span><span class="eq w90">N(0, <i>σ</i><sup>2</sup>): &nbsp; ∑<i>X</i><span class="ss"><span>2</span><span><i>i</i></span></span>/<i>σ</i><sup>2</sup> ∼ <i>χ</i><span class="ss"><span>2</span><span><i>n</i></span></span></span><span class="ans"><span class="opt">S &nbsp;&nbsp; N</span></span></li>
+    </ol>
+    <div class="foot">F1 · gabarito na folha G1</div>
+  </div>
+
+  <div class="half">
+    <div class="top"><span class="code">F 2</span><span class="course">MAE0301 · Inferência · Nível F: quantidade pivotal</span></div>
+    <div class="meta"><span>Nome:</span><span>Data: __/__/__</span><span>Início: __:__ Fim: __:__</span><span>Acertos: __/10</span></div>
+    <h2>Inverter a desigualdade</h2>
+    <p class="task">Reescreva cada desigualdade dupla com o parâmetro isolado no meio. Nos itens 1 a 6, <i>T</i>, <i>X</i><sub>(<i>n</i>)</sub>, <i>S</i><sup>2</sup>, <i>q</i><sub>1</sub> e <i>q</i><sub>2</sub> são positivos.</p>
+    <div class="ex"><b class="tag">Exemplo</b><br>
+      <i>q</i><sub>1</sub> ≤ 3<i>θ</i><i>T</i> ≤ <i>q</i><sub>2</sub>: divida tudo por 3<i>T</i> &gt; 0 → <span class="fr"><span><i>q</i><sub>1</sub></span><span>3<i>T</i></span></span> ≤ <i>θ</i> ≤ <span class="fr"><span><i>q</i><sub>2</sub></span><span>3<i>T</i></span></span>.<br><i>q</i><sub>1</sub> ≤ <span class="fr"><span><i>W</i></span><span><i>θ</i></span></span> ≤ <i>q</i><sub>2</sub>, com tudo positivo: inverta as frações → <span class="fr"><span><i>W</i></span><span><i>q</i><sub>2</sub></span></span> ≤ <i>θ</i> ≤ <span class="fr"><span><i>W</i></span><span><i>q</i><sub>1</sub></span></span>.</div>
+    <div class="dica"><b class="tag">Dica</b><br>
+      Somar, subtrair, multiplicar ou dividir por número <b>positivo</b> mantém o sentido. Quando o pivô <b>decresce</b> com o parâmetro (parâmetro no denominador ou com sinal de menos), os extremos trocam de lugar: <i>q</i><sub>2</sub> gera o extremo de baixo e <i>q</i><sub>1</sub> o de cima.</div>
+
+    <ol class="q">
+      <li><span class="n">1.</span><span class="eq w50"><i>q</i><sub>1</sub> ≤ 2<i>θ</i><i>T</i> ≤ <i>q</i><sub>2</sub></span><span class="ans"><span class="bl"></span><span>≤ <i>θ</i> ≤</span><span class="bl"></span></span></li>
+      <li><span class="n">2.</span><span class="eq w50"><i>q</i><sub>1</sub> ≤ 4<i>θ</i><i>T</i> ≤ <i>q</i><sub>2</sub></span><span class="ans"><span class="bl"></span><span>≤ <i>θ</i> ≤</span><span class="bl"></span></span></li>
+      <li><span class="n">3.</span><span class="eq w50"><i>q</i><sub>1</sub> ≤ <i>θ</i><i>T</i> ≤ <i>q</i><sub>2</sub></span><span class="ans"><span class="bl"></span><span>≤ <i>θ</i> ≤</span><span class="bl"></span></span></li>
+      <li><span class="n">4.</span><span class="eq w50"><i>q</i><sub>1</sub> ≤ <span class="fr"><span><i>T</i></span><span><i>θ</i></span></span> ≤ <i>q</i><sub>2</sub></span><span class="ans"><span class="bl"></span><span>≤ <i>θ</i> ≤</span><span class="bl"></span></span></li>
+      <li><span class="n">5.</span><span class="eq w50"><i>q</i><sub>1</sub> ≤ <span class="fr"><span><i>X</i><sub>(<i>n</i>)</sub></span><span><i>θ</i></span></span> ≤ <i>q</i><sub>2</sub></span><span class="ans"><span class="bl"></span><span>≤ <i>θ</i> ≤</span><span class="bl"></span></span></li>
+      <li><span class="n">6.</span><span class="eq w50"><i>q</i><sub>1</sub> ≤ <span class="fr"><span>(<i>n</i> − 1)<i>S</i><sup>2</sup></span><span><i>σ</i><sup>2</sup></span></span> ≤ <i>q</i><sub>2</sub></span><span class="ans"><span class="bl"></span><span>≤ <i>σ</i><sup>2</sup> ≤</span><span class="bl"></span></span></li>
+      <li><span class="n">7.</span><span class="eq w50"><i>q</i><sub>1</sub> ≤ <i class="bar">X</i> − <i>θ</i> ≤ <i>q</i><sub>2</sub></span><span class="ans"><span class="bl"></span><span>≤ <i>θ</i> ≤</span><span class="bl"></span></span></li>
+      <li><span class="n">8.</span><span class="eq w50"><i>q</i><sub>1</sub> ≤ √<i>n</i>(<i class="bar">X</i> − <i>μ</i>) ≤ <i>q</i><sub>2</sub></span><span class="ans"><span class="bl"></span><span>≤ <i>μ</i> ≤</span><span class="bl"></span></span></li>
+      <li><span class="n">9.</span><span class="eq w50"><i>q</i><sub>1</sub> ≤ <span class="fr"><span><i class="bar">X</i> − <i>μ</i></span><span><i>σ</i>/√<i>n</i></span></span> ≤ <i>q</i><sub>2</sub></span><span class="ans"><span class="bl"></span><span>≤ <i>μ</i> ≤</span><span class="bl"></span></span></li>
+      <li><span class="n">10.</span><span class="eq w50">−<i>z</i> ≤ <span class="fr"><span><i class="bar">X</i> − <i>μ</i></span><span><i>σ</i>/√<i>n</i></span></span> ≤ <i>z</i></span><span class="ans"><span class="bl"></span><span>≤ <i>μ</i> ≤</span><span class="bl"></span></span></li>
+    </ol>
+    <div class="foot">F2 · gabarito na folha G1</div>
+  </div>
+</div>
+
+<!-- ======================= FOLHA 2 ======================= -->
+<div class="sheet">
+
+  <div class="half">
+    <div class="top"><span class="code">F 3</span><span class="course">MAE0301 · Inferência · Nível F: quantidade pivotal</span></div>
+    <div class="meta"><span>Nome:</span><span>Data: __/__/__</span><span>Início: __:__ Fim: __:__</span><span>Acertos: __/8</span></div>
+    <h2>Quantis de caudas iguais</h2>
+    <p class="task"><i>Q</i> é pivô com a distribuição indicada. Com coeficiente de confiança <i>γ</i> e caudas iguais, escreva <i>α</i>/2 = (1 − <i>γ</i>)/2 e os quantis <i>q</i><sub>1</sub> e <i>q</i><sub>2</sub> na notação de quantis superiores.</p>
+    <div class="ex"><b class="tag">Exemplo</b><br>
+      <i>Q</i> ∼ <i>χ</i><span class="ss"><span>2</span><span>10</span></span>, <i>γ</i> = 0.95: &nbsp; <i>α</i>/2 = 0.025. &nbsp; <i>q</i><sub>2</sub> deixa 0.025 acima: <i>q</i><sub>2</sub> = <b><i>χ</i><span class="ss"><span>2</span><span>10, 0.025</span></span></b>.<br><i>q</i><sub>1</sub> deixa 0.025 abaixo, isto é, 0.975 acima: <i>q</i><sub>1</sub> = <b><i>χ</i><span class="ss"><span>2</span><span>10, 0.975</span></span></b>.</div>
+    <div class="dica"><b class="tag">Dica</b><br>
+      Quantil superior: <i>P</i>(<i>χ</i><span class="ss"><span>2</span><span><i>ν</i></span></span> ≥ <i>χ</i><span class="ss"><span>2</span><span><i>ν</i>, <i>a</i></span></span>) = <i>a</i>. Caudas iguais: <i>q</i><sub>1</sub> = <i>χ</i><span class="ss"><span>2</span><span><i>ν</i>, 1−<i>α</i>/2</span></span> e <i>q</i><sub>2</sub> = <i>χ</i><span class="ss"><span>2</span><span><i>ν</i>, <i>α</i>/2</span></span> (erro típico: trocar os dois). Na N(0, 1) e na <i>t</i>: <i>q</i><sub>1</sub> = −<i>z</i><sub><i>α</i>/2</sub> e <i>q</i><sub>2</sub> = <i>z</i><sub><i>α</i>/2</sub>; <i>z</i><sub>0.05</sub> = 1.645, <i>z</i><sub>0.025</sub> = 1.96.</div>
+
+    <ol class="q v v12">
+      <li><div class="l1"><span class="n">1.</span><span><i>Q</i> ∼ <i>χ</i><span class="ss"><span>2</span><span>8</span></span> &nbsp;·&nbsp; <i>γ</i> = 0.95</span><span>&nbsp;&nbsp; <i>α</i>/2 =</span><span class="bl s"></span></div><div class="l2"><span><i>q</i><sub>1</sub> =</span><span class="bl"></span><span><i>q</i><sub>2</sub> =</span><span class="bl"></span></div></li>
+      <li><div class="l1"><span class="n">2.</span><span><i>Q</i> ∼ <i>χ</i><span class="ss"><span>2</span><span>8</span></span> &nbsp;·&nbsp; <i>γ</i> = 0.90</span><span>&nbsp;&nbsp; <i>α</i>/2 =</span><span class="bl s"></span></div><div class="l2"><span><i>q</i><sub>1</sub> =</span><span class="bl"></span><span><i>q</i><sub>2</sub> =</span><span class="bl"></span></div></li>
+      <li><div class="l1"><span class="n">3.</span><span><i>Q</i> ∼ <i>χ</i><span class="ss"><span>2</span><span>20</span></span> &nbsp;·&nbsp; <i>γ</i> = 0.95</span><span>&nbsp;&nbsp; <i>α</i>/2 =</span><span class="bl s"></span></div><div class="l2"><span><i>q</i><sub>1</sub> =</span><span class="bl"></span><span><i>q</i><sub>2</sub> =</span><span class="bl"></span></div></li>
+      <li><div class="l1"><span class="n">4.</span><span><i>Q</i> ∼ <i>χ</i><span class="ss"><span>2</span><span>2<i>n</i></span></span> &nbsp;·&nbsp; <i>γ</i> = 0.95</span><span>&nbsp;&nbsp; <i>α</i>/2 =</span><span class="bl s"></span></div><div class="l2"><span><i>q</i><sub>1</sub> =</span><span class="bl"></span><span><i>q</i><sub>2</sub> =</span><span class="bl"></span></div></li>
+      <li><div class="l1"><span class="n">5.</span><span><i>Q</i> ∼ N(0, 1) &nbsp;·&nbsp; <i>γ</i> = 0.95</span><span>&nbsp;&nbsp; <i>α</i>/2 =</span><span class="bl s"></span></div><div class="l2"><span><i>q</i><sub>1</sub> =</span><span class="bl"></span><span><i>q</i><sub>2</sub> =</span><span class="bl"></span></div></li>
+      <li><div class="l1"><span class="n">6.</span><span><i>Q</i> ∼ N(0, 1) &nbsp;·&nbsp; <i>γ</i> = 0.90</span><span>&nbsp;&nbsp; <i>α</i>/2 =</span><span class="bl s"></span></div><div class="l2"><span><i>q</i><sub>1</sub> =</span><span class="bl"></span><span><i>q</i><sub>2</sub> =</span><span class="bl"></span></div></li>
+      <li><div class="l1"><span class="n">7.</span><span><i>Q</i> ∼ <i>t</i><sub>15</sub> &nbsp;·&nbsp; <i>γ</i> = 0.95</span><span>&nbsp;&nbsp; <i>α</i>/2 =</span><span class="bl s"></span></div><div class="l2"><span><i>q</i><sub>1</sub> =</span><span class="bl"></span><span><i>q</i><sub>2</sub> =</span><span class="bl"></span></div></li>
+      <li><div class="l1"><span class="n">8.</span><span><i>Q</i> ∼ <i>t</i><sub><i>n</i>−1</sub> &nbsp;·&nbsp; <i>γ</i> = 0.90</span><span>&nbsp;&nbsp; <i>α</i>/2 =</span><span class="bl s"></span></div><div class="l2"><span><i>q</i><sub>1</sub> =</span><span class="bl"></span><span><i>q</i><sub>2</sub> =</span><span class="bl"></span></div></li>
+    </ol>
+    <div class="foot">F3 · gabarito na folha G1</div>
+  </div>
+
+  <div class="half">
+    <div class="top"><span class="code">F 4</span><span class="course">MAE0301 · Inferência · Nível F: quantidade pivotal</span></div>
+    <div class="meta"><span>Nome:</span><span>Data: __/__/__</span><span>Início: __:__ Fim: __:__</span><span>Acertos: __/8</span></div>
+    <h2>Populações normais: qual pivô?</h2>
+    <p class="task">Escreva a letra da quantidade pivotal (quadro) para o parâmetro de interesse <i>θ</i> e a distribuição dela.</p>
+    <div class="ex"><b class="tag">Exemplo</b><br>
+      Uma amostra, <i>n</i> = 9, <i>σ</i><sup>2</sup> desconhecido, <i>θ</i> = <i>μ</i>: (<b>b</b>) ∼ <b><i>t</i><sub>8</sub></b>. &nbsp; Duas independentes, <i>n</i> = 5, <i>m</i> = 7, <i>σ</i><span class="ss"><span>2</span><span><i>X</i></span></span> = <i>σ</i><span class="ss"><span>2</span><span><i>Y</i></span></span> desconhecidas, <i>θ</i> = <i>μ</i><sub><i>X</i></sub> − <i>μ</i><sub><i>Y</i></sub>: (<b>g</b>) ∼ <b><i>t</i><sub>10</sub></b>.</div>
+    <div class="dica"><b class="tag">Dica</b><br>
+      Graus de liberdade: uma amostra, <i>n</i> − 1; duas com variância comum, <i>n</i> + <i>m</i> − 2; razão de variâncias, <i>F</i> com <i>m</i> − 1 e <i>n</i> − 1; pares, (número de pares) − 1. Variância conhecida: pivô N(0, 1).</div>
+    <div class="cat"><b class="tag">Pivôs</b> &nbsp; <span class="pv">(<b>a</b>) <span class="fr"><span><i class="bar">X</i> − <i>μ</i></span><span><i>σ</i>/√<i>n</i></span></span></span><span class="pv">(<b>b</b>) <span class="fr"><span><i class="bar">X</i> − <i>μ</i></span><span><i>S</i>/√<i>n</i></span></span></span><span class="pv">(<b>c</b>) <span class="fr"><span>(<i>n</i> − 1)<i>S</i><sup>2</sup></span><span><i>σ</i><sup>2</sup></span></span></span><span class="pv">(<b>d</b>) <span class="fr"><span><i class="bar">D</i> − <i>μ</i><sub><i>D</i></sub></span><span><i>S</i><sub><i>D</i></sub>/√<i>n</i></span></span></span><span class="pv">(<b>e</b>) <span class="fr"><span><i>σ</i><span class="ss"><span>2</span><span><i>X</i></span></span></span><span><i>σ</i><span class="ss"><span>2</span><span><i>Y</i></span></span></span></span>·<span class="fr"><span><i>S</i><span class="ss"><span>2</span><span><i>Y</i></span></span></span><span><i>S</i><span class="ss"><span>2</span><span><i>X</i></span></span></span></span></span><br><span class="pv">(<b>f</b>) <span class="fr"><span><i class="bar">X</i> − <i class="bar">Y</i> − (<i>μ</i><sub><i>X</i></sub> − <i>μ</i><sub><i>Y</i></sub>)</span><span>√<span class="rad"><i>σ</i><span class="ss"><span>2</span><span><i>X</i></span></span>/<i>n</i> + <i>σ</i><span class="ss"><span>2</span><span><i>Y</i></span></span>/<i>m</i></span></span></span></span><span class="pv">(<b>g</b>) <span class="fr"><span><i class="bar">X</i> − <i class="bar">Y</i> − (<i>μ</i><sub><i>X</i></sub> − <i>μ</i><sub><i>Y</i></sub>)</span><span><i>S</i><sub><i>p</i></sub>√<span class="rad">1/<i>n</i> + 1/<i>m</i></span></span></span></span></div>
+    <ol class="q c">
+      <li class="sub">Uma amostra de N(<i>μ</i>, <i>σ</i><sup>2</sup>), de tamanho <i>n</i></li>
+      <li><span class="n">1.</span><span class="eq w70"><i>n</i> = 16 &nbsp;·&nbsp; <i>σ</i><sup>2</sup> conhecido &nbsp;·&nbsp; <i>θ</i> = <i>μ</i></span><span class="ans"><span>(</span><span class="bl s"></span><span>) ∼</span><span class="bl m"></span></span></li>
+      <li><span class="n">2.</span><span class="eq w70"><i>n</i> = 16 &nbsp;·&nbsp; <i>σ</i><sup>2</sup> desconhecido &nbsp;·&nbsp; <i>θ</i> = <i>μ</i></span><span class="ans"><span>(</span><span class="bl s"></span><span>) ∼</span><span class="bl m"></span></span></li>
+      <li><span class="n">3.</span><span class="eq w70"><i>n</i> = 16 &nbsp;·&nbsp; <i>μ</i> desconhecido &nbsp;·&nbsp; <i>θ</i> = <i>σ</i><sup>2</sup></span><span class="ans"><span>(</span><span class="bl s"></span><span>) ∼</span><span class="bl m"></span></span></li>
+      <li class="sub">Duas amostras independentes, <i>n</i> = 10 e <i>m</i> = 12</li>
+      <li><span class="n">4.</span><span class="eq w70"><i>σ</i><span class="ss"><span>2</span><span><i>X</i></span></span> e <i>σ</i><span class="ss"><span>2</span><span><i>Y</i></span></span> conhecidas &nbsp;·&nbsp; <i>θ</i> = <i>μ</i><sub><i>X</i></sub> − <i>μ</i><sub><i>Y</i></sub></span><span class="ans"><span>(</span><span class="bl s"></span><span>) ∼</span><span class="bl m"></span></span></li>
+      <li><span class="n">5.</span><span class="eq w70"><i>σ</i><span class="ss"><span>2</span><span><i>X</i></span></span> = <i>σ</i><span class="ss"><span>2</span><span><i>Y</i></span></span> desconhecidas &nbsp;·&nbsp; <i>θ</i> = <i>μ</i><sub><i>X</i></sub> − <i>μ</i><sub><i>Y</i></sub></span><span class="ans"><span>(</span><span class="bl s"></span><span>) ∼</span><span class="bl m"></span></span></li>
+      <li><span class="n">6.</span><span class="eq w70">médias desconhecidas &nbsp;·&nbsp; <i>θ</i> = <i>σ</i><span class="ss"><span>2</span><span><i>X</i></span></span>/<i>σ</i><span class="ss"><span>2</span><span><i>Y</i></span></span></span><span class="ans"><span>(</span><span class="bl s"></span><span>) ∼</span><span class="bl m"></span></span></li>
+      <li class="sub">Dez observações de <i>X</i> e dez de <i>Y</i>, <i>θ</i> = <i>μ</i><sub><i>X</i></sub> − <i>μ</i><sub><i>Y</i></sub></li>
+      <li><span class="n">7.</span><span class="eq w70">independentes, <i>σ</i><span class="ss"><span>2</span><span><i>X</i></span></span> = <i>σ</i><span class="ss"><span>2</span><span><i>Y</i></span></span> desconhecidas</span><span class="ans"><span>(</span><span class="bl s"></span><span>) ∼</span><span class="bl m"></span></span></li>
+      <li><span class="n">8.</span><span class="eq w70">pareadas (10 pares, <i>D</i><sub><i>i</i></sub> = <i>X</i><sub><i>i</i></sub> − <i>Y</i><sub><i>i</i></sub>)</span><span class="ans"><span>(</span><span class="bl s"></span><span>) ∼</span><span class="bl m"></span></span></li>
+    </ol>
+    <div class="foot">F4 · gabarito na folha G2</div>
+  </div>
+</div>
+
+<!-- ======================= FOLHA 3 ======================= -->
+<div class="sheet">
+
+  <div class="half">
+    <div class="top"><span class="code">F 5</span><span class="course">MAE0301 · Inferência · Nível F: quantidade pivotal</span></div>
+    <div class="meta"><span>Nome:</span><span>Data: __/__/__</span><span>Início: __:__ Fim: __:__</span><span>Acertos: __/6</span></div>
+    <h2>IC com números</h2>
+    <p class="task">Calcule o intervalo de confiança, passo a passo. Os quantis da qui-quadrado estão no quadro.</p>
+    <div class="ex"><b class="tag">Exemplo</b><br>
+      <i class="bar">x</i> = 10, <i>σ</i> = 2, <i>n</i> = 16, <i>γ</i> = 0.95: &nbsp; <i>σ</i>/√<i>n</i> = 2/4 = 0.5; margem = 1.96 · 0.5 = 0.98; IC(<i>μ</i>; 0.95) = [<b>9.02</b>; <b>10.98</b>].<br>exp(<i>θ</i>), <i>n</i> = 5, ∑<i>x</i><sub><i>i</i></sub> = 2.5, <i>γ</i> = 0.95: &nbsp; <i>q</i><sub>1</sub> = 3.25, <i>q</i><sub>2</sub> = 20.48, 2∑<i>x</i><sub><i>i</i></sub> = 5; IC(<i>θ</i>; 0.95) = [<b>0.65</b>; <b>4.096</b>].</div>
+    <div class="dica"><b class="tag">Dica</b><br>
+      Normal, <i>σ</i> conhecido: IC(<i>μ</i>; <i>γ</i>) = <i class="bar">x</i> ∓ <i>z</i><sub><i>α</i>/2</sub>·<i>σ</i>/√<i>n</i>; <i>z</i><sub>0.025</sub> = 1.96, <i>z</i><sub>0.05</sub> = 1.645. exp(<i>θ</i>): 2<i>θ</i>∑<i>X</i><sub><i>i</i></sub> ∼ <i>χ</i><span class="ss"><span>2</span><span>2<i>n</i></span></span> dá IC(<i>θ</i>; <i>γ</i>) = [<i>q</i><sub>1</sub>/(2∑<i>x</i><sub><i>i</i></sub>); <i>q</i><sub>2</sub>/(2∑<i>x</i><sub><i>i</i></sub>)], com <i>q</i><sub>1</sub> = <i>χ</i><span class="ss"><span>2</span><span>2<i>n</i>, 1−<i>α</i>/2</span></span> e <i>q</i><sub>2</sub> = <i>χ</i><span class="ss"><span>2</span><span>2<i>n</i>, <i>α</i>/2</span></span>: são 2<i>n</i> graus de liberdade, não <i>n</i>.</div>
+    <div class="qt"><i>χ</i><span class="ss"><span>2</span><span>10, 0.975</span></span> = 3.25 &nbsp;·&nbsp; <i>χ</i><span class="ss"><span>2</span><span>10, 0.95</span></span> = 3.94 &nbsp;·&nbsp; <i>χ</i><span class="ss"><span>2</span><span>10, 0.05</span></span> = 18.31 &nbsp;·&nbsp; <i>χ</i><span class="ss"><span>2</span><span>10, 0.025</span></span> = 20.48 &nbsp;·&nbsp; <i>χ</i><span class="ss"><span>2</span><span>20, 0.975</span></span> = 9.59 &nbsp;·&nbsp; <i>χ</i><span class="ss"><span>2</span><span>20, 0.025</span></span> = 34.17</div>
+    <ol class="q v v12">
+      <li class="sub"><i>X</i><sub>1</sub>, …, <i>X</i><sub><i>n</i></sub> a.a. de N(<i>μ</i>, <i>σ</i><sup>2</sup>), com <i>σ</i> conhecido: IC(<i>μ</i>; <i>γ</i>)</li>
+      <li><div class="l1"><span class="n">1.</span><span><i class="bar">x</i> = 20 &nbsp;·&nbsp; <i>σ</i> = 2 &nbsp;·&nbsp; <i>n</i> = 16 &nbsp;·&nbsp; <i>γ</i> = 0.95</span></div><div class="l2"><span><i>σ</i>/√<i>n</i> =</span><span class="bl s"></span><span>margem =</span><span class="bl s"></span><span>IC = [</span><span class="bl"></span><span>;</span><span class="bl"></span><span>]</span></div></li>
+      <li><div class="l1"><span class="n">2.</span><span><i class="bar">x</i> = 20 &nbsp;·&nbsp; <i>σ</i> = 4 &nbsp;·&nbsp; <i>n</i> = 16 &nbsp;·&nbsp; <i>γ</i> = 0.95</span></div><div class="l2"><span><i>σ</i>/√<i>n</i> =</span><span class="bl s"></span><span>margem =</span><span class="bl s"></span><span>IC = [</span><span class="bl"></span><span>;</span><span class="bl"></span><span>]</span></div></li>
+      <li><div class="l1"><span class="n">3.</span><span><i class="bar">x</i> = 20 &nbsp;·&nbsp; <i>σ</i> = 4 &nbsp;·&nbsp; <i>n</i> = 64 &nbsp;·&nbsp; <i>γ</i> = 0.95</span></div><div class="l2"><span><i>σ</i>/√<i>n</i> =</span><span class="bl s"></span><span>margem =</span><span class="bl s"></span><span>IC = [</span><span class="bl"></span><span>;</span><span class="bl"></span><span>]</span></div></li>
+      <li class="sub"><i>X</i><sub>1</sub>, …, <i>X</i><sub><i>n</i></sub> a.a. de exp(<i>θ</i>): IC(<i>θ</i>; <i>γ</i>)</li>
+      <li><div class="l1"><span class="n">4.</span><span><i>n</i> = 5 &nbsp;·&nbsp; ∑<i>x</i><sub><i>i</i></sub> = 5 &nbsp;·&nbsp; <i>γ</i> = 0.95</span><span>&nbsp; <i>q</i><sub>1</sub> =</span><span class="bl s"></span><span><i>q</i><sub>2</sub> =</span><span class="bl s"></span></div><div class="l2"><span>2∑<i>x</i><sub><i>i</i></sub> =</span><span class="bl s"></span><span>IC = [</span><span class="bl"></span><span>;</span><span class="bl"></span><span>]</span></div></li>
+      <li><div class="l1"><span class="n">5.</span><span><i>n</i> = 5 &nbsp;·&nbsp; ∑<i>x</i><sub><i>i</i></sub> = 5 &nbsp;·&nbsp; <i>γ</i> = 0.90</span><span>&nbsp; <i>q</i><sub>1</sub> =</span><span class="bl s"></span><span><i>q</i><sub>2</sub> =</span><span class="bl s"></span></div><div class="l2"><span>2∑<i>x</i><sub><i>i</i></sub> =</span><span class="bl s"></span><span>IC = [</span><span class="bl"></span><span>;</span><span class="bl"></span><span>]</span></div></li>
+      <li><div class="l1"><span class="n">6.</span><span><i>n</i> = 10 &nbsp;·&nbsp; ∑<i>x</i><sub><i>i</i></sub> = 10 &nbsp;·&nbsp; <i>γ</i> = 0.95</span><span>&nbsp; <i>q</i><sub>1</sub> =</span><span class="bl s"></span><span><i>q</i><sub>2</sub> =</span><span class="bl s"></span></div><div class="l2"><span>2∑<i>x</i><sub><i>i</i></sub> =</span><span class="bl s"></span><span>IC = [</span><span class="bl"></span><span>;</span><span class="bl"></span><span>]</span></div></li>
+    </ol>
+    <div class="foot">F5 · gabarito na folha G2</div>
+  </div>
+
+  <div class="half">
+    <div class="top"><span class="code">F 6</span><span class="course">MAE0301 · Inferência · Nível F: quantidade pivotal</span></div>
+    <div class="meta"><span>Nome:</span><span>Data: __/__/__</span><span>Início: __:__ Fim: __:__</span><span>Acertos: __/8</span></div>
+    <h2>Do pivô ao intervalo</h2>
+    <p class="task">Itens 1 a 3: pivô, quantis de caudas iguais, inversão (no 3, deixe em função de <i>q</i><sub>1</sub> e <i>q</i><sub>2</sub>). Depois, interprete.</p>
+    <div class="ex"><b class="tag">Exemplo</b><br>
+      3<i>θ</i><i>x</i><sup>2</sup><i>e</i><sup>−<i>θ</i><i>x</i><sup>3</sup></sup>, <i>x</i> &gt; 0; dica: <i>X</i><sup>3</sup> ∼ exp(<i>θ</i>); <i>n</i> = 4; <i>γ</i> = 0.95. &nbsp; <i>T</i> = ∑<i>x</i><span class="ss"><span>3</span><span><i>i</i></span></span> ∼ Gama(4, <i>θ</i>) ⇒ pivô <i>Q</i> = 2<i>θ</i><i>T</i> ∼ <i>χ</i><span class="ss"><span>2</span><span>8</span></span>.<br><i>q</i><sub>1</sub> ≤ 2<i>θ</i><i>T</i> ≤ <i>q</i><sub>2</sub> equivale a <i>q</i><sub>1</sub>/(2<i>T</i>) ≤ <i>θ</i> ≤ <i>q</i><sub>2</sub>/(2<i>T</i>); com caudas iguais, IC(<i>θ</i>; 0.95) = [<span class="fr"><span><i>χ</i><span class="ss"><span>2</span><span>8, 0.975</span></span></span><span>2<i>T</i></span></span>; <span class="fr"><span><i>χ</i><span class="ss"><span>2</span><span>8, 0.025</span></span></span><span>2<i>T</i></span></span>].</div>
+    <div class="dica"><b class="tag">Dica</b><br>
+      O aleatório é o <b>intervalo</b>, não o parâmetro: depois de calculado, ele contém o parâmetro ou não; <i>γ</i> é a proporção de intervalos que o conteriam em repetições do experimento. Na N(<i>μ</i>, 1), o teste de tamanho <i>α</i> rejeita <i>H</i><sub>0</sub>: <i>μ</i> = <i>μ</i><sub>0</sub> quando <i>μ</i><sub>0</sub> fica fora de IC(<i>μ</i>; 1 − <i>α</i>).</div>
+
+    <ol class="q v pf6">
+      <li><div class="l1"><span class="n">1.</span><span>2<i>θ</i><i>x</i><i>e</i><sup>−<i>θ</i><i>x</i><sup>2</sup></sup>, <i>x</i> &gt; 0 &nbsp;·&nbsp; dica: <i>X</i><sup>2</sup> ∼ exp(<i>θ</i>) &nbsp;·&nbsp; <i>n</i> = 5 &nbsp;·&nbsp; <i>γ</i> = 0.95</span></div><div class="l2"><span><i>T</i> =</span><span class="bl"></span><span>∼</span><span class="bl"></span><span>&nbsp; pivô <i>Q</i> =</span><span class="bl"></span><span>∼</span><span class="bl"></span></div><div class="l3"><span>IC(<i>θ</i>; 0.95) = [</span><span class="bl"></span><span>;</span><span class="bl"></span><span>]</span></div></li>
+      <li><div class="l1"><span class="n">2.</span><span><i>θ</i><sup>2</sup><i>x</i><i>e</i><sup>−<i>θ</i><i>x</i></sup>, <i>x</i> &gt; 0 &nbsp;·&nbsp; dica: <i>X</i> ∼ Gama(2, <i>θ</i>) &nbsp;·&nbsp; <i>n</i> = 5 &nbsp;·&nbsp; <i>γ</i> = 0.90</span></div><div class="l2"><span><i>T</i> =</span><span class="bl"></span><span>∼</span><span class="bl"></span><span>&nbsp; pivô <i>Q</i> =</span><span class="bl"></span><span>∼</span><span class="bl"></span></div><div class="l3"><span>IC(<i>θ</i>; 0.90) = [</span><span class="bl"></span><span>;</span><span class="bl"></span><span>]</span></div></li>
+      <li><div class="l1"><span class="n">3.</span><span><span class="fr"><span>1</span><span><i>θ</i></span></span><i>e</i><sup>−(<i>x</i>−<i>θ</i>)/<i>θ</i></sup>, <i>x</i> ≥ <i>θ</i> &nbsp;·&nbsp; dica: <i>Q</i> = <i>n</i>(<i>X</i><sub>(1)</sub>/<i>θ</i> − 1) ∼ exp(1) &nbsp;·&nbsp; <i>γ</i> = 0.90</span></div><div class="l2"><span>1 − <i>e</i><sup>−<i>q</i><sub>1</sub></sup> = 0.05 ⇒ <i>q</i><sub>1</sub> =</span><span class="bl"></span><span><i>e</i><sup>−<i>q</i><sub>2</sub></sup> = 0.05 ⇒ <i>q</i><sub>2</sub> =</span><span class="bl"></span></div><div class="l3"><span>IC(<i>θ</i>; 0.90) = [</span><span class="bl"></span><span>;</span><span class="bl"></span><span>]</span></div></li>
+      <li class="sub">N(<i>μ</i>, 1), <i>n</i> = 16, <i class="bar">x</i> = 10: IC(<i>μ</i>; 0.95) = [9.51; 10.49], valor observado de [<i>T</i><sub>1</sub>(<b><i>X</i></b>); <i>T</i><sub>2</sub>(<b><i>X</i></b>)]. V ou F?</li>
+      <li><div class="l1"><span class="n">4.</span><span class="tx">Antes de observar a amostra, <i>P</i>(<i>T</i><sub>1</sub>(<b><i>X</i></b>) ≤ <i>μ</i> ≤ <i>T</i><sub>2</sub>(<b><i>X</i></b>)) = 0.95.</span><span class="opt">V &nbsp;&nbsp; F</span></div></li>
+      <li><div class="l1"><span class="n">5.</span><span class="tx">A probabilidade de <i>μ</i> estar em [9.51; 10.49] é 0.95.</span><span class="opt">V &nbsp;&nbsp; F</span></div></li>
+      <li><div class="l1"><span class="n">6.</span><span class="tx">Em repetições, cerca de 95% dos intervalos conteriam <i>μ</i>.</span><span class="opt">V &nbsp;&nbsp; F</span></div></li>
+      <li class="sub">Mesmos dados: o teste de tamanho 0.05 rejeita <i>H</i><sub>0</sub>: <i>μ</i> = <i>μ</i><sub>0</sub> (contra <i>μ</i> ≠ <i>μ</i><sub>0</sub>)?</li>
+      <li><div class="l1"><span class="n">7.</span><span class="tx"><i>μ</i><sub>0</sub> = 10.2</span><span class="opt">S &nbsp;&nbsp; N</span></div></li>
+      <li><div class="l1"><span class="n">8.</span><span class="tx"><i>μ</i><sub>0</sub> = 10.6</span><span class="opt">S &nbsp;&nbsp; N</span></div></li>
+    </ol>
+    <div class="foot">F6 · gabarito na folha G2</div>
+  </div>
+</div>
+
+<!-- ======================= FOLHA 4: GABARITO ======================= -->
+<div class="sheet">
+
+  <div class="half gab">
+    <div class="top"><span class="code">G 1</span><span class="course">MAE0301 · Inferência · Nível F · GABARITO F1–F3</span></div>
+    <h3>F1 · É quantidade pivotal?</h3>
+    <div class="cols">
+      <div><b>1.</b> <b>S</b></div>
+      <div><b>2.</b> <b>N</b></div>
+      <div><b>3.</b> <b>S</b></div>
+      <div><b>4.</b> <b>N</b></div>
+      <div><b>5.</b> <b>N</b></div>
+      <div><b>6.</b> <b>S</b></div>
+      <div><b>7.</b> <b>S</b></div>
+      <div><b>8.</b> <b>N</b></div>
+      <div><b>9.</b> <b>N</b></div>
+      <div><b>10.</b> <b>S</b></div>
+      <div><b>11.</b> <b>N</b></div>
+      <div><b>12.</b> <b>S</b></div>
+    </div>
+    <div class="note">Pares 2–1, 5–6, 9–10 e 11–12: a estatística sozinha não é pivô; combinada com o parâmetro do jeito certo, passa a ser. Itens 4 e 8 têm <i>θ</i> na fórmula e mesmo assim a distribuição depende de <i>θ</i>. Itens 6 e 7: o pivô não é único.</div>
+    <h3>F2 · Inverter a desigualdade</h3>
+    <div class="cols">
+      <div><b>1.</b> <span class="fr"><span><i>q</i><sub>1</sub></span><span>2<i>T</i></span></span> ≤ <i>θ</i> ≤ <span class="fr"><span><i>q</i><sub>2</sub></span><span>2<i>T</i></span></span></div>
+      <div><b>2.</b> <span class="fr"><span><i>q</i><sub>1</sub></span><span>4<i>T</i></span></span> ≤ <i>θ</i> ≤ <span class="fr"><span><i>q</i><sub>2</sub></span><span>4<i>T</i></span></span></div>
+      <div><b>3.</b> <span class="fr"><span><i>q</i><sub>1</sub></span><span><i>T</i></span></span> ≤ <i>θ</i> ≤ <span class="fr"><span><i>q</i><sub>2</sub></span><span><i>T</i></span></span></div>
+      <div><b>4.</b> <span class="fr"><span><i>T</i></span><span><i>q</i><sub>2</sub></span></span> ≤ <i>θ</i> ≤ <span class="fr"><span><i>T</i></span><span><i>q</i><sub>1</sub></span></span></div>
+      <div><b>5.</b> <span class="fr"><span><i>X</i><sub>(<i>n</i>)</sub></span><span><i>q</i><sub>2</sub></span></span> ≤ <i>θ</i> ≤ <span class="fr"><span><i>X</i><sub>(<i>n</i>)</sub></span><span><i>q</i><sub>1</sub></span></span></div>
+      <div><b>6.</b> <span class="fr"><span>(<i>n</i> − 1)<i>S</i><sup>2</sup></span><span><i>q</i><sub>2</sub></span></span> ≤ <i>σ</i><sup>2</sup> ≤ <span class="fr"><span>(<i>n</i> − 1)<i>S</i><sup>2</sup></span><span><i>q</i><sub>1</sub></span></span></div>
+      <div><b>7.</b> <i class="bar">X</i> − <i>q</i><sub>2</sub> ≤ <i>θ</i> ≤ <i class="bar">X</i> − <i>q</i><sub>1</sub></div>
+      <div><b>8.</b> <i class="bar">X</i> − <span class="fr"><span><i>q</i><sub>2</sub></span><span>√<i>n</i></span></span> ≤ <i>μ</i> ≤ <i class="bar">X</i> − <span class="fr"><span><i>q</i><sub>1</sub></span><span>√<i>n</i></span></span></div>
+      <div><b>9.</b> <i class="bar">X</i> − <i>q</i><sub>2</sub><span class="fr"><span><i>σ</i></span><span>√<i>n</i></span></span> ≤ <i>μ</i> ≤ <i class="bar">X</i> − <i>q</i><sub>1</sub><span class="fr"><span><i>σ</i></span><span>√<i>n</i></span></span></div>
+      <div><b>10.</b> <i class="bar">X</i> − <i>z</i><span class="fr"><span><i>σ</i></span><span>√<i>n</i></span></span> ≤ <i>μ</i> ≤ <i class="bar">X</i> + <i>z</i><span class="fr"><span><i>σ</i></span><span>√<i>n</i></span></span></div>
+    </div>
+    <div class="note">Itens 1 a 3: pivô crescente em <i>θ</i>, a ordem de <i>q</i><sub>1</sub> e <i>q</i><sub>2</sub> se mantém. Itens 4 a 9: pivô decrescente, a ordem troca. O item 10 é o item 9 com <i>q</i><sub>1</sub> = −<i>z</i> e <i>q</i><sub>2</sub> = <i>z</i>: é daí que sai <i class="bar">X</i> ∓ <i>z</i><i>σ</i>/√<i>n</i>.</div>
+    <h3>F3 · Quantis de caudas iguais</h3>
+    <div class="cols one">
+      <div><b>1.</b> <i>α</i>/2 = 0.025 · <i>q</i><sub>1</sub> = <i>χ</i><span class="ss"><span>2</span><span>8, 0.975</span></span> · <i>q</i><sub>2</sub> = <i>χ</i><span class="ss"><span>2</span><span>8, 0.025</span></span></div>
+      <div><b>2.</b> <i>α</i>/2 = 0.05 · <i>q</i><sub>1</sub> = <i>χ</i><span class="ss"><span>2</span><span>8, 0.95</span></span> · <i>q</i><sub>2</sub> = <i>χ</i><span class="ss"><span>2</span><span>8, 0.05</span></span></div>
+      <div><b>3.</b> <i>α</i>/2 = 0.025 · <i>q</i><sub>1</sub> = <i>χ</i><span class="ss"><span>2</span><span>20, 0.975</span></span> · <i>q</i><sub>2</sub> = <i>χ</i><span class="ss"><span>2</span><span>20, 0.025</span></span></div>
+      <div><b>4.</b> <i>α</i>/2 = 0.025 · <i>q</i><sub>1</sub> = <i>χ</i><span class="ss"><span>2</span><span>2<i>n</i>, 0.975</span></span> · <i>q</i><sub>2</sub> = <i>χ</i><span class="ss"><span>2</span><span>2<i>n</i>, 0.025</span></span></div>
+      <div><b>5.</b> <i>α</i>/2 = 0.025 · <i>q</i><sub>1</sub> = −<i>z</i><sub>0.025</sub> = −1.96 · <i>q</i><sub>2</sub> = <i>z</i><sub>0.025</sub> = 1.96</div>
+      <div><b>6.</b> <i>α</i>/2 = 0.05 · <i>q</i><sub>1</sub> = −<i>z</i><sub>0.05</sub> = −1.645 · <i>q</i><sub>2</sub> = <i>z</i><sub>0.05</sub> = 1.645</div>
+      <div><b>7.</b> <i>α</i>/2 = 0.025 · <i>q</i><sub>1</sub> = −<i>t</i><sub>15, 0.025</sub> · <i>q</i><sub>2</sub> = <i>t</i><sub>15, 0.025</sub></div>
+      <div><b>8.</b> <i>α</i>/2 = 0.05 · <i>q</i><sub>1</sub> = −<i>t</i><sub><i>n</i>−1, 0.05</sub> · <i>q</i><sub>2</sub> = <i>t</i><sub><i>n</i>−1, 0.05</sub></div>
+    </div>
+    <div class="note">Na qui-quadrado, <i>q</i><sub>1</sub> leva 1 − <i>α</i>/2 no índice (a probabilidade <b>acima</b> dele) e <i>q</i><sub>2</sub> leva <i>α</i>/2. Itens 5 a 8: <i>q</i><sub>1</sub> = −<i>q</i><sub>2</sub>.</div>
+  </div>
+
+  <div class="half gab">
+    <div class="top"><span class="code">G 2</span><span class="course">MAE0301 · Inferência · Nível F · GABARITO F4–F6</span></div>
+    <h3>F4 · Populações normais: qual pivô?</h3>
+    <div class="cols">
+      <div><b>1.</b> (<b>a</b>) ∼ <b>N(0, 1)</b></div>
+      <div><b>2.</b> (<b>b</b>) ∼ <b><i>t</i><sub>15</sub></b></div>
+      <div><b>3.</b> (<b>c</b>) ∼ <b><i>χ</i><span class="ss"><span>2</span><span>15</span></span></b></div>
+      <div><b>4.</b> (<b>f</b>) ∼ <b>N(0, 1)</b></div>
+      <div><b>5.</b> (<b>g</b>) ∼ <b><i>t</i><sub>20</sub></b></div>
+      <div><b>6.</b> (<b>e</b>) ∼ <b><i>F</i><sub>11, 9</sub></b></div>
+      <div><b>7.</b> (<b>g</b>) ∼ <b><i>t</i><sub>18</sub></b></div>
+      <div><b>8.</b> (<b>d</b>) ∼ <b><i>t</i><sub>9</sub></b></div>
+    </div>
+    <div class="note">Itens 7 e 8: independentes dão 18 graus de liberdade, pareadas dão 9. Item 6: o numerador de (<b>e</b>) vem de <i>S</i><span class="ss"><span>2</span><span><i>Y</i></span></span>, daí <i>m</i> − 1 e <i>n</i> − 1, nessa ordem. Em (<b>g</b>), <i>S</i><sub><i>p</i></sub><sup>2</sup> = [(<i>n</i> − 1)<i>S</i><span class="ss"><span>2</span><span><i>X</i></span></span> + (<i>m</i> − 1)<i>S</i><span class="ss"><span>2</span><span><i>Y</i></span></span>]/(<i>n</i> + <i>m</i> − 2).</div>
+    <h3>F5 · IC com números</h3>
+    <div class="cols one">
+      <div><b>1.</b> 0.5 · 0.98 · [19.02; 20.98]</div>
+      <div><b>2.</b> 1 · 1.96 · [18.04; 21.96]</div>
+      <div><b>3.</b> 0.5 · 0.98 · [19.02; 20.98]</div>
+      <div><b>4.</b> 3.25 · 20.48 · 10 · [0.325; 2.048]</div>
+      <div><b>5.</b> 3.94 · 18.31 · 10 · [0.394; 1.831]</div>
+      <div><b>6.</b> 9.59 · 34.17 · 20 · [0.4795; 1.7085]</div>
+    </div>
+    <div class="note">Gabarito na ordem dos espaços em branco. Itens 1 a 3: dobrar <i>σ</i> dobra a margem; quadruplicar <i>n</i> corta a margem pela metade. Itens 4 e 5: menos confiança, intervalo mais curto. Item 6: mesma média, mais dados, intervalo mais curto que o do item 4.</div>
+    <h3>F6 · Do pivô ao intervalo</h3>
+    <div class="cols one">
+      <div><b>1.</b> <i>T</i> = ∑<i>x</i><span class="ss"><span>2</span><span><i>i</i></span></span> ∼ Gama(5, <i>θ</i>) · <i>Q</i> = 2<i>θ</i><i>T</i> ∼ <i>χ</i><span class="ss"><span>2</span><span>10</span></span> · IC = [<span class="fr"><span><i>χ</i><span class="ss"><span>2</span><span>10, 0.975</span></span></span><span>2<i>T</i></span></span>; <span class="fr"><span><i>χ</i><span class="ss"><span>2</span><span>10, 0.025</span></span></span><span>2<i>T</i></span></span>]</div>
+      <div><b>2.</b> <i>T</i> = ∑<i>x</i><sub><i>i</i></sub> ∼ Gama(10, <i>θ</i>) · <i>Q</i> = 2<i>θ</i><i>T</i> ∼ <i>χ</i><span class="ss"><span>2</span><span>20</span></span> · IC = [<span class="fr"><span><i>χ</i><span class="ss"><span>2</span><span>20, 0.95</span></span></span><span>2<i>T</i></span></span>; <span class="fr"><span><i>χ</i><span class="ss"><span>2</span><span>20, 0.05</span></span></span><span>2<i>T</i></span></span>]</div>
+      <div><b>3.</b> <i>q</i><sub>1</sub> = −log 0.95 · <i>q</i><sub>2</sub> = −log 0.05 = log 20 · IC = [<span class="fr"><span><i>X</i><sub>(1)</sub></span><span>1 + <i>q</i><sub>2</sub>/<i>n</i></span></span>; <span class="fr"><span><i>X</i><sub>(1)</sub></span><span>1 + <i>q</i><sub>1</sub>/<i>n</i></span></span>]</div>
+      <div><b>4.</b> <b>V</b></div>
+      <div><b>5.</b> <b>F</b></div>
+      <div><b>6.</b> <b>V</b></div>
+      <div><b>7.</b> <b>N</b> (dentro do intervalo; √<i>n</i>|<i class="bar">x</i> − <i>μ</i><sub>0</sub>| = 0.8)</div>
+      <div><b>8.</b> <b>S</b> (fora do intervalo; √<i>n</i>|<i class="bar">x</i> − <i>μ</i><sub>0</sub>| = 2.4)</div>
+    </div>
+    <div class="note">Itens 1 e 2: os graus de liberdade são 2 × (forma da Gama). Item 3: o pivô decresce em <i>θ</i>, então <i>q</i><sub>2</sub> vai para o extremo de baixo. Item 5: depois de observada a amostra nada mais é aleatório. Itens 7 e 8: rejeitar equivale a <i>μ</i><sub>0</sub> fora do intervalo.</div>
+  </div>
+</div>
+
+</body>
+</html>

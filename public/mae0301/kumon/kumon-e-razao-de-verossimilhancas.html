@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>MAE0301 · Nível E · Razão de verossimilhanças</title>
+<style>
+  @page { size: A4 landscape; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #888; }
+  body { font-family: "DejaVu Serif", "Liberation Serif", Georgia, serif; font-size: 10.5pt; color: #000; }
+
+  .sheet { width: 297mm; height: 209.5mm; background: #fff; display: flex; margin: 8mm auto; overflow: hidden; page-break-after: always; break-after: page; }
+  .sheet:last-child { page-break-after: auto; break-after: auto; }
+  .half { width: 148.5mm; height: 100%; padding: 9mm 10mm 8mm 10mm; display: flex; flex-direction: column; overflow: hidden; }
+  .half + .half { border-left: 1px dashed #777; }
+
+  .top { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid #000; padding-bottom: 1.5mm; }
+  .top .code { font-family: "DejaVu Sans", Arial, sans-serif; font-weight: bold; font-size: 15pt; }
+  .top .course { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 8pt; }
+  .meta { display: flex; gap: 4mm; font-family: "DejaVu Sans", Arial, sans-serif; font-size: 8pt; margin: 2mm 0 2.5mm; }
+  .meta span { flex: 1; border-bottom: 1px solid #000; padding-bottom: .5mm; white-space: nowrap; }
+  h2 { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 11.5pt; margin: 0 0 2mm; }
+  .task { margin: 0 0 2mm; font-size: 9.5pt; }
+
+  .ex, .dica { border: 1px solid #000; border-radius: 2mm; padding: 1.8mm 2.5mm; margin-bottom: 2mm; font-size: 9.3pt; line-height: 1.35; }
+  .ex { background: #f1f1f1; }
+  .dica { border-style: dashed; }
+  .ex b.tag, .dica b.tag { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 8pt; letter-spacing: .5px; text-transform: uppercase; }
+
+  ol.q { list-style: none; margin: 1mm 0 0; padding: 0; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+  ol.q li { display: flex; align-items: flex-end; gap: 2mm; min-height: 9mm; }
+  ol.q li .n { font-family: "DejaVu Sans", Arial, sans-serif; font-weight: bold; font-size: 9pt; width: 6mm; flex: none; }
+  ol.q li .eq { flex: none; min-width: 43mm; }
+  ol.q li .ans { flex: 1; display: flex; gap: 2mm; align-items: flex-end; font-size: 9pt; white-space: nowrap; }
+  .bl { display: inline-block; border-bottom: 1px solid #000; min-width: 14mm; flex: 1; height: 5mm; }
+  .bl.s { flex: none; min-width: 11mm; }
+  .opt { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 8.5pt; }
+  .sub { font-family: "DejaVu Sans", Arial, sans-serif; font-weight: bold; font-size: 9pt; margin-top: 1.5mm; border-bottom: 1px solid #999; padding-bottom: .5mm; }
+
+  ol.q li.sub { min-height: 0; display: block; }
+  ol.q.c li { min-height: 7mm; }
+  ol.v li { flex-direction: column; align-items: stretch; gap: 0; min-height: 15mm; }
+  ol.v li .l1, ol.v li .l2 { display: flex; align-items: flex-end; gap: 2mm; font-size: 9.3pt; white-space: nowrap; }
+  ol.v li .l2 { padding-left: 8mm; margin-top: 1mm; }
+
+  i { font-family: "DejaVu Serif", "Liberation Serif", Georgia, serif; }
+  .fr { display: inline-flex; flex-direction: column; text-align: center; vertical-align: middle; font-size: .85em; line-height: 1.1; margin: 0 .5mm; }
+  .fr span:first-child { border-bottom: 1px solid #000; padding: 0 .8mm; }
+  .fr span:last-child { padding: 0 .8mm; }
+  sup { font-size: .72em; line-height: 0; }
+
+  .foot { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 7pt; color: #444; text-align: right; margin-top: 1.5mm; }
+
+  .gab h2 { margin-bottom: 1.5mm; }
+  .gab h3 { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 9.5pt; margin: 2.5mm 0 1mm; border-bottom: 1px solid #000; }
+  .gab .cols { columns: 2; column-gap: 6mm; font-size: 9pt; line-height: 1.5; }
+  .gab .cols.one { columns: 1; }
+  .gab .cols div { break-inside: avoid; }
+  .gab .cols b { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 8.5pt; display: inline-block; width: 6mm; }
+  .gab .note { font-size: 8.7pt; border: 1px dashed #000; border-radius: 2mm; padding: 1.5mm 2.5mm; margin-top: 1.5mm; line-height: 1.35; }
+
+  @media print {
+    html, body { background: #fff; }
+    .sheet { margin: 0; }
+    .ex { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+
+  .rf { display: flex; align-items: center; flex: 1; min-width: 40mm; }
+  .rf .sg { flex: 1; border-top: 1.5px solid #000; height: 0; }
+  .rf .bx { width: 10mm; height: 6.5mm; border: 1px solid #000; text-align: center; line-height: 6mm; font-size: 12pt; flex: none; }
+  .rf .pt { min-width: 7.5mm; height: 7.5mm; border: 1.5px solid #000; border-radius: 4mm; text-align: center; line-height: 6.8mm; font-size: 8pt; flex: none; padding: 0 1mm; font-family: "DejaVu Sans", Arial, sans-serif; }
+  ol.q li.r { align-items: center; }
+  ol.v li .l1 { align-items: center; }
+  ol.v5 li { min-height: 13mm; }
+  ol.q.c6 li { min-height: 6.5mm; }
+
+  .mx { display: inline-grid; gap: 0 2.5mm; border-left: 1.3px solid #000; border-right: 1.3px solid #000; border-radius: 2.2mm; padding: .3mm 1.6mm; vertical-align: middle; text-align: center; font-size: .92em; line-height: 1.3; margin: 0 .6mm; flex: none; }
+  .mx.c1 { grid-template-columns: auto; } .mx.c2 { grid-template-columns: auto auto; }
+  .mx.e span { min-width: 9mm; height: 5.2mm; border-bottom: 1px dotted #666; }
+  ol.m li { min-height: 12.5mm; align-items: center; }
+  ol.m li .eq { min-width: 0; display: flex; align-items: center; gap: 1mm; white-space: nowrap; }
+  ol.m li .ans { align-items: center; }
+  .gab .cols.m div { margin-bottom: 1.2mm; }
+
+  ol.e5 li { min-height: 14.5mm; }
+  ol.e5 li .l2 { margin-top: .5mm; }
+  .tag2 { font-size: 7.5pt; font-family: "DejaVu Sans", Arial, sans-serif; color: #444; flex: none; }
+
+  ol.f6 li { min-height: 14mm; align-items: center; }
+  ol.f6 li .eq { min-width: 0; }
+  ol.f5 li { min-height: 11.6mm; }
+  ol.f5 li .ans, ol.f5 li .eq { gap: 1mm; }
+  ol.f6 li .ans { align-items: center; gap: .8mm; font-size: 8.6pt; }
+  ol.f6 .mx { margin: 0 .2mm; padding: .3mm 1.1mm; }
+
+  ol.g6 li { min-height: 20mm; }
+  ol.g6 li .l1, ol.g6 li .l2 { align-items: center; }
+  ol.g6 li .l2 { margin-top: 0; }
+  .mx sup { line-height: 1; }
+
+  ol.hv li { min-height: 0; }
+  ol.hv li .l1, ol.hv li .l2, ol.hv li .l3 { display: flex; align-items: center; gap: 1.6mm; font-size: 9.3pt; white-space: nowrap; }
+  ol.hv li .l2, ol.hv li .l3 { padding-left: 8mm; margin-top: .6mm; }
+  .fr .bk { min-width: 6mm; height: 4.6mm; border-bottom: 1px dotted #666; }
+  ol.h4 li { min-height: 10mm; }
+  ol.h4 li.sub { padding: .8mm 0; }
+
+  .gab .cols.c3 { columns: 3; } .gab .cols.c4 { columns: 4; }
+
+  ol.k6 li { min-height: 13mm; }
+  ol.k6 li .l2 { margin-top: .8mm; }
+
+  ol.n2 li { min-height: 12.5mm; }
+  ol.n2 li .l2 { margin-top: 1.4mm; }
+  ol.n2 li.sub { min-height: 0; }
+  ol.n3 li { min-height: 11.4mm; }
+  ol.n3 li .l2 { margin-top: .8mm; }
+
+  ol.q6 li { min-height: 0; margin-bottom: 2mm; }
+  ol.q6 li .l2 { margin-top: 1.6mm; }
+
+  /* ---- acréscimos de MAE0301 (não alteram as classes dos blocos de EDO) ---- */
+  sub { font-size: .72em; line-height: 0; }
+  .bar { text-decoration: overline; }
+  .ss { display: inline-flex; flex-direction: column; font-size: .66em; line-height: 1; vertical-align: .62em; margin-left: .2mm; text-align: left; white-space: nowrap; }
+  .ss span:first-child { margin-bottom: 0; }
+  ol.q li .eq.w { min-width: 0; }
+  ol.q li .eq.w60 { min-width: 60mm; } ol.q li .eq.w70 { min-width: 70mm; } ol.q li .eq.w80 { min-width: 80mm; } ol.q li .eq.w90 { min-width: 90mm; }
+  ol.q li .eq.w28 { min-width: 28mm; } ol.q li .eq.w34 { min-width: 34mm; } ol.q li .eq.w50 { min-width: 50mm; }
+  ol.v li .l3 { display: flex; align-items: flex-end; gap: 2mm; font-size: 9.3pt; white-space: nowrap; padding-left: 8mm; margin-top: 1mm; }
+  ol.v3 li { min-height: 21mm; }
+  ol.v13 li { min-height: 13mm; } ol.v12 li { min-height: 12mm; } ol.v11 li { min-height: 11mm; }
+  ol.q.c8 li { min-height: 8mm; }
+  .bl.m { flex: none; min-width: 20mm; } .bl.l { flex: none; min-width: 32mm; }
+  .qt { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 8pt; border: 1px solid #000; border-radius: 2mm; padding: 1mm 2.5mm; margin-bottom: 2mm; line-height: 1.45; }
+  .gab .cols b { width: auto; }
+  .gab .cols div > b:first-child { width: 6mm; }
+
+  /* ---- bloco E ---- */
+  .hat { position: relative; display: inline-block; line-height: 1; }
+  .hat::before { content: "ˆ"; position: absolute; left: .09em; right: 0; top: -.27em; text-align: center; font-style: normal; font-weight: normal; line-height: 1; }
+  .hat.hx::before { top: -.04em; left: .05em; }
+  /* índice empilhado dos quantis (χ² com g.l. e nível): expoente à altura de expoente, índice logo abaixo */
+  .ss { vertical-align: .42em; line-height: .9; }
+  .ss span:first-child { margin-bottom: 0; }
+  /* folha 6: altura dos itens pelo conteúdo (três linhas nos itens de TRV, duas nas retomadas) */
+  ol.e6 li { min-height: 0; }
+  ol.e6 li.sub { margin-top: 1mm; }
+</style>
+</head>
+<body>
+
+<!-- ======================= FOLHA 1 ======================= -->
+<div class="sheet">
+
+  <div class="half">
+    <div class="top"><span class="code">E 1</span><span class="course">MAE0301 · Inferência · Nível E: razão de verossimilhanças</span></div>
+    <div class="meta"><span>Nome:</span><span>Data: __/__/__</span><span>Início: __:__ Fim: __:__</span><span>Acertos: __/12</span></div>
+    <h2>EMV irrestrito <i class="hat">θ</i></h2>
+    <p class="task">Escreva o estimador de máxima verossimilhança: o ponto em que <i>ℓ</i>(<i>θ</i>) = log <i>L</i>(<i>θ</i>) é máxima.</p>
+    <div class="ex"><b class="tag">Exemplo</b><br>
+      <i>ℓ</i>(<i>θ</i>) = 6 log <i>θ</i> − 3<i>θ</i>. &nbsp; <i>ℓ</i>′(<i>θ</i>) = <span class="fr"><span>6</span><span><i>θ</i></span></span> − 3 = 0 &nbsp;⇒&nbsp; <i class="hat">θ</i> = <span class="fr"><span>6</span><span>3</span></span> = <b>2</b> &nbsp;(é máximo: <i>ℓ</i>″(<i>θ</i>) = −<span class="fr"><span>6</span><span><i>θ</i><sup>2</sup></span></span> &lt; 0).</div>
+    <div class="dica"><b class="tag">Dica</b><br>
+      Se <i>ℓ</i>(<i>θ</i>) = <i>A</i> log <i>θ</i> − <i>B</i><i>θ</i>, com <i>A</i>, <i>B</i> &gt; 0, então <i class="hat">θ</i> = <span class="fr"><span><i>A</i></span><span><i>B</i></span></span>: o número que multiplica log <i>θ</i> dividido pelo que multiplica <i>θ</i>. <b>Erro típico:</b> inverter a fração.</div>
+    <div class="qt">Log-verossimilhanças, a menos de termos sem <i>θ</i>: &nbsp; exp(<i>θ</i>): <i>ℓ</i> = <i>n</i> log <i>θ</i> − <i>θ</i>∑<i>x</i><sub><i>i</i></sub> &nbsp;·&nbsp; Gama(2, <i>θ</i>): <i>ℓ</i> = 2<i>n</i> log <i>θ</i> − <i>θ</i>∑<i>x</i><sub><i>i</i></sub> &nbsp;·&nbsp; Poisson(<i>θ</i>): <i>ℓ</i> = (∑<i>x</i><sub><i>i</i></sub>) log <i>θ</i> − <i>n</i><i>θ</i>. &nbsp; N(<i>μ</i>, 1) e Bernoulli(<i>θ</i>): o EMV é a média <i class="bar">x</i>.</div>
+    <ol class="q c">
+      <li><span class="n">1.</span><span class="eq w60"><i>ℓ</i>(<i>θ</i>) = 4 log <i>θ</i> − 8<i>θ</i></span><span class="ans"><span><i class="hat">θ</i> =</span> <span class="bl m"></span></span></li>
+      <li><span class="n">2.</span><span class="eq w60"><i>ℓ</i>(<i>θ</i>) = 4 log <i>θ</i> − 2<i>θ</i></span><span class="ans"><span><i class="hat">θ</i> =</span> <span class="bl m"></span></span></li>
+      <li><span class="n">3.</span><span class="eq w60"><i>ℓ</i>(<i>θ</i>) = 10 log <i>θ</i> − 2<i>θ</i></span><span class="ans"><span><i class="hat">θ</i> =</span> <span class="bl m"></span></span></li>
+      <li><span class="n">4.</span><span class="eq w60"><i>ℓ</i>(<i>θ</i>) = 10 log <i>θ</i> − 20<i>θ</i></span><span class="ans"><span><i class="hat">θ</i> =</span> <span class="bl m"></span></span></li>
+      <li><span class="n">5.</span><span class="eq w60">exp(<i>θ</i>) &nbsp;·&nbsp; <i>n</i> = 5, ∑<i>x</i><sub><i>i</i></sub> = 10</span><span class="ans"><span><i class="hat">θ</i> =</span> <span class="bl m"></span></span></li>
+      <li><span class="n">6.</span><span class="eq w60">Gama(2, <i>θ</i>) &nbsp;·&nbsp; <i>n</i> = 5, ∑<i>x</i><sub><i>i</i></sub> = 10</span><span class="ans"><span><i class="hat">θ</i> =</span> <span class="bl m"></span></span></li>
+      <li><span class="n">7.</span><span class="eq w60">Poisson(<i>θ</i>) &nbsp;·&nbsp; <i>n</i> = 5, ∑<i>x</i><sub><i>i</i></sub> = 10</span><span class="ans"><span><i class="hat">θ</i> =</span> <span class="bl m"></span></span></li>
+      <li><span class="n">8.</span><span class="eq w60">exp(<i>θ</i>) &nbsp;·&nbsp; <i>n</i> = 5, ∑<i>x</i><sub><i>i</i></sub> = 2</span><span class="ans"><span><i class="hat">θ</i> =</span> <span class="bl m"></span></span></li>
+      <li><span class="n">9.</span><span class="eq w60">Gama(2, <i>θ</i>) &nbsp;·&nbsp; <i>n</i> = 5, ∑<i>x</i><sub><i>i</i></sub> = 2</span><span class="ans"><span><i class="hat">θ</i> =</span> <span class="bl m"></span></span></li>
+      <li><span class="n">10.</span><span class="eq w60">Poisson(<i>θ</i>) &nbsp;·&nbsp; <i>n</i> = 5, ∑<i>x</i><sub><i>i</i></sub> = 2</span><span class="ans"><span><i class="hat">θ</i> =</span> <span class="bl m"></span></span></li>
+      <li><span class="n">11.</span><span class="eq w60">N(<i>μ</i>, 1) &nbsp;·&nbsp; <b><i>x</i></b> = (1, 2, 3)</span><span class="ans"><span><i class="hat hx">μ</i> =</span> <span class="bl m"></span></span></li>
+      <li><span class="n">12.</span><span class="eq w60">Bernoulli(<i>θ</i>) &nbsp;·&nbsp; <b><i>x</i></b> = (1, 0, 1, 1)</span><span class="ans"><span><i class="hat">θ</i> =</span> <span class="bl m"></span></span></li>
+    </ol>
+    <div class="foot">E1 · gabarito na folha G1</div>
+  </div>
+
+  <div class="half">
+    <div class="top"><span class="code">E 2</span><span class="course">MAE0301 · Inferência · Nível E: razão de verossimilhanças</span></div>
+    <div class="meta"><span>Nome:</span><span>Data: __/__/__</span><span>Início: __:__ Fim: __:__</span><span>Acertos: __/12</span></div>
+    <h2>EMV restrito a Θ<sub>0</sub></h2>
+    <p class="task"><i class="hat">θ</i> é o EMV irrestrito (folha E1). Circule se <i class="hat">θ</i> pertence a Θ<sub>0</sub> e escreva o EMV restrito <i class="hat">θ</i><sub>0</sub>, o máximo da verossimilhança dentro de Θ<sub>0</sub>.</p>
+    <div class="ex"><b class="tag">Exemplo</b><br>
+      <i class="hat">θ</i> = 5. &nbsp; <i>H</i><sub>0</sub>: <i>θ</i> ≤ 2 → <i class="hat">θ</i> ∉ Θ<sub>0</sub> (<b>N</b>); a verossimilhança cresce até 5, então dentro de Θ<sub>0</sub> o máximo fica na fronteira: <i class="hat">θ</i><sub>0</sub> = <b>2</b>.<br><i>H</i><sub>0</sub>: <i>θ</i> ≤ 6 → <i class="hat">θ</i> ∈ Θ<sub>0</sub> (<b>S</b>): <i class="hat">θ</i><sub>0</sub> = <i class="hat">θ</i> = <b>5</b>.</div>
+    <div class="dica"><b class="tag">Dica</b><br>
+      Vale quando a verossimilhança é <b>unimodal</b> (cresce até <i class="hat">θ</i> e depois decresce), como no Exemplo 5.12. Se <i class="hat">θ</i> ∈ Θ<sub>0</sub>, <i class="hat">θ</i><sub>0</sub> = <i class="hat">θ</i>. Se não, <i class="hat">θ</i><sub>0</sub> é a fronteira <i>θ</i><sub>0</sub>. <b>Erro típico:</b> responder <i>θ</i><sub>0</sub> sem olhar se <i class="hat">θ</i> já está em Θ<sub>0</sub>.</div>
+
+    <ol class="q c8">
+      <li><span class="n">1.</span><span class="eq w50"><i class="hat">θ</i> = 3 &nbsp;·&nbsp; <i>H</i><sub>0</sub>: <i>θ</i> ≤ 2</span><span class="ans"><span><i class="hat">θ</i> ∈ Θ<sub>0</sub>?</span> <span class="opt">S &nbsp;&nbsp; N</span> &nbsp; <span><i class="hat">θ</i><sub>0</sub> =</span> <span class="bl m"></span></span></li>
+      <li><span class="n">2.</span><span class="eq w50"><i class="hat">θ</i> = 3 &nbsp;·&nbsp; <i>H</i><sub>0</sub>: <i>θ</i> ≤ 2.5</span><span class="ans"><span><i class="hat">θ</i> ∈ Θ<sub>0</sub>?</span> <span class="opt">S &nbsp;&nbsp; N</span> &nbsp; <span><i class="hat">θ</i><sub>0</sub> =</span> <span class="bl m"></span></span></li>
+      <li><span class="n">3.</span><span class="eq w50"><i class="hat">θ</i> = 3 &nbsp;·&nbsp; <i>H</i><sub>0</sub>: <i>θ</i> ≤ 4</span><span class="ans"><span><i class="hat">θ</i> ∈ Θ<sub>0</sub>?</span> <span class="opt">S &nbsp;&nbsp; N</span> &nbsp; <span><i class="hat">θ</i><sub>0</sub> =</span> <span class="bl m"></span></span></li>
+      <li><span class="n">4.</span><span class="eq w50"><i class="hat">θ</i> = 3 &nbsp;·&nbsp; <i>H</i><sub>0</sub>: <i>θ</i> ≤ 3</span><span class="ans"><span><i class="hat">θ</i> ∈ Θ<sub>0</sub>?</span> <span class="opt">S &nbsp;&nbsp; N</span> &nbsp; <span><i class="hat">θ</i><sub>0</sub> =</span> <span class="bl m"></span></span></li>
+      <li><span class="n">5.</span><span class="eq w50"><i class="hat">θ</i> = 3 &nbsp;·&nbsp; <i>H</i><sub>0</sub>: <i>θ</i> ≥ 4</span><span class="ans"><span><i class="hat">θ</i> ∈ Θ<sub>0</sub>?</span> <span class="opt">S &nbsp;&nbsp; N</span> &nbsp; <span><i class="hat">θ</i><sub>0</sub> =</span> <span class="bl m"></span></span></li>
+      <li><span class="n">6.</span><span class="eq w50"><i class="hat">θ</i> = 3 &nbsp;·&nbsp; <i>H</i><sub>0</sub>: <i>θ</i> ≥ 2</span><span class="ans"><span><i class="hat">θ</i> ∈ Θ<sub>0</sub>?</span> <span class="opt">S &nbsp;&nbsp; N</span> &nbsp; <span><i class="hat">θ</i><sub>0</sub> =</span> <span class="bl m"></span></span></li>
+      <li><span class="n">7.</span><span class="eq w50"><i class="hat">θ</i> = 3 &nbsp;·&nbsp; <i>H</i><sub>0</sub>: <i>θ</i> = 2</span><span class="ans"><span><i class="hat">θ</i> ∈ Θ<sub>0</sub>?</span> <span class="opt">S &nbsp;&nbsp; N</span> &nbsp; <span><i class="hat">θ</i><sub>0</sub> =</span> <span class="bl m"></span></span></li>
+      <li><span class="n">8.</span><span class="eq w50"><i class="hat">θ</i> = 3 &nbsp;·&nbsp; <i>H</i><sub>0</sub>: <i>θ</i> = 3</span><span class="ans"><span><i class="hat">θ</i> ∈ Θ<sub>0</sub>?</span> <span class="opt">S &nbsp;&nbsp; N</span> &nbsp; <span><i class="hat">θ</i><sub>0</sub> =</span> <span class="bl m"></span></span></li>
+      <li><span class="n">9.</span><span class="eq w50"><i class="hat">θ</i> = 0.5 &nbsp;·&nbsp; <i>H</i><sub>0</sub>: <i>θ</i> ≤ 1</span><span class="ans"><span><i class="hat">θ</i> ∈ Θ<sub>0</sub>?</span> <span class="opt">S &nbsp;&nbsp; N</span> &nbsp; <span><i class="hat">θ</i><sub>0</sub> =</span> <span class="bl m"></span></span></li>
+      <li><span class="n">10.</span><span class="eq w50"><i class="hat">θ</i> = 0.5 &nbsp;·&nbsp; <i>H</i><sub>0</sub>: <i>θ</i> ≥ 1</span><span class="ans"><span><i class="hat">θ</i> ∈ Θ<sub>0</sub>?</span> <span class="opt">S &nbsp;&nbsp; N</span> &nbsp; <span><i class="hat">θ</i><sub>0</sub> =</span> <span class="bl m"></span></span></li>
+      <li><span class="n">11.</span><span class="eq w50"><i class="hat">θ</i> = 0.5 &nbsp;·&nbsp; <i>H</i><sub>0</sub>: <i>θ</i> = 1</span><span class="ans"><span><i class="hat">θ</i> ∈ Θ<sub>0</sub>?</span> <span class="opt">S &nbsp;&nbsp; N</span> &nbsp; <span><i class="hat">θ</i><sub>0</sub> =</span> <span class="bl m"></span></span></li>
+      <li><span class="n">12.</span><span class="eq w50"><i class="hat hx">μ</i> = −1 &nbsp;·&nbsp; <i>H</i><sub>0</sub>: <i>μ</i> ≥ 0</span><span class="ans"><span><i class="hat hx">μ</i> ∈ Θ<sub>0</sub>?</span> <span class="opt">S &nbsp;&nbsp; N</span> &nbsp; <span><i class="hat hx">μ</i><sub>0</sub> =</span> <span class="bl m"></span></span></li>
+    </ol>
+    <div class="foot">E2 · gabarito na folha G1</div>
+  </div>
+</div>
+
+<!-- ======================= FOLHA 2 ======================= -->
+<div class="sheet">
+
+  <div class="half">
+    <div class="top"><span class="code">E 3</span><span class="course">MAE0301 · Inferência · Nível E: razão de verossimilhanças</span></div>
+    <div class="meta"><span>Nome:</span><span>Data: __/__/__</span><span>Início: __:__ Fim: __:__</span><span>Acertos: __/11</span></div>
+    <h2>A razão <i>λ</i>(<b><i>x</i></b>)</h2>
+    <p class="task"><i>λ</i>(<b><i>x</i></b>) = <i>L</i>(<i class="hat">θ</i><sub>0</sub>) / <i>L</i>(<i class="hat">θ</i>): a verossimilhança máxima <b>sob</b> <i>H</i><sub>0</sub> dividida pela máxima geral.</p>
+    <div class="ex"><b class="tag">Exemplo</b><br>
+      <i>L</i>(<i class="hat">θ</i><sub>0</sub>) = 0.03 e <i>L</i>(<i class="hat">θ</i>) = 0.12: &nbsp;<i>λ</i> = 0.03/0.12 = <b>0.25</b>.<br><i>ℓ</i>(<i class="hat">θ</i><sub>0</sub>) = −6 e <i>ℓ</i>(<i class="hat">θ</i>) = −4: &nbsp;−2 log <i>λ</i> = 2[<i>ℓ</i>(<i class="hat">θ</i>) − <i>ℓ</i>(<i class="hat">θ</i><sub>0</sub>)] = 2[−4 − (−6)] = <b>4</b>.</div>
+    <div class="dica"><b class="tag">Dica</b><br>
+      O numerador é o máximo dentro de Θ<sub>0</sub>, que nunca passa do máximo geral: <i>L</i>(<i class="hat">θ</i><sub>0</sub>) ≤ <i>L</i>(<i class="hat">θ</i>), logo 0 ≤ <i>λ</i> ≤ 1 e −2 log <i>λ</i> ≥ 0. Se <i class="hat">θ</i> ∈ Θ<sub>0</sub>, <i>λ</i> = 1. <b>Erro típico:</b> montar a razão invertida (<i>λ</i> &gt; 1 denuncia o erro).</div>
+
+    <ol class="q c">
+      <li class="sub">Calcule <i>λ</i> = <i>L</i>(<i class="hat">θ</i><sub>0</sub>) / <i>L</i>(<i class="hat">θ</i>).</li>
+      <li><span class="n">1.</span><span class="eq w70"><i>L</i>(<i class="hat">θ</i><sub>0</sub>) = 0.02 &nbsp;·&nbsp; <i>L</i>(<i class="hat">θ</i>) = 0.08</span><span class="ans"><span><i>λ</i> =</span> <span class="bl m"></span></span></li>
+      <li><span class="n">2.</span><span class="eq w70"><i>L</i>(<i class="hat">θ</i><sub>0</sub>) = 0.02 &nbsp;·&nbsp; <i>L</i>(<i class="hat">θ</i>) = 0.04</span><span class="ans"><span><i>λ</i> =</span> <span class="bl m"></span></span></li>
+      <li><span class="n">3.</span><span class="eq w70"><i>L</i>(<i class="hat">θ</i><sub>0</sub>) = 0.04 &nbsp;·&nbsp; <i>L</i>(<i class="hat">θ</i>) = 0.04</span><span class="ans"><span><i>λ</i> =</span> <span class="bl m"></span></span></li>
+      <li><span class="n">4.</span><span class="eq w70"><i>L</i>(<i class="hat">θ</i>) = 0.5 &nbsp;·&nbsp; <i>L</i>(<i class="hat">θ</i><sub>0</sub>) = 0.1</span><span class="ans"><span><i>λ</i> =</span> <span class="bl m"></span></span></li>
+      <li class="sub">Calcule −2 log <i>λ</i> = 2[<i>ℓ</i>(<i class="hat">θ</i>) − <i>ℓ</i>(<i class="hat">θ</i><sub>0</sub>)].</li>
+      <li><span class="n">5.</span><span class="eq w70"><i>ℓ</i>(<i class="hat">θ</i><sub>0</sub>) = −5 &nbsp;·&nbsp; <i>ℓ</i>(<i class="hat">θ</i>) = −3</span><span class="ans"><span>−2 log <i>λ</i> =</span> <span class="bl m"></span></span></li>
+      <li><span class="n">6.</span><span class="eq w70"><i>ℓ</i>(<i class="hat">θ</i><sub>0</sub>) = −5 &nbsp;·&nbsp; <i>ℓ</i>(<i class="hat">θ</i>) = −4.5</span><span class="ans"><span>−2 log <i>λ</i> =</span> <span class="bl m"></span></span></li>
+      <li><span class="n">7.</span><span class="eq w70"><i>ℓ</i>(<i class="hat">θ</i>) = −10 &nbsp;·&nbsp; <i>ℓ</i>(<i class="hat">θ</i><sub>0</sub>) = −12.5</span><span class="ans"><span>−2 log <i>λ</i> =</span> <span class="bl m"></span></span></li>
+      <li><span class="n">8.</span><span class="eq w70"><i>ℓ</i>(<i class="hat">θ</i><sub>0</sub>) = −7 &nbsp;·&nbsp; <i>ℓ</i>(<i class="hat">θ</i>) = −7</span><span class="ans"><span>−2 log <i>λ</i> =</span> <span class="bl m"></span></span></li>
+      <li class="sub"><i>H</i><sub>0</sub>: <i>θ</i> = <i>θ</i><sub>0</sub> e <i>L</i>(<i>θ</i>) ∝ <i>θ</i><sup><i>A</i></sup><i>e</i><sup>−<i>B</i><i>θ</i></sup> &nbsp;⇒&nbsp; <i>λ</i> = (<i>θ</i><sub>0</sub>/<i class="hat">θ</i>)<sup><i>A</i></sup> · exp{−<i>B</i>(<i>θ</i><sub>0</sub> − <i class="hat">θ</i>)}. Escreva <i>A</i> e <i>B</i>; no item 11, −2 log <i>λ</i>.</li>
+      <li><span class="n">9.</span><span class="eq w70">Gama(2, <i>θ</i>): &nbsp;<i>L</i>(<i>θ</i>) ∝ <i>θ</i><sup>2<i>n</i></sup><i>e</i><sup>−<i>θ</i>∑<i>x</i><sub><i>i</i></sub></sup></span><span class="ans"><span><i>A</i> =</span> <span class="bl s"></span> &nbsp; <span><i>B</i> =</span> <span class="bl s"></span></span></li>
+      <li><span class="n">10.</span><span class="eq w70">Poisson(<i>θ</i>): &nbsp;<i>L</i>(<i>θ</i>) ∝ <i>θ</i><sup>∑<i>x</i><sub><i>i</i></sub></sup><i>e</i><sup>−<i>n</i><i>θ</i></sup></span><span class="ans"><span><i>A</i> =</span> <span class="bl s"></span> &nbsp; <span><i>B</i> =</span> <span class="bl s"></span></span></li>
+      <li><span class="n">11.</span><span class="eq w70">N(<i>μ</i>, 1), <i>H</i><sub>0</sub>: <i>μ</i> = <i>μ</i><sub>0</sub>: &nbsp;<i>λ</i> = exp{−<span class="fr"><span><i>n</i></span><span>2</span></span>(<i class="bar">x</i> − <i>μ</i><sub>0</sub>)<sup>2</sup>}</span><span class="ans"><span>−2 log <i>λ</i> =</span> <span class="bl"></span></span></li>
+    </ol>
+    <div class="foot">E3 · gabarito na folha G1</div>
+  </div>
+
+  <div class="half">
+    <div class="top"><span class="code">E 4</span><span class="course">MAE0301 · Inferência · Nível E: razão de verossimilhanças</span></div>
+    <div class="meta"><span>Nome:</span><span>Data: __/__/__</span><span>Início: __:__ Fim: __:__</span><span>Acertos: __/10</span></div>
+    <h2>Decisão: −2 log <i>λ</i> contra o quantil da qui-quadrado</h2>
+    <p class="task"><i>H</i><sub>0</sub>: <i>θ</i> = <i>θ</i><sub>0</sub> vs <i>H</i><sub>1</sub>: <i>θ</i> ≠ <i>θ</i><sub>0</sub>, um parâmetro. Rejeita-se <i>H</i><sub>0</sub> se −2 log <i>λ</i> ≥ <i>χ</i><span class="ss"><span>2</span><span>1, <i>α</i></span></span>. Escreva <b>R</b> ou <b>NR</b>. Quantis: <i>χ</i><span class="ss"><span>2</span><span>1, 0.10</span></span> = 2.71, &nbsp;<i>χ</i><span class="ss"><span>2</span><span>1, 0.05</span></span> = 3.84, &nbsp;<i>χ</i><span class="ss"><span>2</span><span>1, 0.01</span></span> = 6.63.</p>
+    <div class="ex"><b class="tag">Exemplo</b><br>
+      <i>α</i> = 0.05: &nbsp;−2 log <i>λ</i> = 5 ≥ 3.84 → <b>R</b>; &nbsp;−2 log <i>λ</i> = 2 &lt; 3.84 → <b>NR</b>.<br>N(<i>μ</i>, 1), <i>H</i><sub>0</sub>: <i>μ</i> = 0, <i>n</i> = 25, <i class="bar">x</i> = 0.4: &nbsp;−2 log <i>λ</i> = <i>n</i>(<i class="bar">x</i> − <i>μ</i><sub>0</sub>)<sup>2</sup> = 25 · 0.16 = <b>4</b> ≥ 3.84 → <b>R</b>.</div>
+    <div class="dica"><b class="tag">Dica</b><br>
+      <i>λ</i> pequeno é evidência contra <i>H</i><sub>0</sub>, e <i>λ</i> pequeno quer dizer −2 log <i>λ</i> <b>grande</b>: rejeita-se na cauda direita. Na N(<i>μ</i>, 1) a distribuição <i>χ</i><span class="ss"><span>2</span><span>1</span></span> de −2 log <i>λ</i> sob <i>H</i><sub>0</sub> é exata; em geral é aproximada (<i>n</i> grande, sob condições de regularidade). <b>Erro típico:</b> rejeitar para −2 log <i>λ</i> pequeno.</div>
+
+    <ol class="q c">
+      <li><span class="n">1.</span><span class="eq w60">−2 log <i>λ</i> = 4, &nbsp;<i>α</i> = 0.05</span><span class="ans"><span class="bl s"></span></span></li>
+      <li><span class="n">2.</span><span class="eq w60">−2 log <i>λ</i> = 3, &nbsp;<i>α</i> = 0.05</span><span class="ans"><span class="bl s"></span></span></li>
+      <li><span class="n">3.</span><span class="eq w60">−2 log <i>λ</i> = 3, &nbsp;<i>α</i> = 0.10</span><span class="ans"><span class="bl s"></span></span></li>
+      <li><span class="n">4.</span><span class="eq w60">−2 log <i>λ</i> = 4, &nbsp;<i>α</i> = 0.01</span><span class="ans"><span class="bl s"></span></span></li>
+      <li class="sub">N(<i>μ</i>, 1), <i>H</i><sub>0</sub>: <i>μ</i> = <i>μ</i><sub>0</sub>, <i>α</i> = 0.05. Calcule −2 log <i>λ</i> = <i>n</i>(<i class="bar">x</i> − <i>μ</i><sub>0</sub>)<sup>2</sup> e decida.</li>
+      <li><span class="n">5.</span><span class="eq w50"><i>n</i> = 4, <i class="bar">x</i> = 1, <i>μ</i><sub>0</sub> = 0</span><span class="ans"><span>−2 log <i>λ</i> =</span> <span class="bl"></span> decisão: <span class="bl s"></span></span></li>
+      <li><span class="n">6.</span><span class="eq w50"><i>n</i> = 4, <i class="bar">x</i> = 0.9, <i>μ</i><sub>0</sub> = 0</span><span class="ans"><span>−2 log <i>λ</i> =</span> <span class="bl"></span> decisão: <span class="bl s"></span></span></li>
+      <li><span class="n">7.</span><span class="eq w50"><i>n</i> = 9, <i class="bar">x</i> = 0.6, <i>μ</i><sub>0</sub> = 0</span><span class="ans"><span>−2 log <i>λ</i> =</span> <span class="bl"></span> decisão: <span class="bl s"></span></span></li>
+      <li><span class="n">8.</span><span class="eq w50"><i>n</i> = 9, <i class="bar">x</i> = 0.7, <i>μ</i><sub>0</sub> = 0</span><span class="ans"><span>−2 log <i>λ</i> =</span> <span class="bl"></span> decisão: <span class="bl s"></span></span></li>
+      <li><span class="n">9.</span><span class="eq w50"><i>n</i> = 16, <i class="bar">x</i> = 1.6, <i>μ</i><sub>0</sub> = 2</span><span class="ans"><span>−2 log <i>λ</i> =</span> <span class="bl"></span> decisão: <span class="bl s"></span></span></li>
+      <li><span class="n">10.</span><span class="eq w50"><i>n</i> = 16, <i class="bar">x</i> = 2.5, <i>μ</i><sub>0</sub> = 2</span><span class="ans"><span>−2 log <i>λ</i> =</span> <span class="bl"></span> decisão: <span class="bl s"></span></span></li>
+    </ol>
+    <div class="foot">E4 · gabarito na folha G2</div>
+  </div>
+</div>
+
+<!-- ======================= FOLHA 3 ======================= -->
+<div class="sheet">
+
+  <div class="half">
+    <div class="top"><span class="code">E 5</span><span class="course">MAE0301 · Inferência · Nível E: razão de verossimilhanças</span></div>
+    <div class="meta"><span>Nome:</span><span>Data: __/__/__</span><span>Início: __:__ Fim: __:__</span><span>Acertos: __/11</span></div>
+    <h2>Graus de liberdade do teste assintótico</h2>
+    <p class="task">Conte os parâmetros livres em Θ (modelo todo) e em Θ<sub>0</sub> (sob <i>H</i><sub>0</sub>). Os graus de liberdade (g.l.) são dim Θ − dim Θ<sub>0</sub>.</p>
+    <div class="ex"><b class="tag">Exemplo</b><br>
+      <i>X</i> ∼ N(<i>μ</i>, <i>σ</i><sup>2</sup>), os dois desconhecidos: dim Θ = 2. &nbsp;<i>H</i><sub>0</sub>: <i>μ</i> = 5 deixa <i>σ</i><sup>2</sup> livre: dim Θ<sub>0</sub> = 1. Graus de liberdade: 2 − 1 = <b>1</b> (como no Exemplo 5.13).</div>
+    <div class="dica"><b class="tag">Dica</b><br>
+      Sob <i>H</i><sub>0</sub> e condições de regularidade, −2 log <i>λ</i> tem distribuição <b>aproximadamente</b> qui-quadrado com dim Θ − dim Θ<sub>0</sub> graus de liberdade: o número de parâmetros que <i>H</i><sub>0</sub> fixa (ou de igualdades independentes que ela impõe). <b>Erro típico:</b> usar o total de parâmetros.</div>
+
+    <ol class="q c">
+      <li class="sub"><i>X</i> ∼ N(<i>μ</i>, <i>σ</i><sup>2</sup>), com <i>μ</i> e <i>σ</i><sup>2</sup> desconhecidos</li>
+      <li><span class="n">1.</span><span class="eq w60">Parâmetros livres no modelo todo:</span><span class="ans">dim Θ = <span class="bl s"></span></span></li>
+      <li><span class="n">2.</span><span class="eq w60"><i>H</i><sub>0</sub>: <i>μ</i> = 0</span><span class="ans"><span>dim Θ<sub>0</sub> =</span> <span class="bl s"></span> g.l. = <span class="bl s"></span></span></li>
+      <li><span class="n">3.</span><span class="eq w60"><i>H</i><sub>0</sub>: <i>σ</i><sup>2</sup> = 1</span><span class="ans"><span>dim Θ<sub>0</sub> =</span> <span class="bl s"></span> g.l. = <span class="bl s"></span></span></li>
+      <li><span class="n">4.</span><span class="eq w60"><i>H</i><sub>0</sub>: <i>μ</i> = 0 e <i>σ</i><sup>2</sup> = 1</span><span class="ans"><span>dim Θ<sub>0</sub> =</span> <span class="bl s"></span> g.l. = <span class="bl s"></span></span></li>
+      <li class="sub"><i>X</i> ∼ N(<i>μ</i><sub><i>X</i></sub>, <i>σ</i><sup>2</sup>) e <i>Y</i> ∼ N(<i>μ</i><sub><i>Y</i></sub>, <i>σ</i><sup>2</sup>), independentes, tudo desconhecido</li>
+      <li><span class="n">5.</span><span class="eq w60">Parâmetros livres no modelo todo:</span><span class="ans">dim Θ = <span class="bl s"></span></span></li>
+      <li><span class="n">6.</span><span class="eq w60"><i>H</i><sub>0</sub>: <i>μ</i><sub><i>X</i></sub> = <i>μ</i><sub><i>Y</i></sub></span><span class="ans"><span>dim Θ<sub>0</sub> =</span> <span class="bl s"></span> g.l. = <span class="bl s"></span></span></li>
+      <li><span class="n">7.</span><span class="eq w60"><i>H</i><sub>0</sub>: <i>μ</i><sub><i>X</i></sub> = <i>μ</i><sub><i>Y</i></sub> = 0</span><span class="ans"><span>dim Θ<sub>0</sub> =</span> <span class="bl s"></span> g.l. = <span class="bl s"></span></span></li>
+      <li class="sub">Três amostras independentes: Poisson(<i>θ</i><sub>1</sub>), Poisson(<i>θ</i><sub>2</sub>), Poisson(<i>θ</i><sub>3</sub>)</li>
+      <li><span class="n">8.</span><span class="eq w60">Parâmetros livres no modelo todo:</span><span class="ans">dim Θ = <span class="bl s"></span></span></li>
+      <li><span class="n">9.</span><span class="eq w60"><i>H</i><sub>0</sub>: <i>θ</i><sub>1</sub> = <i>θ</i><sub>2</sub></span><span class="ans"><span>dim Θ<sub>0</sub> =</span> <span class="bl s"></span> g.l. = <span class="bl s"></span></span></li>
+      <li><span class="n">10.</span><span class="eq w60"><i>H</i><sub>0</sub>: <i>θ</i><sub>1</sub> = <i>θ</i><sub>2</sub> = <i>θ</i><sub>3</sub></span><span class="ans"><span>dim Θ<sub>0</sub> =</span> <span class="bl s"></span> g.l. = <span class="bl s"></span></span></li>
+      <li><span class="n">11.</span><span class="eq w60"><i>H</i><sub>0</sub>: <i>θ</i><sub>1</sub> = <i>θ</i><sub>2</sub> = <i>θ</i><sub>3</sub> = 1</span><span class="ans"><span>dim Θ<sub>0</sub> =</span> <span class="bl s"></span> g.l. = <span class="bl s"></span></span></li>
+    </ol>
+    <div class="foot">E5 · gabarito na folha G2</div>
+  </div>
+
+  <div class="half">
+    <div class="top"><span class="code">E 6</span><span class="course">MAE0301 · Inferência · Nível E: razão de verossimilhanças</span></div>
+    <div class="meta"><span>Nome:</span><span>Data: __/__/__</span><span>Início: __:__ Fim: __:__</span><span>Acertos: __/6</span></div>
+    <h2>TRV completo</h2>
+    <p class="task"><i>H</i><sub>0</sub>: <i>θ</i> = <i>θ</i><sub>0</sub> vs <i>H</i><sub>1</sub>: <i>θ</i> ≠ <i>θ</i><sub>0</sub>, <i>α</i> = 0.05. Passos: <i class="hat">θ</i>; <i>ℓ</i>(<i class="hat">θ</i>) e <i>ℓ</i>(<i>θ</i><sub>0</sub>); −2 log <i>λ</i> = 2[<i>ℓ</i>(<i class="hat">θ</i>) − <i>ℓ</i>(<i>θ</i><sub>0</sub>)]; decisão (<b>R</b> se ≥ 3.84). Use log 1 = 0, log 2 = 0.693 e log 0.5 = −0.693.</p>
+    <div class="ex"><b class="tag">Exemplo</b><br>
+      Poisson(<i>θ</i>), <i>n</i> = 10, ∑<i>x</i><sub><i>i</i></sub> = 20: &nbsp;<i>ℓ</i>(<i>θ</i>) = 20 log <i>θ</i> − 10<i>θ</i>; &nbsp;<i>H</i><sub>0</sub>: <i>θ</i> = 1. &nbsp; <i class="hat">θ</i> = <span class="fr"><span>20</span><span>10</span></span> = 2. &nbsp;<i>ℓ</i>(2) = 20 · 0.693 − 20 = −6.14; &nbsp;<i>ℓ</i>(1) = 0 − 10 = −10. &nbsp;−2 log <i>λ</i> = 2[−6.14 − (−10)] = <b>7.72</b> ≥ 3.84 → <b>R</b>.</div>
+    <div class="dica"><b class="tag">Dica</b><br>
+      Os termos de <i>ℓ</i>(<i>θ</i>) sem <i>θ</i> cancelam em <i>λ</i>; por isso foram omitidos. Os <i>n</i> pequenos daqui servem só para a conta caber à mão: a aproximação <i>χ</i><span class="ss"><span>2</span><span>1</span></span> vale para <i>n</i> grande, sob <i>H</i><sub>0</sub> e condições de regularidade.</div>
+
+    <ol class="q v e6">
+      <li><div class="l1"><span class="n">1.</span><span>Poisson(<i>θ</i>), <i>n</i> = 4: &nbsp;<i>ℓ</i>(<i>θ</i>) = 8 log <i>θ</i> − 4<i>θ</i> &nbsp;·&nbsp; <i>H</i><sub>0</sub>: <i>θ</i> = 1</span></div><div class="l2"><span><i class="hat">θ</i> =</span> <span class="bl s"></span> <span><i>ℓ</i>(<i class="hat">θ</i>) =</span> <span class="bl"></span> <span><i>ℓ</i>(<i>θ</i><sub>0</sub>) =</span> <span class="bl"></span></div><div class="l3"><span>−2 log <i>λ</i> =</span> <span class="bl"></span> decisão: <span class="bl s"></span></div></li>
+      <li><div class="l1"><span class="n">2.</span><span>Poisson(<i>θ</i>), <i>n</i> = 10: &nbsp;<i>ℓ</i>(<i>θ</i>) = 10 log <i>θ</i> − 10<i>θ</i> &nbsp;·&nbsp; <i>H</i><sub>0</sub>: <i>θ</i> = 2</span></div><div class="l2"><span><i class="hat">θ</i> =</span> <span class="bl s"></span> <span><i>ℓ</i>(<i class="hat">θ</i>) =</span> <span class="bl"></span> <span><i>ℓ</i>(<i>θ</i><sub>0</sub>) =</span> <span class="bl"></span></div><div class="l3"><span>−2 log <i>λ</i> =</span> <span class="bl"></span> decisão: <span class="bl s"></span></div></li>
+      <li><div class="l1"><span class="n">3.</span><span>Gama(2, <i>θ</i>), <i>n</i> = 5: &nbsp;<i>ℓ</i>(<i>θ</i>) = 10 log <i>θ</i> − 20<i>θ</i> &nbsp;·&nbsp; <i>H</i><sub>0</sub>: <i>θ</i> = 1</span></div><div class="l2"><span><i class="hat">θ</i> =</span> <span class="bl s"></span> <span><i>ℓ</i>(<i class="hat">θ</i>) =</span> <span class="bl"></span> <span><i>ℓ</i>(<i>θ</i><sub>0</sub>) =</span> <span class="bl"></span></div><div class="l3"><span>−2 log <i>λ</i> =</span> <span class="bl"></span> decisão: <span class="bl s"></span></div></li>
+      <li><div class="l1"><span class="n">4.</span><span>Gama(2, <i>θ</i>), <i>n</i> = 5: &nbsp;<i>ℓ</i>(<i>θ</i>) = 10 log <i>θ</i> − 10<i>θ</i> &nbsp;·&nbsp; <i>H</i><sub>0</sub>: <i>θ</i> = 1</span></div><div class="l2"><span><i class="hat">θ</i> =</span> <span class="bl s"></span> <span><i>ℓ</i>(<i class="hat">θ</i>) =</span> <span class="bl"></span> <span><i>ℓ</i>(<i>θ</i><sub>0</sub>) =</span> <span class="bl"></span></div><div class="l3"><span>−2 log <i>λ</i> =</span> <span class="bl"></span> decisão: <span class="bl s"></span></div></li>
+      <li class="sub">Retomando os blocos C e D: circule S (sim) ou N (não).</li>
+      <li><div class="l1"><span class="n">5.</span><span>Θ = {<i>θ</i><sub>0</sub>, <i>θ</i><sub>1</sub>}: o TRV equivale ao teste de Neyman-Pearson?</span></div><div class="l2"><span class="opt">S &nbsp;&nbsp; N</span></div></li>
+      <li><div class="l1"><span class="n">6.</span><span>N(<i>μ</i>, 1): existe teste UMP para <i>H</i><sub>0</sub>: <i>μ</i> = <i>μ</i><sub>0</sub> vs <i>H</i><sub>1</sub>: <i>μ</i> ≠ <i>μ</i><sub>0</sub>?</span></div><div class="l2"><span class="opt">S &nbsp;&nbsp; N</span></div></li>
+    </ol>
+    <div class="foot">E6 · gabarito na folha G2</div>
+  </div>
+</div>
+
+<!-- ======================= FOLHA 4: GABARITO ======================= -->
+<div class="sheet">
+
+  <div class="half gab">
+    <div class="top"><span class="code">G 1</span><span class="course">MAE0301 · Inferência · Nível E · GABARITO E1–E3</span></div>
+    <h3>E1 · EMV irrestrito <i class="hat">θ</i></h3>
+    <div class="cols">
+      <div><b>1.</b> 4/8 = <b>0.5</b></div>
+      <div><b>2.</b> 4/2 = <b>2</b></div>
+      <div><b>3.</b> 10/2 = <b>5</b></div>
+      <div><b>4.</b> 10/20 = <b>0.5</b></div>
+      <div><b>5.</b> 5/10 = <b>0.5</b></div>
+      <div><b>6.</b> 10/10 = <b>1</b></div>
+      <div><b>7.</b> 10/5 = <b>2</b></div>
+      <div><b>8.</b> 5/2 = <b>2.5</b></div>
+      <div><b>9.</b> 10/2 = <b>5</b></div>
+      <div><b>10.</b> 2/5 = <b>0.4</b></div>
+      <div><b>11.</b> <i class="bar">x</i> = 6/3 = <b>2</b></div>
+      <div><b>12.</b> <i class="bar">x</i> = 3/4 = <b>0.75</b></div>
+    </div>
+    <div class="note">Itens 5, 6 e 7 têm os mesmos <i>n</i> = 5 e ∑<i>x</i><sub><i>i</i></sub> = 10 e três respostas diferentes (0.5, 1 e 2): na exp(<i>θ</i>) o EMV é <i>n</i>/∑<i>x</i><sub><i>i</i></sub>, na Gama(2, <i>θ</i>) é 2<i>n</i>/∑<i>x</i><sub><i>i</i></sub> e na Poisson é ∑<i>x</i><sub><i>i</i></sub>/<i>n</i>. Quem decide é a forma de <i>ℓ</i>(<i>θ</i>), não os números.</div>
+    <h3>E2 · EMV restrito a Θ<sub>0</sub></h3>
+    <div class="cols">
+      <div><b>1.</b> <b>N</b> · <i class="hat">θ</i><sub>0</sub> = <b>2</b></div>
+      <div><b>2.</b> <b>N</b> · <i class="hat">θ</i><sub>0</sub> = <b>2.5</b></div>
+      <div><b>3.</b> <b>S</b> · <i class="hat">θ</i><sub>0</sub> = <b>3</b></div>
+      <div><b>4.</b> <b>S</b> · <i class="hat">θ</i><sub>0</sub> = <b>3</b></div>
+      <div><b>5.</b> <b>N</b> · <i class="hat">θ</i><sub>0</sub> = <b>4</b></div>
+      <div><b>6.</b> <b>S</b> · <i class="hat">θ</i><sub>0</sub> = <b>3</b></div>
+      <div><b>7.</b> <b>N</b> · <i class="hat">θ</i><sub>0</sub> = <b>2</b></div>
+      <div><b>8.</b> <b>S</b> · <i class="hat">θ</i><sub>0</sub> = <b>3</b></div>
+      <div><b>9.</b> <b>S</b> · <i class="hat">θ</i><sub>0</sub> = <b>0.5</b></div>
+      <div><b>10.</b> <b>N</b> · <i class="hat">θ</i><sub>0</sub> = <b>1</b></div>
+      <div><b>11.</b> <b>N</b> · <i class="hat">θ</i><sub>0</sub> = <b>1</b></div>
+      <div><b>12.</b> <b>N</b> · <i class="hat hx">μ</i><sub>0</sub> = <b>0</b></div>
+    </div>
+    <div class="note">Itens 3, 4, 6, 8 e 9: <i class="hat">θ</i> já está em Θ<sub>0</sub>, então <i class="hat">θ</i><sub>0</sub> = <i class="hat">θ</i> (no item 4 a fronteira pertence a Θ<sub>0</sub>). Com <i>H</i><sub>0</sub> simples (itens 7, 8 e 11), <i class="hat">θ</i><sub>0</sub> = <i>θ</i><sub>0</sub> sempre.</div>
+    <h3>E3 · A razão <i>λ</i>(<b><i>x</i></b>)</h3>
+    <div class="cols">
+      <div><b>1.</b> 0.02/0.08 = <b>0.25</b></div>
+      <div><b>2.</b> 0.02/0.04 = <b>0.5</b></div>
+      <div><b>3.</b> 0.04/0.04 = <b>1</b></div>
+      <div><b>4.</b> 0.1/0.5 = <b>0.2</b></div>
+      <div><b>5.</b> 2[−3 − (−5)] = <b>4</b></div>
+      <div><b>6.</b> 2[−4.5 − (−5)] = <b>1</b></div>
+      <div><b>7.</b> 2[−10 − (−12.5)] = <b>5</b></div>
+      <div><b>8.</b> 2[−7 − (−7)] = <b>0</b></div>
+      <div><b>9.</b> <i>A</i> = <b>2<i>n</i></b> · <i>B</i> = <b>∑<i>x</i><sub><i>i</i></sub></b></div>
+      <div><b>10.</b> <i>A</i> = <b>∑<i>x</i><sub><i>i</i></sub></b> · <i>B</i> = <b><i>n</i></b></div>
+      <div><b>11.</b> <b><i>n</i>(<i class="bar">x</i> − <i>μ</i><sub>0</sub>)<sup>2</sup></b></div>
+    </div>
+    <div class="note">Itens 4 e 7: a ordem em que os valores aparecem não muda a regra, o máximo sob <i>H</i><sub>0</sub> vai em cima. Itens 3 e 8: máximo restrito igual ao geral dá <i>λ</i> = 1 e −2 log <i>λ</i> = 0, nenhuma evidência contra <i>H</i><sub>0</sub>.</div>
+  </div>
+
+  <div class="half gab">
+    <div class="top"><span class="code">G 2</span><span class="course">MAE0301 · Inferência · Nível E · GABARITO E4–E6</span></div>
+    <h3>E4 · Decisão: −2 log <i>λ</i> contra o quantil da qui-quadrado</h3>
+    <div class="cols">
+      <div><b>1.</b> 4 ≥ 3.84 → <b>R</b></div>
+      <div><b>2.</b> 3 &lt; 3.84 → <b>NR</b></div>
+      <div><b>3.</b> 3 ≥ 2.71 → <b>R</b></div>
+      <div><b>4.</b> 4 &lt; 6.63 → <b>NR</b></div>
+      <div><b>5.</b> 4 · 1<sup>2</sup> = <b>4</b> → <b>R</b></div>
+      <div><b>6.</b> 4 · 0.9<sup>2</sup> = <b>3.24</b> → <b>NR</b></div>
+      <div><b>7.</b> 9 · 0.6<sup>2</sup> = <b>3.24</b> → <b>NR</b></div>
+      <div><b>8.</b> 9 · 0.7<sup>2</sup> = <b>4.41</b> → <b>R</b></div>
+      <div><b>9.</b> 16 · (−0.4)<sup>2</sup> = <b>2.56</b> → <b>NR</b></div>
+      <div><b>10.</b> 16 · 0.5<sup>2</sup> = <b>4</b> → <b>R</b></div>
+    </div>
+    <div class="note">Compare 2 com 3 e 1 com 4: o mesmo valor de −2 log <i>λ</i> pode rejeitar num nível e não rejeitar em outro (<i>α</i> maior, quantil menor). Itens 6 e 7: a mesma estatística 3.24 com <i>n</i> e <i class="bar">x</i> diferentes. Na N(<i>μ</i>, 1), −2 log <i>λ</i> ≥ 3.84 é o mesmo que √<i>n</i> |<i class="bar">x</i> − <i>μ</i><sub>0</sub>| ≥ 1.96 = <i>z</i><sub>0.025</sub>, pois 1.96<sup>2</sup> = 3.84.</div>
+    <h3>E5 · Graus de liberdade do teste assintótico</h3>
+    <div class="cols">
+      <div><b>1.</b> dim Θ = <b>2</b></div>
+      <div><b>2.</b> dim Θ<sub>0</sub> = 1 · g.l. = 2 − 1 = <b>1</b></div>
+      <div><b>3.</b> dim Θ<sub>0</sub> = 1 · g.l. = 2 − 1 = <b>1</b></div>
+      <div><b>4.</b> dim Θ<sub>0</sub> = 0 · g.l. = 2 − 0 = <b>2</b></div>
+      <div><b>5.</b> dim Θ = <b>3</b></div>
+      <div><b>6.</b> dim Θ<sub>0</sub> = 2 · g.l. = 3 − 2 = <b>1</b></div>
+      <div><b>7.</b> dim Θ<sub>0</sub> = 1 · g.l. = 3 − 1 = <b>2</b></div>
+      <div><b>8.</b> dim Θ = <b>3</b></div>
+      <div><b>9.</b> dim Θ<sub>0</sub> = 2 · g.l. = 3 − 2 = <b>1</b></div>
+      <div><b>10.</b> dim Θ<sub>0</sub> = 1 · g.l. = 3 − 1 = <b>2</b></div>
+      <div><b>11.</b> dim Θ<sub>0</sub> = 0 · g.l. = 3 − 0 = <b>3</b></div>
+    </div>
+    <div class="note">Mesmo modelo, hipóteses diferentes, graus de liberdade diferentes: conta o que <i>H</i><sub>0</sub> fixa, não o total de parâmetros (compare 2 com 4 e 10 com 11). Rejeita-se <i>H</i><sub>0</sub>, aproximadamente ao nível <i>α</i>, se −2 log <i>λ</i> ≥ <i>χ</i><span class="ss"><span>2</span><span>g.l., <i>α</i></span></span>.</div>
+    <h3>E6 · TRV completo</h3>
+    <div class="cols one">
+      <div><b>1.</b> <i class="hat">θ</i> = <b>2</b> · <i>ℓ</i>(<i class="hat">θ</i>) = −2.456 · <i>ℓ</i>(<i>θ</i><sub>0</sub>) = −4 · −2 log <i>λ</i> = <b>3.088</b> → <b>NR</b></div>
+      <div><b>2.</b> <i class="hat">θ</i> = <b>1</b> · <i>ℓ</i>(<i class="hat">θ</i>) = −10 · <i>ℓ</i>(<i>θ</i><sub>0</sub>) = −13.07 · −2 log <i>λ</i> = <b>6.14</b> → <b>R</b></div>
+      <div><b>3.</b> <i class="hat">θ</i> = <b>0.5</b> · <i>ℓ</i>(<i class="hat">θ</i>) = −16.93 · <i>ℓ</i>(<i>θ</i><sub>0</sub>) = −20 · −2 log <i>λ</i> = <b>6.14</b> → <b>R</b></div>
+      <div><b>4.</b> <i class="hat">θ</i> = <b>1</b> · <i>ℓ</i>(<i class="hat">θ</i>) = −10 · <i>ℓ</i>(<i>θ</i><sub>0</sub>) = −10 · −2 log <i>λ</i> = <b>0</b> → <b>NR</b></div>
+      <div><b>5.</b> <b>S</b>: com duas hipóteses simples, <i>λ</i> ≤ <i>c</i> (<i>c</i> &lt; 1) é a região crítica do Lema de Neyman-Pearson.</div>
+      <div><b>6.</b> <b>N</b>: não existe UMP bilateral nesse modelo; por isso se usa o TRV (Exemplo 5.11).</div>
+    </div>
+    <div class="note">Exemplo e item 1: mesmos <i class="hat">θ</i> = 2 e <i>H</i><sub>0</sub>: <i>θ</i> = 1; com <i>n</i> = 10 rejeita, com <i>n</i> = 4 não. Item 4: <i class="hat">θ</i> = <i>θ</i><sub>0</sub> dá <i>λ</i> = 1. Em símbolos, para <i>ℓ</i>(<i>θ</i>) = <i>A</i> log <i>θ</i> − <i>B</i><i>θ</i>: &nbsp;−2 log <i>λ</i> = 2[<i>A</i> log(<i class="hat">θ</i>/<i>θ</i><sub>0</sub>) − <i>B</i>(<i class="hat">θ</i> − <i>θ</i><sub>0</sub>)].</div>
+  </div>
+</div>
+
+</body>
+</html>
