@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>MAE0301 · Simulado da P2 · questões e desenvolvimento</title>
+<style>
+  @page { size: A4 portrait; margin: 14mm; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #fff; color: #000; }
+  body { font-family: "DejaVu Serif", "Liberation Serif", Georgia, serif; font-size: 10.5pt; line-height: 1.42; }
+  .pg { break-after: page; page-break-after: always; }
+  .pg:last-child { break-after: auto; page-break-after: auto; }
+  h1 { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 13pt; margin: 0 0 2mm; border-bottom: 2px solid #000; padding-bottom: 1mm; }
+  h2 { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 11pt; margin: 5mm 0 1.5mm; }
+  p { margin: 0 0 2mm; }
+  .box { border: 1px solid #000; border-radius: 2mm; padding: 2mm 3mm; margin: 2mm 0 3mm; font-size: 9.6pt; background: #f1f1f1; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .box ul { margin: 0; padding-left: 5mm; }
+  ol.it { list-style: none; padding-left: 6mm; margin: 0 0 2mm; }
+  ol.it > li { margin-bottom: 1.6mm; text-indent: -6mm; padding-left: 6mm; }
+  .sp { height: 26mm; }
+  .eq { text-align: center; margin: 1.5mm 0 2mm; }
+  sup, sub { font-size: .72em; line-height: 0; }
+  .h { position: relative; }
+  .h::before { content: "^"; position: absolute; top: -.62em; left: .08em; font-size: .85em; font-style: normal; }
+  .pt { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 8.5pt; }
+  .res { border-left: 3px solid #000; padding-left: 3mm; margin: 0 0 3mm; }
+  .res p { margin-bottom: 1.5mm; }
+  .obs { font-size: 9.4pt; border: 1px dashed #000; border-radius: 2mm; padding: 1.5mm 3mm; margin: 1.5mm 0 3mm; }
+  table { border-collapse: collapse; margin: 2mm 0; font-size: 9.6pt; }
+  td, th { border: 1px solid #000; padding: .8mm 2.5mm; text-align: left; }
+</style>
+</head>
+<body>
+
+<!-- ============================ PROVA ============================ -->
+<div class="pg">
+<h1>Simulado da P2 — MAE0301 Inferência Estatística Frequentista</h1>
+<div class="box">
+<ul>
+<li>Formato da P1: 10 itens, 1 ponto cada. <b>Tempo: 100 minutos</b> (10 minutos por item). Ponha um cronômetro.</li>
+<li>Use só a folha de consulta e a tabela de distribuições. Feche os slides, as listas e os blocos.</li>
+<li>Escreva todos os passos, como na prova. O desenvolvimento está nas páginas seguintes: só abra depois de terminar.</li>
+<li>log é o logaritmo natural. Quantis superiores: <i>P</i>(χ²<sub>ν</sub> ≥ χ²<sub>ν, α</sub>) = α.</li>
+</ul>
+</div>
+
+<h2>Questão 1 (2 pontos)</h2>
+<p>Verifique se as afirmações são verdadeiras, justificando. Se a afirmação for falsa, apresente um contraexemplo.</p>
+<p><i>Contexto:</i> <b><i>X</i></b> = (<i>X</i><sub>1</sub>, …, <i>X<sub>n</sub></i>) é uma amostra aleatória de <i>X</i> com densidade <i>f</i>(<i>x</i>; θ), θ ∈ Θ ⊂ ℝ.</p>
+<ol class="it">
+<li>(a) Todo teste com nível de significância α tem tamanho α.</li>
+<li>(b) Se, para cada θ<sub>1</sub> &gt; θ<sub>0</sub>, o teste mais poderoso de tamanho α para <i>H</i><sub>0</sub>: θ = θ<sub>0</sub> versus <i>H</i><sub>1</sub>: θ = θ<sub>1</sub> é o mesmo teste ϕ, então ϕ é uniformemente mais poderoso de tamanho α para <i>H</i><sub>0</sub>: θ = θ<sub>0</sub> versus <i>H</i><sub>1</sub>: θ &gt; θ<sub>0</sub>.</li>
+</ol>
+
+<h2>Questão 2 (3 pontos)</h2>
+<p>Seja <b><i>X</i></b> = (<i>X</i><sub>1</sub>, …, <i>X<sub>n</sub></i>), <i>n</i> ≥ 2, uma amostra aleatória de <i>X</i> com densidade</p>
+<p class="eq"><i>f</i>(<i>x</i>; θ) = (1/θ) <i>e</i><sup>−(<i>x</i>−θ)/θ</sup>, &nbsp; <i>x</i> ≥ θ, &nbsp; θ &gt; 0.</p>
+<p>Você pode usar que <i>Q</i>(<b><i>X</i></b>; θ) = <i>n</i>(<i>X</i><sub>(1)</sub>/θ − 1) ∼ exp(1), em que <i>X</i><sub>(1)</sub> = min{<i>X</i><sub>1</sub>, …, <i>X<sub>n</sub></i>}.</p>
+<ol class="it">
+<li>(a) Explique por que <i>Q</i> é uma quantidade pivotal e construa um intervalo de confiança para θ da forma [<i>X</i><sub>(1)</sub>/(1 + <i>c</i>/<i>n</i>); <i>X</i><sub>(1)</sub>], com coeficiente de confiança γ.</li>
+<li>(b) Com <i>n</i> = 10 observou-se <i>x</i><sub>(1)</sub> = 3.3. Obtenha o intervalo para γ = 0.95 (use log 0.05 ≈ −3). Por que faz sentido o limite superior ser <i>X</i><sub>(1)</sub>?</li>
+<li>(c) Um colega diz: "com esses dados, a probabilidade de θ estar no intervalo do item (b) é 0.95". Está correto? Usando o intervalo, o que você decide sobre <i>H</i><sub>0</sub>: θ = 2 versus <i>H</i><sub>1</sub>: θ ≠ 2?</li>
+</ol>
+
+<h2>Questão 3 (5 pontos)</h2>
+<p>Seja <i>X</i> uma variável aleatória contínua com densidade</p>
+<p class="eq"><i>f</i>(<i>x</i>; θ) = θ <i>e<sup>x</sup></i> exp{−θ(<i>e<sup>x</sup></i> − 1)}, &nbsp; <i>x</i> &gt; 0, &nbsp; θ &gt; 0.</p>
+<p>Seja <b><i>X</i></b> = (<i>X</i><sub>1</sub>, …, <i>X<sub>n</sub></i>) uma amostra aleatória de <i>X</i>. Você pode usar que <i>e<sup>X</sup></i> − 1 ∼ exp(θ).</p>
+<ol class="it">
+<li>(a) Mostre que a distribuição de <i>X</i> pertence à família exponencial e diga em qual estatística a distribuição de <b><i>X</i></b> tem razão de verossimilhanças monótona.</li>
+<li>(b) Pelo Lema de Neyman-Pearson, obtenha o teste mais poderoso de tamanho α para <i>H</i><sub>0</sub>: θ = θ<sub>0</sub> versus <i>H</i><sub>1</sub>: θ = θ<sub>1</sub>, com θ<sub>1</sub> &gt; θ<sub>0</sub>, incluindo a constante crítica.</li>
+<li>(c) Existe teste uniformemente mais poderoso de tamanho α para <i>H</i><sub>0</sub>: θ ≤ θ<sub>0</sub> versus <i>H</i><sub>1</sub>: θ &gt; θ<sub>0</sub>? Se sim, apresente-o e justifique.</li>
+<li>(d) Considere <i>n</i> = 1, θ<sub>0</sub> = 1 e α = 0.19. Qual é a região crítica do teste do item (b)? Qual é o poder em θ = 2?</li>
+<li>(e) Construa um intervalo de confiança exato para θ com coeficiente de confiança γ. Depois obtenha o estimador de máxima verossimilhança de θ e o intervalo aproximado baseado nele.</li>
+</ol>
+</div>
+
+<!-- ============================ DESENVOLVIMENTO ============================ -->
+<div class="pg">
+<h1>Desenvolvimento — Questões 1 e 2</h1>
+
+<h2>1(a) Falsa <span class="pt">· conceito: tamanho × nível (Definição 5.6)</span></h2>
+<div class="res">
+<p>Nível α exige sup<sub>Θ0</sub> π(θ) ≤ α; tamanho α exige igualdade. Todo teste de tamanho α tem nível α, mas não vale a recíproca.</p>
+<p><b>Contraexemplo.</b> <i>X<sub>i</sub></i> ∼ N(θ, 1), <i>H</i><sub>0</sub>: θ = 0 versus <i>H</i><sub>1</sub>: θ &gt; 0, e ϕ = 1 se <i>x̄</i> ≥ <i>z</i><sub>0.01</sub>/√<i>n</i>. Então π(0) = <i>P</i>(<i>Z</i> ≥ <i>z</i><sub>0.01</sub>) = 0.01 ≤ 0.05: o teste tem nível 0.05, mas o tamanho é 0.01, não 0.05.</p>
+</div>
+
+<h2>1(b) Verdadeira <span class="pt">· conceito: definição de UMP (Definição 5.8)</span></h2>
+<div class="res">
+<p>Por definição, ϕ é UMP de tamanho α para <i>H</i><sub>0</sub>: θ = θ<sub>0</sub> versus <i>H</i><sub>1</sub>: θ &gt; θ<sub>0</sub> se é mais poderoso de tamanho α para <i>H</i><sub>0</sub> versus <i>H</i><sub>1</sub>*: θ = θ<sub>1</sub>, para todo θ<sub>1</sub> &gt; θ<sub>0</sub>.</p>
+<p>A hipótese diz exatamente isso: o mesmo ϕ tem <i>E</i><sub>θ0</sub>[ϕ] = α e, para cada θ<sub>1</sub> &gt; θ<sub>0</sub>, poder maior ou igual ao de qualquer teste de tamanho no máximo α. Logo é UMP. É o argumento dos Exemplos 5.6 e 5.7: "o teste não depende de θ<sub>1</sub>".</p>
+</div>
+
+<h2>2(a) <span class="pt">· receita: quantidade pivotal → inverter</span></h2>
+<div class="res">
+<p><i>Q</i> é função da amostra e de θ, e sua distribuição, exp(1), não depende de θ: é quantidade pivotal.</p>
+<p>Como <i>X</i><sub>(1)</sub> ≥ θ, temos <i>Q</i> ≥ 0. Escolho <i>c</i> com <i>P</i>(0 ≤ <i>Q</i> ≤ <i>c</i>) = 1 − <i>e</i><sup>−<i>c</i></sup> = γ, isto é, <b><i>c</i> = −log(1 − γ)</b>.</p>
+<p>Inversão: <i>Q</i> ≤ <i>c</i> ⇔ <i>X</i><sub>(1)</sub>/θ ≤ 1 + <i>c</i>/<i>n</i> ⇔ θ ≥ <i>X</i><sub>(1)</sub>/(1 + <i>c</i>/<i>n</i>); e <i>Q</i> ≥ 0 ⇔ θ ≤ <i>X</i><sub>(1)</sub>. Portanto</p>
+<p class="eq">IC(θ; γ) = [<i>X</i><sub>(1)</sub>/(1 − log(1 − γ)/<i>n</i>); <i>X</i><sub>(1)</sub>].</p>
+</div>
+
+<h2>2(b)</h2>
+<div class="res">
+<p><i>c</i> = −log 0.05 ≈ 3, então 1 + <i>c</i>/<i>n</i> = 1.3 e o limite inferior é 3.3/1.3 ≈ 2.54. &nbsp;<b>IC ≈ [2.54; 3.3].</b></p>
+<p>O limite superior faz sentido porque o suporte é <i>x</i> ≥ θ: toda observação é pelo menos θ, logo θ ≤ <i>x</i><sub>(1)</sub> com certeza. Valores de θ acima do mínimo observado são impossíveis.</p>
+</div>
+
+<h2>2(c)</h2>
+<div class="res">
+<p><b>Não está correto.</b> O aleatório é o intervalo, não θ. Depois de observado, [2.54; 3.3] contém ou não θ; 0.95 é a proporção de intervalos que conteriam θ em repetições do experimento.</p>
+<p>Pela dualidade entre teste e intervalo, o teste de tamanho 0.05 associado rejeita <i>H</i><sub>0</sub>: θ = θ<sub>0</sub> quando θ<sub>0</sub> ∉ IC(θ; 0.95). Como 2 ∉ [2.54; 3.3], <b>rejeita-se <i>H</i><sub>0</sub>: θ = 2</b>.</p>
+</div>
+<div class="obs">Onde se perde ponto: esquecer que <i>Q</i> ≥ 0 e usar duas caudas; inverter a desigualdade sem trocar o sentido ao passar θ para o outro lado; responder ao colega com "sim".</div>
+</div>
+
+<div class="pg">
+<h1>Desenvolvimento — Questão 3</h1>
+
+<h2>3(a) <span class="pt">· receita: família exponencial → RVM</span></h2>
+<div class="res">
+<p><i>f</i>(<i>x</i>; θ) = <i>e<sup>x</sup></i> exp{−θ(<i>e<sup>x</sup></i> − 1) + log θ}, <i>x</i> &gt; 0. É da forma <i>c</i>(<i>x</i>) exp{<i>a</i>(θ)<i>T</i>(<i>x</i>) − <i>b</i>(θ)} com <i>c</i>(<i>x</i>) = <i>e<sup>x</sup></i>, <i>a</i>(θ) = −θ, <i>T</i>(<i>x</i>) = <i>e<sup>x</sup></i> − 1, <i>b</i>(θ) = −log θ, e o suporte não depende de θ.</p>
+<p>Como <i>a</i>(θ) = −θ é decrescente, a distribuição de <b><i>X</i></b> tem RVM em <b>−∑(<i>e<sup>X<sub>i</sub></sup></i> − 1)</b>.</p>
+</div>
+
+<h2>3(b) <span class="pt">· receita: Neyman-Pearson</span></h2>
+<div class="res">
+<p>Seja <i>T</i> = ∑(<i>e<sup>x<sub>i</sub></sup></i> − 1). Então <i>f</i>(<b><i>x</i></b>; θ) = θ<sup><i>n</i></sup> <i>e</i><sup>∑<i>x<sub>i</sub></i></sup> <i>e</i><sup>−θ<i>T</i></sup> e</p>
+<p class="eq"><i>f</i>(<b><i>x</i></b>; θ<sub>1</sub>)/<i>f</i>(<b><i>x</i></b>; θ<sub>0</sub>) = (θ<sub>1</sub>/θ<sub>0</sub>)<sup><i>n</i></sup> exp{−(θ<sub>1</sub> − θ<sub>0</sub>)<i>T</i>} ≥ <i>k</i>.</p>
+<p>Tomando log: −(θ<sub>1</sub> − θ<sub>0</sub>)<i>T</i> ≥ <i>k</i><sub>1</sub>. Como θ<sub>1</sub> − θ<sub>0</sub> &gt; 0, dividir por −(θ<sub>1</sub> − θ<sub>0</sub>) <b>inverte</b> o sinal: <i>T</i> ≤ <i>c</i>.</p>
+<p>Constante: sob <i>H</i><sub>0</sub>, <i>e<sup>X<sub>i</sub></sup></i> − 1 ∼ exp(θ<sub>0</sub>), logo <i>T</i> ∼ Gama(<i>n</i>, θ<sub>0</sub>) e 2θ<sub>0</sub><i>T</i> ∼ χ²<sub>2<i>n</i></sub>. De <i>P</i><sub>θ0</sub>(<i>T</i> ≤ <i>c</i>) = α vem 2θ<sub>0</sub><i>c</i> = χ²<sub>2<i>n</i>, 1−α</sub> (cauda inferior).</p>
+<p class="eq"><b>ϕ(<i>x</i>) = 1 se ∑(<i>e<sup>x<sub>i</sub></sup></i> − 1) ≤ χ²<sub>2<i>n</i>, 1−α</sub>/(2θ<sub>0</sub>); 0 c.c.</b></p>
+</div>
+
+<h2>3(c) <span class="pt">· receita: UMP</span></h2>
+<div class="res">
+<p><b>Sim.</b> O teste do item (b) não depende de θ<sub>1</sub>, só de θ<sub>1</sub> &gt; θ<sub>0</sub>; logo é MP para todo θ<sub>1</sub> &gt; θ<sub>0</sub> e, portanto, UMP de tamanho α para <i>H</i><sub>0</sub>: θ = θ<sub>0</sub> versus <i>H</i><sub>1</sub>: θ &gt; θ<sub>0</sub>. (Equivale ao Teorema 5.2 com RVM em −<i>T</i>: rejeitar se −<i>T</i> ≥ −<i>c</i>.)</p>
+<p>Para a nula composta θ ≤ θ<sub>0</sub> (Corolário 5.1): sob RVM a função poder π(θ) = <i>P</i><sub>θ</sub>(<i>T</i> ≤ <i>c</i>) = <i>P</i>(χ²<sub>2<i>n</i></sub> ≤ 2θ<i>c</i>) é não decrescente em θ, então sup<sub>θ ≤ θ0</sub> π(θ) = π(θ<sub>0</sub>) = α. O mesmo teste é UMP de tamanho α.</p>
+</div>
+
+<h2>3(d) <span class="pt">· conta em forma fechada com uma observação</span></h2>
+<div class="res">
+<p>Com <i>n</i> = 1, <i>T</i> = <i>e<sup>X</sup></i> − 1 ∼ exp(θ) e <i>P</i><sub>θ</sub>(<i>T</i> ≤ <i>c</i>) = 1 − <i>e</i><sup>−θ<i>c</i></sup>.</p>
+<p>Tamanho: 1 − <i>e</i><sup>−<i>c</i></sup> = 0.19 ⇒ <i>e</i><sup>−<i>c</i></sup> = 0.81 ⇒ <i>c</i> = −log 0.81 ≈ 0.211. Região crítica: <i>e<sup>x</sup></i> − 1 ≤ −log 0.81, isto é, <b><i>x</i> ≤ log(1 − log 0.81) ≈ 0.191</b>.</p>
+<p>Poder em θ = 2: 1 − <i>e</i><sup>−2<i>c</i></sup> = 1 − (0.81)² = <b>0.3439</b>.</p>
+</div>
+
+<h2>3(e) <span class="pt">· receitas: IC pelo pivô e IC assintótico</span></h2>
+<div class="res">
+<p><b>Exato.</b> 2θ<i>T</i> ∼ χ²<sub>2<i>n</i></sub> é quantidade pivotal. Com α = 1 − γ e caudas iguais, <i>q</i><sub>1</sub> = χ²<sub>2<i>n</i>, 1−α/2</sub> e <i>q</i><sub>2</sub> = χ²<sub>2<i>n</i>, α/2</sub>; de <i>q</i><sub>1</sub> ≤ 2θ<i>T</i> ≤ <i>q</i><sub>2</sub>:</p>
+<p class="eq">IC(θ; γ) = [χ²<sub>2<i>n</i>, 1−α/2</sub>/(2<i>T</i>); χ²<sub>2<i>n</i>, α/2</sub>/(2<i>T</i>)], &nbsp; <i>T</i> = ∑(<i>e<sup>X<sub>i</sub></sup></i> − 1).</p>
+<p><b>EMV.</b> ℓ(θ) = <i>n</i> log θ + ∑<i>x<sub>i</sub></i> − θ<i>T</i>; ℓ′(θ) = <i>n</i>/θ − <i>T</i> = 0 ⇒ <span class="h">θ</span> = <i>n</i>/<i>T</i>; ℓ″(θ) = −<i>n</i>/θ² &lt; 0, é máximo.</p>
+<p><b>Aproximado.</b> ∂² log <i>f</i>/∂θ² = −1/θ², logo <i>I<sub>F</sub></i>⁰(θ) = 1/θ² e o erro-padrão estimado é <span class="h">θ</span>/√<i>n</i>:</p>
+<p class="eq">IC(θ; γ) ≈ <span class="h">θ</span> ± <i>z</i><sub>α/2</sub> <span class="h">θ</span>/√<i>n</i>, &nbsp; <span class="h">θ</span> = <i>n</i>/∑(<i>e<sup>X<sub>i</sub></sup></i> − 1).</p>
+<p>No primeiro o coeficiente de confiança é exatamente γ; no segundo é aproximadamente γ, para <i>n</i> grande.</p>
+</div>
+<div class="obs">Onde se perde ponto: não inverter a desigualdade em (b); usar χ²<sub>2<i>n</i>, α</sub> no lugar de χ²<sub>2<i>n</i>, 1−α</sub> (a região é a cauda inferior); em (c) não justificar o supremo na nula composta; em (e) trocar os quantis de lugar.</div>
+
+<h2>Como corrigir e o que fazer com o resultado</h2>
+<table>
+<tr><th>Item errado ou lento</th><th>Volte a</th></tr>
+<tr><td>1(a), 1(b)</td><td>Bloco A (folha A6) e bloco D (folha D4)</td></tr>
+<tr><td>2(a), 2(b), 2(c)</td><td>Bloco F (folhas F2 e F6)</td></tr>
+<tr><td>3(a), 3(c)</td><td>Bloco D (folhas D1, D2 e D5)</td></tr>
+<tr><td>3(b), 3(d)</td><td>Bloco C (folhas C3, C4 e C5) e bloco B</td></tr>
+<tr><td>3(e)</td><td>Bloco F (folha F3) e bloco G (folhas G1 a G3)</td></tr>
+</table>
+<p>Dê 1 ponto por item completo, 0.5 se a ideia está certa e falta um passo ou a justificativa. Anote o tempo de cada item: acima de 10 minutos, o item conta como ponto fraco mesmo se estiver certo.</p>
+</div>
+
+</body>
+</html>
